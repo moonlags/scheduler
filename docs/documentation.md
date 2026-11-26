@@ -176,6 +176,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 | Ievadīta slodze nav skaitlis, kas lielāks par 0 un nav lielāks par 1 | “Slodzei jābūt skaitlim, kas lielāks par 0 un nav lielāks par 1” |
 | Reģistrācijas saite izveidota | “Reģistrācijas saite izveidota” |
 | Mēģinājums dzēst lietotāju | “Vai tiešām dzēst lietotāju?” |
+| Mēģinājums pārvietot lietotāju, kuram ir šodienas vai nākotnes maiņas | “Lietotājam ir šodienas vai nākotnes maiņas, vispirms tās jādzēš” |
 | Darba beigas ir agrāks par darba sākumu | “Darba sākumam jābūt agrākam par darba beigām” |
 | Iestatījumu intervāls atrodas ārpus filiāles darba laika | “Intervālam jāatrodas filiāles darba laikā” |
 | Vairāki intervāli pārklājas | “Intervāli nedrīkst pārklāties” |
@@ -230,7 +231,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.1.1. Nereģistrētam lietotājam jānodrošina iespēja izveidot kontu, atverot reģistrācijas saiti un ievadot vārdu, uzvārdu, e-pastu un paroli.
 
-1.2.1.2. Sistēmai jāpārbauda reģistrācijas saites derīgums. Saite ir derīga 7 dienas no izveides un tikai vienai reģistrācijai. Ja saite neeksistē vai jau ir izmantota, jāizvada kļūdas paziņojums “Reģistrācijas saite nav derīga”. Ja saites derīguma termiņš ir beidzies, jāizvada paziņojums “Reģistrācijas saites derīguma termiņš ir beidzies”. Abos gadījumos reģistrācija nav jāļauj.
+1.2.1.2. Sistēmai jāpārbauda reģistrācijas saites derīgums. Saite ir derīga 7 dienas no izveides un tikai vienai reģistrācijai. Saite nav derīga arī tad, ja tās norādītais uzņēmums vai filiāle ir atzīmēta kā dzēsta. Ja saite neeksistē, jau ir izmantota vai tās mērķis ir dzēsts, jāizvada kļūdas paziņojums “Reģistrācijas saite nav derīga”. Ja saites derīguma termiņš ir beidzies, jāizvada paziņojums “Reģistrācijas saites derīguma termiņš ir beidzies”. Visos gadījumos reģistrācija nav jāļauj.
 
 1.2.1.3. Lietotāja lomu un piesaisti uzņēmumam vai filiālei jānosaka reģistrācijas saitei. Lietotājs tos nedrīkst mainīt.
 
@@ -246,9 +247,9 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.1.9. Pēc veiksmīgas reģistrācijas lietotājs jāpiesaista saitē norādītajam uzņēmumam vai filiālei un, ja loma ir darbinieks, jāsaglabā saitē norādītā slodze. Saite jāatzīmē kā izmantota un jāizvada paziņojums “Reģistrācija veiksmīga”.
 
-1.2.1.10. Reģistrētam lietotājam jānodrošina autorizācija sistēmā, pārbaudot ievadītā e-pasta un paroles atbilstību datu bāzē esošajiem datiem.
+1.2.1.10. Reģistrētam lietotājam jānodrošina autorizācija sistēmā, pārbaudot ievadītā e-pasta un paroles atbilstību datu bāzē esošajiem datiem un to, ka lietotājs nav atzīmēts kā dzēsts.
 
-1.2.1.11. Ja ievadītais e-pasts netiek atrasts vai parole nav pareiza, jāizvada vienots kļūdas paziņojums “Nepareizs e-pasts vai parole”.
+1.2.1.11. Ja ievadītais e-pasts netiek atrasts, lietotājs ir atzīmēts kā dzēsts vai parole nav pareiza, jāizvada vienots kļūdas paziņojums “Nepareizs e-pasts vai parole”.
 
 1.2.1.12. Pēc veiksmīgas autorizācijas sistēmai jāizveido lietotāja sesija ar derīguma termiņu 30 dienas un jāatver sākuma skats, kas atbilst lietotāja lomai.
 
@@ -276,7 +277,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.2.10. Reģistrētam lietotājam jānodrošina iespēja izdzēst savu kontu, ievadot paroli apstiprināšanai. Ja parole nav pareiza, jāizvada kļūdas paziņojums “Nepareiza parole” un konts nav jādzēš.
 
-1.2.2.11. Dzēšot kontu, sistēmai jāizdzēš lietotāja dati un sesijas, kā arī, ja lietotājs ir darbinieks, viņa nākotnes grafika ieraksti un neapstiprinātie brīvdienu pieteikumi. Iepriekšējo periodu grafika ieraksti, apstiprinātie brīvdienu pieteikumi, slimības lapas un darbību vēstures ieraksti jāsaglabā kopā ar lietotāja vārdu.
+1.2.2.11. Dzēšot kontu, lietotājs jāatzīmē ar dzēšanas karogu, un viņa sesijas jāizdzēš. Ja lietotājs ir darbinieks, viņa nākotnes grafika ieraksti un neapstiprinātie brīvdienu pieteikumi jāizdzēš. Iepriekšējo periodu grafika ieraksti, apstiprinātie brīvdienu pieteikumi, slimības lapas un darbību vēstures ieraksti jāsaglabā. Dzēstais lietotājs netiek attēlots aktīvajos sarakstos un nevar autorizēties.
 
 1.2.2.12. Sistēmai nedrīkst ļaut izdzēst sistēmas administratora vienīgo kontu vai uzņēmuma administratora kontu, ja viņš ir uzņēmuma vienīgais administrators. Šādā gadījumā jāizvada kļūdas paziņojums “Nevar dzēst vienīgo administratoru”.
 
@@ -298,9 +299,9 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.3.7. Uzņēmuma administratoram savā uzņēmumā un sistēmas administratoram jebkurā uzņēmumā jānodrošina iespēja dzēst uzņēmumu.
 
-1.2.3.8. Pirms uzņēmuma dzēšanas sistēmai jāattēlo brīdinājums ar filiāļu un lietotāju skaitu, kas tiks izdzēsti, un jāpieprasa lietotāja paroles ievade apstiprināšanai. Ja parole nav pareiza, jāizvada kļūdas paziņojums “Nepareiza parole” un uzņēmums nav jādzēš.
+1.2.3.8. Pirms uzņēmuma dzēšanas sistēmai jāattēlo brīdinājums ar filiāļu un lietotāju skaitu, kas tiks izdzēsti. Uzņēmuma administratoram jāpieprasa sava paroles ievade apstiprināšanai; ja parole nav pareiza, jāizvada kļūdas paziņojums “Nepareiza parole” un uzņēmums nav jādzēš. Sistēmas administratoram paroles ievade nav jāpieprasa.
 
-1.2.3.9. Dzēšot uzņēmumu, sistēmai jāizdzēš visas uzņēmuma filiāles, lietotāji, sesijas, reģistrācijas saites, grafika iestatījumi, grafika ieraksti, brīvdienu pieteikumi un slimības lapas. Darbību vēstures ieraksti jāsaglabā.
+1.2.3.9. Dzēšot uzņēmumu, uzņēmums, tā filiāles un lietotāji jāatzīmē ar dzēšanas karogiem; lietotāju sesijas jāizdzēš, bet reģistrācijas saites jāuzskata par nederīgām. Fiziska datu dzēšana nav jāveic: grafika iestatījumi, grafika ieraksti, brīvdienu pieteikumi, slimības lapas un darbību vēstures ieraksti saglabājas, bet dzēstā uzņēmuma dati netiek attēloti aktīvajos skatos.
 
 1.2.3.10. Uzņēmuma dzēšana jāatļauj arī tad, ja dzēšošais lietotājs ir uzņēmuma vienīgais administrators; šādā gadījumā 1.2.2.12. punktā noteiktais ierobežojums nav piemērojams. Pēc dzēšanas lietotājam jāveic atteikšanās no sistēmas.
 
@@ -318,7 +319,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.4.6. Uzņēmuma administratoram jānodrošina iespēja dzēst filiāli. Pirms dzēšanas sistēmai jāattēlo brīdinājums ar darbinieku un vecāko darbinieku skaitu, kas tiks izdzēsti, un jāpieprasa paroles ievade apstiprināšanai kā 1.2.3.8. punktā.
 
-1.2.4.7. Dzēšot filiāli, sistēmai jāizdzēš visi filiāles lietotāji un to sesijas, reģistrācijas saites, grafika iestatījumi, grafika ieraksti, brīvdienu pieteikumi un slimības lapas. Darbību vēstures ieraksti jāsaglabā.
+1.2.4.7. Dzēšot filiāli, filiāle un tās lietotāji jāatzīmē ar dzēšanas karogiem; lietotāju sesijas jāizdzēš, bet reģistrācijas saites jāuzskata par nederīgām. Fiziska datu dzēšana nav jāveic: grafika iestatījumi, grafika ieraksti, brīvdienu pieteikumi, slimības lapas un darbību vēstures ieraksti saglabājas, bet dzēstās filiāles dati netiek attēloti aktīvajos skatos.
 
 1.2.4.8. Pēc veiksmīgas uzņēmuma vai filiāles izveides, rediģēšanas vai dzēšanas sistēmai jāizvada paziņojums “Dati saglabāti” vai “Ieraksts dzēsts”.
 
@@ -361,6 +362,8 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 1.2.6.8. Ja lietotājs mēģina rediģēt vai dzēst lietotāju ārpus sava piekļuves apjoma, sistēmai jāizvada kļūdas paziņojums “Nav piekļuves tiesību”.
 
 1.2.6.9. Pēc veiksmīgas rediģēšanas vai dzēšanas jāizvada paziņojums “Dati saglabāti” vai “Ieraksts dzēsts”.
+
+1.2.6.10. Uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja pārvietot darbinieku vai vecāko darbinieku uz citu sava uzņēmuma filiāli. Pārvietošana jāliedz, ja lietotājam ir grafika ieraksti, kuru datums nav agrāks par šodienas datumu; šādā gadījumā jāizvada paziņojums “Lietotājam ir šodienas vai nākotnes maiņas, vispirms tās jādzēš”. Pēc veiksmīgas pārvietošanas jāizvada paziņojums “Dati saglabāti” un darbība jāieraksta darbību vēsturē.
 
 ### 1.2.7. Filiāles grafika iestatījumu pārvaldība
 
@@ -479,7 +482,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.10.7. Ja pieteikums jau ir izskatīts, sistēmai jāizvada kļūdas paziņojums “Pieteikums jau ir izskatīts” un lēmums nav jāmaina. Pieņemto lēmumu nevar mainīt.
 
-1.2.10.8. Pirms pieteikuma apstiprināšanas, ja darbiniekam pieteiktajā periodā (sākot ar šodienas datumu) ir grafika ieraksti, sistēmai jāattēlo brīdinājums “Darbiniekam šajā periodā ir [skaits] maiņas, tās kļūs brīvas” un jāpieprasa apstiprinājums. Pēc apstiprināšanas šīs maiņas jāatzīmē kā brīvas (skat. 1.2.12).
+1.2.10.8. Pirms pieteikuma apstiprināšanas, ja darbiniekam pieteiktajā periodā (sākot ar šodienas datumu) ir grafika ieraksti, sistēmai jāattēlo brīdinājums “Darbiniekam šajā periodā ir [skaits] maiņas, tās kļūs brīvas” un jāpieprasa apstiprinājums. Pēc apstiprināšanas šīs maiņas jāizdzēš; to laiks tiek uzskatīts par brīvu un aprēķināts kā brīvā maiņa (skat. 1.2.12).
 
 1.2.10.9. Pēc lēmuma pieņemšanas sistēmai jānosūt darbiniekam e-pasta paziņojums ar statusu un noraidīšanas iemeslu (ja norādīts), jāizvada paziņojums “Dati saglabāti” un darbība jāieraksta darbību vēsturē.
 
@@ -497,7 +500,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.11.3. Slimības lapa tiek pieņemta uzreiz kā fakts, netiek apstiprināta vai noraidīta, un sistēmā netiek glabāts slimības iemesls vai diagnoze.
 
-1.2.11.4. Pēc slimības lapas iesniegšanas sistēmai jāatzīmē kā brīvas darbinieka maiņas norādītajā periodā (sākot ar šodienas datumu), jānosūt e-pasta paziņojums filiāles vecākajiem darbiniekiem bez slimības iemesla (skat. 2. tab.), jāizvada paziņojums “Slimības lapa iesniegta” un darbība jāieraksta darbību vēsturē.
+1.2.11.4. Pēc slimības lapas iesniegšanas sistēmai jāizdzēš darbinieka maiņas norādītajā periodā (sākot ar šodienas datumu); to laiks tiek uzskatīts par brīvu. Jānosūta e-pasta paziņojums filiāles vecākajiem darbiniekiem bez slimības iemesla (skat. 2. tab.), jāizvada paziņojums “Slimības lapa iesniegta” un darbība jāieraksta darbību vēsturē.
 
 1.2.11.5. Slimības pagarināšanai darbiniekam jāiesniedz jauna slimības lapa par periodu, kas robežojas ar iepriekšējo vai seko tam. Robežojošu periodu iesniegšana nav uzskatāma par pārklāšanos.
 
@@ -507,13 +510,13 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 ### 1.2.12. Brīvo maiņu aizvietošana
 
-1.2.12.1. Kad maiņa kļūst brīva (slimības lapas iesniegšana vai brīvdienu apstiprināšana), grafika ierakstam jānoņem darbinieks, bet maiņas datums un laiks jāsaglabā.
+1.2.12.1. Kad darbinieks nevar strādāt (slimības lapas iesniegšana vai brīvdienu apstiprināšana), viņa maiņas ieraksti attiecīgajā periodā jāizdzēš. Grafika ieraksts bez darbinieka netiek glabāts: sistēma attiecīgo laiku aprēķina kā brīvu maiņu no filiāles iestatījumiem un esošajiem maiņu ierakstiem.
 
-1.2.12.2. Brīvās maiņas jāattēlo grafikā atsevišķā rindā “Brīvās maiņas” tikai vecākajam darbiniekam un uzņēmuma administratoram. Darbiniekiem brīvās maiņas nav jāattēlo.
+1.2.12.2. Aprēķinātās brīvās maiņas jāattēlo grafikā atsevišķā rindā “Brīvās maiņas” tikai vecākajam darbiniekam un uzņēmuma administratoram. Darbiniekiem brīvās maiņas nav jāattēlo.
 
-1.2.12.3. Brīvās maiņas jāuzskata par neaizpildītām stundu trūkuma ziņojumā un darbinieku stundu kopsavilkumā.
+1.2.12.3. Aprēķinātās brīvās maiņas jāuzskata par neaizpildītām stundu trūkuma ziņojumā un darbinieku stundu kopsavilkumā.
 
-1.2.12.4. Vecākajam darbiniekam savā filiālē un uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja izvēlēties brīvu maiņu un apskatīt sistēmas ieteiktos aizvietotājus.
+1.2.12.4. Vecākajam darbiniekam savā filiālē un uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja izvēlēties aprēķināto brīvo maiņu un apskatīt sistēmas ieteiktos aizvietotājus.
 
 1.2.12.5. Par aizvietotāju kandidātiem jāieteic filiāles darbinieki (nevis vecākie darbinieki), kuri:
 
@@ -523,15 +526,15 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.12.6. Kandidātu sarakstam jābūt sakārtotam pēc mēnesī ieplānoto stundu skaita augošā secībā. Katram kandidātam jāattēlo ieplānotās stundas, mēneša norma un atzīme “Pārsniegs normu”, ja šī maiņa liktu pārsniegt normu. Kandidāti ar šo atzīmi nav jāizslēdz.
 
-1.2.12.7. Ja piemērotu kandidātu nav, jāizvada paziņojums “Nav pieejamu aizvietotāju”, un maiņai jāpaliek brīvai.
+1.2.12.7. Ja piemērotu kandidātu nav, jāizvada paziņojums “Nav pieejamu aizvietotāju”, un attiecīgais laiks paliek neaizpildīts.
 
-1.2.12.8. Izvēloties aizvietotāju, sistēmai jāpiešķir maiņa darbiniekam, atkārtoti jāveic 1.2.9.8. punktā minētās pārbaudes, jāpārrēķina stundu kopsavilkums un ziņojums par stundu trūkumu un jānosūt e-pasta paziņojums aizvietotājam (skat. 1.1.2.2. tab.).
+1.2.12.8. Izvēloties aizvietotāju, sistēmai jāizveido jauns maiņas ieraksts darbiniekam, atkārtoti jāveic 1.2.9.8. punktā minētās pārbaudes, jāpārrēķina stundu kopsavilkums un ziņojums par stundu trūkumu un jānosūt e-pasta paziņojums aizvietotājam (skat. 1.1.2.2. tab.).
 
 1.2.12.9. Aizvietošana jāieraksta darbību vēsturē, norādot lietotāju, aizvietotāju, datumu un maiņas laiku.
 
-1.2.12.10. Pagātnes brīvās maiņas nevar aizvietot (1.2.9.7. punkts). Brīvu maiņu, kas nav nepieciešama, var dzēst kā jebkuru grafika ierakstu (1.2.9.6. punkts).
+1.2.12.10. Pagātnes brīvās maiņas nevar aizvietot (1.2.9.7. punkts). Brīvā maiņa nav atsevišķs ieraksts, tāpēc to nevar dzēst; tā izzūd, kad tiek dzēsts grafiks vai mainīti iestatījumi.
 
-1.2.12.11. Grafika atkārtotā ģenerēšana aizstāj brīvās maiņas no šodienas datuma (1.2.8.4. punkts).
+1.2.12.11. Grafika atkārtotā ģenerēšana aizstāj maiņu ierakstus no šodienas datuma (1.2.8.4. punkts); brīvās maiņas tiek pārrēķinātas.
 
 ### 1.2.13. Piekļuves tiesības un datu apjoms
 
@@ -547,13 +550,13 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.13.2. Pieslēgšanās un atteikšanās, datu apskate un neveiksmīgi mēģinājumi vēsturē nav jāieraksta.
 
-1.2.13.3. Katram vēstures ierakstam jāsatur lietotāja vārds un uzvārds, lietotāja loma darbības brīdī, darbības veids, objekta veids, uzņēmums un filiāle (ja attiecas), vecā un jaunā vērtība (ja attiecas) un darbības laiks.
+1.2.13.3. Katram vēstures ierakstam jāsatur atsauce uz lietotāju, uzņēmumu un filiāli (ja attiecas), darbības veids, objekta veids, objekta nosaukums, vecā un jaunā vērtība (ja attiecas) un darbības laiks. Lietotāja vārds, uzvārds un loma tiek attēloti no saglabātā lietotāja ieraksta, tāpēc atsevišķi vārda un lomas momentuzņēmumi vēsturē netiek glabāti.
 
 1.2.13.4. Vēsturē nedrīkst glabāt paroles, reģistrācijas un apstiprinājuma saišu kodus, brīvdienu pieteikumu iemeslus un slimības iemeslus. E-pasta un paroles maiņas ierakstos jānorāda tikai darbības veids, bez vērtībām.
 
 1.2.13.5. Vēstures ierakstam jātiek saglabātam vienā transakcijā ar pašu darbību. Ja ierakstu nevar saglabāt, darbība nav jāizpilda un jāizvada kļūdas paziņojums “Darbību neizdevās izpildīt”.
 
-1.2.13.6. Vēstures ierakstus nedrīkst mainīt vai dzēst. Tiem jāpaliek arī pēc lietotāja, filiāles vai uzņēmuma dzēšanas. Datu bāzes līmenī jānovērš vēstures ierakstu `UPDATE` un `DELETE` darbības.
+1.2.13.6. Vēstures ierakstus nedrīkst mainīt vai dzēst. Tiem jāpaliek arī pēc lietotāja, filiāles vai uzņēmuma dzēšanas, jo šie ieraksti tiek dzēsti loģiski ar dzēšanas karogu. Datu bāzes līmenī jānovērš vēstures ierakstu `UPDATE` un `DELETE` darbības, un atsauces uz lietotāju, uzņēmumu un filiāli jāsaglabā.
 
 1.2.13.7. Sistēmas administratoram un uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja apskatīt vēstures ierakstus: sistēmas administratoram visus, uzņēmuma administratoram sava uzņēmuma ierakstus. Ieraksti jāsakārto pēc darbības laika dilstošā secībā un jāsadala lapās pa 50 ierakstiem.
 
@@ -599,7 +602,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 | --- | --- |
 | Darbinieks | Savas filiāles grafiks (tikai apskate), savi brīvdienu pieteikumi un slimības lapas, savs profils |
 | Vecākais darbinieks | Savas filiāles darbinieki, grafiks, iestatījumi, pieteikumi, aizvietošana un grafika rediģēšanas vēsture, savs profils |
-| Uzņēmuma administrators | Vecākā darbinieka tiesības visās sava uzņēmuma filiālēs, filiāļu un uzņēmuma dati, darbību vēsture, savs profils |
+| Uzņēmuma administrators | Vecākā darbinieka tiesības visās sava uzņēmuma filiālēs, filiāļu un uzņēmuma dati, lietotāju pārvietošana starp filiālēm, darbību vēsture, savs profils |
 | Sistēmas administrators | Visi uzņēmumi, uzņēmumu izveide un dzēšana, uzņēmuma administratoru uzaicinājumi, visa darbību vēsture, savs profils |
 
 Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: darbinieks, vecākais darbinieks un sistēmas administrators manto reģistrēta lietotāja tiesības, bet uzņēmuma administrators manto vecākā darbinieka tiesības sava uzņēmuma ietvaros. Sistēmas administrators nav uzņēmuma administratora apakšloma.
@@ -622,7 +625,8 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 - vienam darbiniekam vienā dienā ne vairāk kā viens grafika ieraksts;
 - vienai filiālei vienā mēnesī ne vairāk kā viens darba grafiks, un grafikam jābūt versijai;
 - statusu, datumu, laiku un garumu derīgums (piemēram, sākums pirms beigām, datumu secība un vērtību diapazoni);
-- saistīto datu atsauču integritāte un kaskādes dzēšana (uzņēmuma un filiāles dzēšana), vienlaikus saglabājot darbību vēstures ierakstus;
+- dzēšanas karogs uzņēmumam, filiālei un lietotājam; dzēstie ieraksti netiek fiziski dzēsti;
+- saistīto datu atsauču integritāte un loģiska dzēšana, vienlaikus saglabājot saistītos ierakstus un darbību vēsturi;
 - darbību vēstures ierakstu nemaināmība.
 
 1.2.16.5. Ierobežojumi, ko nevar nodrošināt ar datu bāzes līdzekļiem (nodrošinājuma intervālu nepārklāšanās, maiņas atrašanās filiāles darba laikā, minimālais atpūtas laiks, mēneša stundu norma un vienīgā administratora aizsardzība), jāpārbauda sistēmas loģikā pirms saglabāšanas. Savukārt lietotāja uzņēmuma atbilstību filiālei un slodzes obligātumu var nodrošināt datu bāzē ar kompozīto ārējo atslēgu un `CHECK` ierobežojumiem, ja lomu identifikatori ir stabili; pretējā gadījumā šie noteikumi jāpārbauda lietotnes līmenī.
@@ -639,7 +643,7 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 
 1.2.17.4. Sistēmai jānodrošina filiāles lietotāju saraksta izgūšana ar lomu un slodzi, sakārtota pēc uzvārda (1.2.6.1.–1.2.6.2. punkts).
 
-1.2.17.5. Sistēmai jānodrošina mēneša grafika izgūšana filiālei, apvienojot grafika ierakstus ar darbinieku vārdiem, apstiprinātajām brīvdienām un slimības lapām, kā arī atsevišķi izgūstot brīvās maiņas. Attēlojums jāpielāgo lietotāja lomai (1.2.9.2.–1.2.9.3., 1.2.12.2. punkts).
+1.2.17.5. Sistēmai jānodrošina mēneša grafika izgūšana filiālei, apvienojot grafika ierakstus ar darbinieku vārdiem, apstiprinātajām brīvdienām un slimības lapām, kā arī aprēķinot brīvās maiņas no iestatījumiem un esošajiem grafika ierakstiem, nevis izgūstot tās kā atsevišķus ierakstus. Attēlojums jāpielāgo lietotāja lomai (1.2.9.2.–1.2.9.3., 1.2.12.2. punkts).
 
 1.2.17.6. Sistēmai jānodrošina katra darbinieka ieplānoto stundu summas aprēķins mēnesī (maiņu garumu summēšana, grupējot pēc darbinieka), mēneša normas aprēķins (mēneša darba dienu skaits, reizināts ar 8 stundām un slodzi) un starpības noteikšana (1.2.8.6., 1.2.9.5. punkts).
 
@@ -655,7 +659,7 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 
 1.2.17.12. Sistēmai jānodrošina darbību vēstures atlase ar filtriem pēc uzņēmuma vai filiāles, lietotāja lomas, laika perioda un darbības veida, ar kārtošanu pēc laika un sadalīšanu lapās (1.2.13.7.–1.2.13.10. punkts).
 
-1.2.17.13. Sistēmai jānodrošina datu izmaiņas, kas skar vairākas tabulas, vienā transakcijā: grafika ģenerēšana (esošo ierakstu dzēšana un jaunu ievietošana), pieteikuma apstiprināšana (statusa maiņa un darbinieka maiņu atzīmēšana kā brīvu), aizvietošana (maiņas piešķiršana) un uzņēmuma vai filiāles dzēšana (saistīto datu kaskādes dzēšana) (1.2.16.1. punkts).
+1.2.17.13. Sistēmai jānodrošina datu izmaiņas, kas skar vairākas tabulas, vienā transakcijā: grafika ģenerēšana (esošo ierakstu dzēšana un jaunu ievietošana), pieteikuma apstiprināšana (statusa maiņa un darbinieka maiņu dzēšana), aizvietošana (jauna maiņas ieraksta izveide) un uzņēmuma vai filiāles loģiskā dzēšana (dzēšanas karogu piešķiršana) (1.2.16.1. punkts).
 
 1.2.17.14. Sistēmai jānodrošina unikalitātes pārbaudes pirms datu saglabāšanas: e-pasta, uzņēmuma nosaukuma (neņemot vērā lielos un mazos burtus) un filiāles nosaukuma uzņēmuma ietvaros (1.2.1.5., 1.2.3.3., 1.2.4.3. punkts). Salīdzināšanai jāizmanto normalizēta vērtība, kas saglabāta atsevišķā unikālā laukā, jo SQLite `NOCASE` neatbalsta latviešu diakritiskos burtus.
 
@@ -671,7 +675,7 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 
 **1.3.5. Drošība**: Paroles jāglabā kā jaucējkods ar sāli, izmantojot lēnu paroļu jaukšanas algoritmu (piemēram, bcrypt vai Argon2). Visam datu apmaiņas trafikam jānotiek ar HTTPS. Sesijas identifikatoriem un reģistrācijas un apstiprinājuma saišu kodiem jābūt nejauši ģenerētiem un neuzminamiem, un datu bāzē jāglabā tikai to jaucējkodi. Sesijas sīkdatnēm jābūt atzīmētām ar HttpOnly, Secure un SameSite. Datu bāzes pieprasījumos lietotāja ievadītie dati jānodod kā parametri, nevis jāiekļauj pieprasījuma tekstā, un attēlotie lietotāja dati jāapstrādā tā, lai tie netiktu izpildīti kā kods. Formām, kas maina datus, jābūt aizsargātām pret CSRF.
 
-**1.3.6. Personas datu aizsardzība**: Sistēmai jāglabā tikai nepieciešamie personas dati (vārds, uzvārds, e-pasts). Slimības iemesls un diagnoze netiek glabāti, bet brīvdienu pieteikumu iemesli un slimības fakts ir pieejami tikai vecākajam darbiniekam un uzņēmuma administratoram (1.2.15.6. punkts). E-pasta paziņojumi nedrīkst saturēt slimības vai brīvdienu iemeslu.
+**1.3.6. Personas datu aizsardzība**: Sistēmai jāglabā tikai nepieciešamie personas dati (vārds, uzvārds, e-pasts). Slimības iemesls un diagnoze netiek glabāti, bet brīvdienu pieteikumu iemesli un slimības fakts ir pieejami tikai vecākajam darbiniekam un uzņēmuma administratoram (1.2.15.6. punkts). E-pasta paziņojumi nedrīkst saturēt slimības vai brīvdienu iemeslu. Dzēstie lietotāji tiek saglabāti ar dzēšanas karogu, lai nodrošinātu vēstures un citu ierakstu atsauces; tie netiek izmantoti aktīvajā sistēmā.
 
 **1.3.7. Uzticamība**: Datu bāzei jāveido rezerves kopija vismaz reizi diennaktī. Neparedzētu kļūdu gadījumā lietotājam jāattēlo vispārīgs paziņojums bez tehniskām detaļām, bet tehniskā informācija jāieraksta sistēmas tehniskajā žurnālā (1.2.16.6. punkts).
 
@@ -733,6 +737,7 @@ Uzņēmuma administrators manto vecākā darbinieka iespējas (skat. 1.4.4. apak
 
 - rediģēt sava uzņēmuma datus un dzēst savu uzņēmumu;
 - izveidot uzņēmuma filiāles, apskatīt filiāļu sarakstu, rediģēt filiāles datus un dzēst filiāli;
+- pārvietot lietotāju uz citu sava uzņēmuma filiāli;
 - izveidot vecāko darbinieku reģistrācijas saites;
 - apskatīt sava uzņēmuma darbību vēsturi un filtrēt to pēc lietotāja lomas un laika.
 
@@ -758,17 +763,17 @@ Sistēmas datu bāze tiek veidota kā relāciju datu bāze. Tās plānotais satu
 
 | **Entītija** | **Nozīme** | **Galvenie atribūti** |
 | --- | --- | --- |
-| Uzņēmums | klients, kas izmanto sistēmu | nosaukums (unikāls, reģistrnejutīgs), nosaukuma normalizētā atslēga, izveides laiks |
-| Filiāle | uzņēmuma veikals vai struktūrvienība | uzņēmums, nosaukums (unikāls uzņēmuma ietvaros), adrese, maksimālais maiņas garums, minimālais atpūtas laiks |
-| Lietotājs | persona ar kontu | vārds, uzvārds, e-pasts (unikāls pēc normalizētas vērtības), paroles jaucējkods, loma, uzņēmums (nav norādīts sistēmas administratoram), filiāle (darbiniekam un vecākajam darbiniekam) un slodze (tikai darbiniekam), izveides laiks |
-| Reģistrācijas saite | vienreizēja saite jauna lietotāja reģistrācijai | koda jaucējkods, loma, uzņēmums vai filiāle, slodze (darbinieka saitei), izveidotājs, izveides laiks, derīguma termiņš, izmantošanas laiks |
+| Uzņēmums | klients, kas izmanto sistēmu | nosaukums (unikāls, reģistrnejutīgs), nosaukuma normalizētā atslēga, izveides laiks, dzēsts |
+| Filiāle | uzņēmuma veikals vai struktūrvienība | uzņēmums, nosaukums (unikāls uzņēmuma ietvaros), adrese, maksimālais maiņas garums, minimālais atpūtas laiks, izveides laiks, dzēsts |
+| Lietotājs | persona ar kontu | vārds, uzvārds, e-pasts (unikāls pēc normalizētas vērtības), paroles jaucējkods, loma, uzņēmums (nav norādīts sistēmas administratoram), filiāle (darbiniekam un vecākajam darbiniekam) un slodze (tikai darbiniekam), izveides laiks, dzēsts |
+| Reģistrācijas saite | vienreizēja saite jauna lietotāja reģistrācijai | koda jaucējkods, loma, uzņēmums vai filiāle, slodze (darbinieka saitei), izveidotājs, izveidotais lietotājs, izveides laiks, derīguma termiņš, izmantošanas laiks |
 | Darba laiks | filiāles darba laiks pa nedēļas dienām | filiāle, nedēļas diena, sākums, beigas |
 | Nodrošinājuma intervāls | prasītais darbinieku skaits dienas intervālā | darba laiks (filiāle, nedēļas diena), intervāla sākums, intervāla beigas, darbinieku skaits |
-| Darba grafiks | filiāles grafiks vienam mēnesim | filiāle, gads, mēnesis, versija, ģenerēšanas laiks |
-| Maiņa | viena darbinieka maiņa dienā vai brīva maiņa | identifikators, grafiks, darbinieks (var būt tukšs), darbinieka vārds, datums, sākums, beigas |
-| Brīvdienu pieteikums | darbinieka vēlamās brīvdienas | identifikators, darbinieks, darbinieka vārds, filiāle (vēsturiskā piederība), sākuma un beigu datums, iemesls, statuss, noraidīšanas iemesls, izskatīšanas laiks un lietotājs |
-| Slimības lapa | darbinieka slimības periods | identifikators, darbinieks, darbinieka vārds, filiāle (vēsturiskā piederība), sākuma un beigu datums, iesniegšanas laiks |
-| Darbību vēsture | visu datu izmaiņu žurnāls | identifikators, lietotājs, lietotāja vārds, loma, uzņēmums, uzņēmuma nosaukums, filiāle, filiāles nosaukums, darbības veids, objekta veids, objekta nosaukums, vecā un jaunā vērtība, laiks |
+| Darba grafiks | filiāles grafiks vienam mēnesim | filiāle, gads, mēnesis, versija, izveides laiks |
+| Maiņa | viena darbinieka maiņa dienā | grafiks, darbinieks, datums, sākums, beigas |
+| Brīvdienu pieteikums | darbinieka vēlamās brīvdienas | darbinieks, sākuma un beigu datums, iemesls, statuss, noraidīšanas iemesls, iesniegšanas laiks, izskatīšanas laiks un lietotājs |
+| Slimības lapa | darbinieka slimības periods | darbinieks, sākuma un beigu datums, iesniegšanas laiks |
+| Darbību vēsture | visu datu izmaiņu žurnāls | lietotājs, uzņēmums, filiāle, darbības veids, objekta veids, objekta nosaukums, vecā un jaunā vērtība, laiks |
 | Sesija | tehniskā tabula lietotāja pieslēguma sesijai | koda jaucējkods, lietotājs, izveides laiks, derīguma termiņš |
 | E-pasta maiņas pieprasījums | tehniskā tabula gaidošam e-pasta maiņas apstiprinājumam | lietotājs, jaunais e-pasts, koda jaucējkods, izveides laiks, derīguma termiņš, izmantošanas laiks |
 | Loma | fiksēts lomu klasifikators | kods, nosaukums, hierarhijas līmenis |
@@ -777,16 +782,13 @@ Entītiju savstarpējās saites:
 
 - uzņēmums 1 : N filiāle un 1 : N lietotājs (sistēmas administratoram uzņēmuma nav);
 - filiāle 1 : N lietotājs (darbinieks vai vecākais darbinieks; saitei ir atribūts slodze, kas attiecas tikai uz darbinieku); lietotāju var pārvietot uz citu tā paša uzņēmuma filiāli;
-- lietotājs 1 : N reģistrācijas saite (izveidotājs), uzņēmums 0..1 : N reģistrācijas saite un filiāle 0..1 : N reģistrācijas saite (saite attiecas uz vienu no tiem);
-- filiāle 1 : N darba laiks, darba laiks 1 : N nodrošinājuma intervāls; maksimālais maiņas garums un minimālais atpūtas laiks ir filiāles atribūti;
-- filiāle 1 : N darba grafiks, darba grafiks 1 : N maiņa; vienai filiālei vienā mēnesī ir ne vairāk kā viens grafiks;
-- lietotājs 0..1 : N maiņa (brīvai maiņai darbinieks nav norādīts, bet darbinieka vārds saglabājas); vienam darbiniekam vienā dienā ir ne vairāk kā viena maiņa;
-- lietotājs 1 : N brīvdienu pieteikums (iesniedzējs) un 0..1 : N brīvdienu pieteikums (izskatītājs); pieteikums glabā filiāles vēsturisko piederību;
-- lietotājs 1 : N slimības lapa; slimības lapa glabā filiāles vēsturisko piederību;
-- lietotājs 0..1 : N darbību vēsture, uzņēmums 0..1 : N darbību vēsture un filiāle 0..1 : N darbību vēsture; vēstures ieraksti saglabā arī lietotāja vārdu, lomu, uzņēmuma un filiāles nosaukumu;
-- darbību vēsture ir saistīta ar uzņēmumiem, filiālēm un lietotājiem tikai pēc identifikatoriem, bez atsauču integritātes ierobežojuma, lai ieraksti saglabātos pēc dzēšanas (1.2.13.6. punkts).
-
-1.5. tabulā iekļautas 13 pamata tabulas (11 priekšmeta apjoma un 2 tehniskās) un papildu lomu klasifikators. Sesija un E-pasta maiņas pieprasījums nav iekļauti konceptuālajā ER modelī, jo neattiecas uz priekšmeta jomu, un tiek pievienoti loģiskajā datu modelī. Tāpat ER diagrammā nav attēloti visi tehniskie lauki (ārējās atslēgas, izveides un ģenerēšanas laiki, grafika versija), kas tiek ieviesti loģiskajā modelī.
+- lietotājs 1 : N reģistrācijas saite (izveidotājs), lietotājs 1 : 0..1 reģistrācijas saite (izmantotā saite, ar kuru lietotājs reģistrējies; viena saite izveido ne vairāk kā vienu lietotāju, saite var palikt neizmantota, un sistēmas administratoram tās nav), uzņēmums 0..1 : N reģistrācijas saite un filiāle 0..1 : N reģistrācijas saite (saite attiecas uz vienu no tiem);
+- filiāle 1 : N darba laiks, darba laiks 1 : N nodrošinājuma intervāls;
+- filiāle 1 : N darba grafiks, darba grafiks 1 : N maiņa (parasta relācija; maiņas identitāti nosaka lietotājs un datums); vienai filiālei vienā mēnesī ir ne vairāk kā viens grafiks;
+- lietotājs 1 : N maiņa (identificējošā; katrai maiņai ir norādīts darbinieks; brīvās maiņas netiek glabātas kā ieraksti, tās aprēķina no iestatījumiem un esošajām maiņām); vienam darbiniekam vienā dienā ir ne vairāk kā viena maiņa;
+- lietotājs 1 : N brīvdienu pieteikums (iesniedzējs) un 0..1 : N brīvdienu pieteikums (izskatītājs); pieteikuma filiāle tiek iegūta no iesniedzēja lietotāja;
+- lietotājs 1 : N slimības lapa; slimības lapas filiāle tiek iegūta no iesniedzēja lietotāja;
+- lietotājs 1 : N darbību vēsture, uzņēmums 0..1 : N darbību vēsture un filiāle 0..1 : N darbību vēsture; lietotāja vārds, loma, uzņēmuma un filiāles nosaukums tiek attēloti no saglabātajiem ierakstiem;
 
 ## 1.6. Lietotāju tipisko darbību scenāriji
 
@@ -848,7 +850,7 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 | 1 | Darbinieks ievada sākuma un beigu datumu, iemeslu (nav obligāts) un iesniedz pieteikumu. | Pārbauda datus, saglabā pieteikumu ar statusu “Gaida”, izvada “Pieteikums iesniegts” un nosūta e-pastu filiāles vecākajiem darbiniekiem. |
 | 2 | Vecākais darbinieks atver filiāles pieteikumu sarakstu. | Attēlo pieteikumus, pirmos attēlojot tos, kuriem ir statuss “Gaida”. |
 | 3 | Izvēlas pieteikumu un nospiež “Apstiprināt”. | Ja darbiniekam periodā ir maiņas, attēlo brīdinājumu “Darbiniekam šajā periodā ir [skaits] maiņas, tās kļūs brīvas” un prasa apstiprinājumu; ja nav, pāriet uz 4. soli.. |
-| 4 | Apstiprina. | Maina statusu uz “Apstiprināts”, atzīmē darbinieka maiņas periodā kā brīvas, nosūta e-pastu darbiniekam, ieraksta vēsturē un izvada “Dati saglabāti”. |
+| 4 | Apstiprina. | Maina statusu uz “Apstiprināts”, izdzēš darbinieka maiņas periodā (to laiks kļūst brīvs), nosūta e-pastu darbiniekam, ieraksta vēsturē un izvada “Dati saglabāti”. |
 | 5 | Darbinieks atver savu pieteikumu sarakstu. | Attēlo pieteikuma statusu. |
 
 *Nestandarta situācijas:*
@@ -870,19 +872,19 @@ Brīvās maiņas pēc 4. soļa aizvieto 1.6.4. scenārijā aprakstītajā kārt�
 
 | **Solis** | **Lietotāja darbība** | **Sistēmas reakcija** |
 | --- | --- | --- |
-| 1 | Darbinieks ievada slimības lapas sākuma un beigu datumu un iesniedz to. | Pārbauda datus, saglabā slimības lapu, atzīmē darbinieka maiņas periodā (no šodienas) kā brīvas, nosūta e-pastu vecākajiem darbiniekiem bez slimības iemesla un izvada “Slimības lapa iesniegta”. |
-| 2 | Vecākais darbinieks atver filiāles grafiku. | Attēlo rindu “Brīvās maiņas” un ziņojumu par stundu trūkumu. |
-| 3 | Izvēlas brīvo maiņu. | Attēlo ieteiktos aizvietotājus (bez maiņas un bez brīvdienas vai slimības šajā dienā, ar ievērotu atpūtas laiku un maiņas garumu), sakārtotus pēc mēnesī ieplānotajām stundām augošā secībā, norādot katra stundas, normu un atzīmi “Pārsniegs normu”, ja attiecināms. |
-| 4 | Izvēlas aizvietotāju. | Atkārtoti pārbauda ierobežojumus, piešķir maiņu, maina statusu uz “Plānota”, pārrēķina kopsavilkumu un stundu trūkuma ziņojumu, nosūta e-pastu aizvietotājam un ieraksta vēsturē. |
+| 1 | Darbinieks ievada slimības lapas sākuma un beigu datumu un iesniedz to. | Pārbauda datus, saglabā slimības lapu, izdzēš darbinieka maiņas periodā (no šodienas; to laiks kļūst brīvs), nosūta e-pastu vecākajiem darbiniekiem bez slimības iemesla un izvada “Slimības lapa iesniegta”. |
+| 2 | Vecākais darbinieks atver filiāles grafiku. | Attēlo aprēķināto rindu “Brīvās maiņas” un ziņojumu par stundu trūkumu. |
+| 3 | Izvēlas aprēķināto brīvo maiņu. | Attēlo ieteiktos aizvietotājus (bez maiņas un bez brīvdienas vai slimības šajā dienā, ar ievērotu atpūtas laiku un maiņas garumu), sakārtotus pēc mēnesī ieplānotajām stundām augošā secībā, norādot katra stundas, normu un atzīmi “Pārsniegs normu”, ja attiecināms. |
+| 4 | Izvēlas aizvietotāju. | Atkārtoti pārbauda ierobežojumus, izveido jaunu maiņas ierakstu, pārrēķina kopsavilkumu un stundu trūkuma ziņojumu, nosūta e-pastu aizvietotājam un ieraksta vēsturē. |
 
 *Nestandarta situācijas:*
 
 - A1. (1. solis) Periods ir pagātnē. Sistēma izvada “Slimības lapu nevar iesniegt pagājušam periodam”.
 - A2. (1. solis) Periods pārklājas ar citu slimības lapu vai apstiprinātām brīvdienām. Sistēma izvada “Šajā periodā jau ir slimības lapa vai apstiprinātas brīvdienas”.
-- A3. (3. solis) Piemērotu kandidātu nav. Sistēma izvada “Nav pieejamu aizvietotāju”, maiņa paliek brīva, un ziņojums par stundu trūkumu saglabājas.
+- A3. (3. solis) Piemērotu kandidātu nav. Sistēma izvada “Nav pieejamu aizvietotāju”, attiecīgais laiks paliek neaizpildīts, un ziņojums par stundu trūkumu saglabājas.
 - A4. (4. solis) Kandidātam ir atzīme “Pārsniegs normu”. Sistēma attēlo brīdinājumu “Tiks pārsniegta mēneša norma” un ļauj saglabāt pēc apstiprinājuma.
 - A5. (4. solis) Grafiks kopš atvēršanas ir mainījies. Sistēma izvada “Grafiks ir mainīts, atsvaidziniet skatu” un izmaiņas nesaglabā.
-- A6. (3.–4. solis) Vecākais darbinieks aizvietotāju nepiešķir. Maiņa paliek brīva, un ziņojums par trūkumu paliek redzams.
+- A6. (3.–4. solis) Vecākais darbinieks aizvietotāju nepiešķir. Attiecīgais laiks paliek neaizpildīts, un ziņojums par trūkumu paliek redzams.
 
 # 2. SISTĒMAS KONCEPCIJAS IZVĒRTĒJUMS
 
@@ -976,13 +978,13 @@ Modelis sastāv no divām daļām: klašu funkciju un nozīmes apraksta (3.1.1. 
 
 *Lietotāju klases*
 
-ReģistrētsLietotājs ir abstrakta klase, kas apvieno visu četru lomu kopīgos datus un funkcijas. Tā glabā lietotāja identifikatoru, vārdu, uzvārdu, e-pastu, paroles jaucējkodu un izveides laiku. Metodes pieslēgties un atteikties nodrošina autorizāciju, pārbaudot e-pasta un paroles atbilstību. Metodes apskatītProfilu, mainītVārdu, mainītEpastu, mainītParoli un dzēstKontu realizē profila pārvaldību: e-pasta maiņa tiek apstiprināta ar nosūtītu saiti, paroles maiņa pārbauda pašreizējo paroli un izbeidz pārējās sesijas, bet konta dzēšana prasa paroles ievadi un saglabā iepriekšējo periodu vēsturi. Klase ir abstrakta, jo sistēmā nav “vienkārša” lietotāja, bet tikai četras konkrētas lomas. Tā novērš profila funkciju dublēšanu katrā lomā.
+ReģistrētsLietotājs ir abstrakta klase, kas apvieno visu četru lomu kopīgos datus un funkcijas. Tā glabā lietotāja identifikatoru, vārdu, uzvārdu, e-pastu, paroles jaucējkodu, izveides laiku un dzēšanas karogu. Metodes pieslēgties un atteikties nodrošina autorizāciju, pārbaudot e-pasta un paroles atbilstību. Metodes apskatītProfilu, mainītVārdu, mainītEpastu, mainītParoli un dzēstKontu realizē profila pārvaldību: e-pasta maiņa tiek apstiprināta ar nosūtītu saiti, paroles maiņa pārbauda pašreizējo paroli un izbeidz pārējās sesijas, bet konta dzēšana prasa paroles ievadi un saglabā iepriekšējo periodu vēsturi. Klase ir abstrakta, jo sistēmā nav “vienkārša” lietotāja, bet tikai četras konkrētas lomas. Tā novērš profila funkciju dublēšanu katrā lomā.
 
 Darbinieks attēlo rindas darbinieku, kura datos papildus ir darba slodze (daļa no pilna darba laika). Metode apskatītGrafiku ļauj redzēt visas filiāles grafiku izvēlētajam mēnesim, pieteiktBrīvdienas izveido brīvdienu pieteikumu, iesniegtSlimībasLapu reģistrē slimības periodu, bet apskatītSavusPieteikumus parāda pieteikumu statusus. Klase nepieciešama, jo darbinieka slodze ir grafika ģenerēšanas ievaddati un viņam ir savs darbību kopums.
 
-VecākaisDarbinieks attēlo filiāles vadītāju, kurš sastāda grafiku. Klasei nav savu atribūtu, jo tās dati (vārds, e-pasts) tiek mantoti, bet piesaiste filiālei izteikta ar attiecību. Metodes izveidotDarbiniekaSaiti, labotDarbinieku un dzēstDarbinieku nodrošina filiāles darbinieku pārvaldību. UzstādītIestatījumus saglabā filiāles grafika parametrus. ĢenerētGrafiku ir svarīgākā metode: tā sāk grafika sastādīšanu mēnesim. LabotMaiņu ļauj rokas labojumus, apskatītPieteikumus un izskatītPieteikumu nodrošina brīvdienu pieteikumu apstiprināšanu vai noraidīšanu, piešķirtAizvietotāju piešķir brīvu maiņu izvēlētajam aizvietotājam, bet apskatītGrafikaVēsturi parāda grafika labojumu vēsturi.
+VecākaisDarbinieks attēlo filiāles vadītāju, kurš sastāda grafiku. Klasei nav savu atribūtu, jo tās dati (vārds, e-pasts) tiek mantoti, bet piesaiste filiālei izteikta ar attiecību. Metodes izveidotDarbiniekaSaiti, labotDarbinieku un dzēstDarbinieku nodrošina filiāles darbinieku pārvaldību. Metode uzstādītIestatījumus saglabā filiāles grafika parametrus. Metode ģenerētGrafiku ir svarīgākā: tā sāk grafika sastādīšanu mēnesim. Metode labotMaiņu ļauj rokas labojumus, apskatītPieteikumus un izskatītPieteikumu nodrošina brīvdienu pieteikumu apstiprināšanu vai noraidīšanu, piešķirtAizvietotāju piešķir brīvu maiņu izvēlētajam aizvietotājam, bet apskatītGrafikaVēsturi parāda grafika labojumu vēsturi.
 
-UzņēmumaAdministrators pārvalda visu uzņēmumu. Metodes izveidotFiliāli, labotFiliāli un dzēstFiliāli pārvalda uzņēmuma filiāles, izveidotVecākāDarbiniekaSaiti nodrošina jaunu vadītāju reģistrāciju, labotUzņēmumu un dzēstUzņēmumu maina vai dzēš uzņēmuma datus (dzēšana prasa paroli), mainītDarbiniekaFiliāli pārvieto darbinieku vai vecāko darbinieku uz citu filiāli, bet apskatītVēsturi ļauj apskatīt sava uzņēmuma darbību vēsturi ar filtru pēc lomas un laika. Papildus uzņēmuma administrators savā uzņēmumā var veikt visas VecākaisDarbinieks darbības jebkurā filiālē.
+UzņēmumaAdministrators pārvalda visu uzņēmumu. Metodes izveidotFiliāli, labotFiliāli un dzēstFiliāli pārvalda uzņēmuma filiāles (dzēšana prasa paroli), izveidotVecākāDarbiniekaSaiti nodrošina jaunu vadītāju reģistrāciju, labotUzņēmumu un dzēstUzņēmumu maina vai dzēš uzņēmuma datus (dzēšana prasa paroli), mainītDarbiniekaFiliāli pārvieto darbinieku vai vecāko darbinieku uz citu tā paša uzņēmuma filiāli, bet apskatītVēsturi ļauj apskatīt sava uzņēmuma darbību vēsturi ar filtru pēc lomas un laika. Papildus uzņēmuma administrators savā uzņēmumā var veikt visas VecākaisDarbinieks darbības jebkurā filiālē.
 
 SistēmasAdministrators nav piesaistīts nevienam uzņēmumam. Metodes izveidotUzņēmumu un izveidotAdministratoraSaiti ļauj ieviest jaunu uzņēmumu sistēmā, apskatītUzņēmumuSarakstu parāda visus uzņēmumus, dzēstUzņēmumu dzēš uzņēmumu, bet apskatītVēsturi sniedz piekļuvi visai darbību vēsturei. Sistēmas administrators neveic filiāļu, darbinieku vai grafiku pārvaldības darbības, tāpēc tā tiesības aprobežojas ar uzņēmumu līmeni.
 
@@ -990,9 +992,9 @@ USE CASE diagrammā darbinieks, vecākais darbinieks un sistēmas administrators
 
 *Organizācijas struktūras klases*
 
-Uzņēmums attēlo sistēmas klientu un glabā nosaukumu un izveides laiku. Metodes pievienotFiliāli, mainītNosaukumu, iegūtFiliāles un dzēst nodrošina uzņēmuma datu un filiāļu saraksta pārvaldību. Dzēšot uzņēmumu, tiek dzēsti visi tā dati. Klase ir nepieciešama, jo visa informācija sistēmā ir sadalīta pa uzņēmumiem.
+Uzņēmums attēlo sistēmas klientu un glabā nosaukumu, izveides laiku un dzēšanas karogu. Metodes pievienotFiliāli, mainītNosaukumu, iegūtFiliāles un dzēst nodrošina uzņēmuma datu un filiāļu saraksta pārvaldību. Dzēšot uzņēmumu, tas un tā filiāles tiek atzīmētas ar dzēšanas karogu, saglabājot datus vēsturei. Klase ir nepieciešama, jo visa informācija sistēmā ir sadalīta pa uzņēmumiem.
 
-Filiāle attēlo konkrētu veikalu vai struktūrvienību un glabā nosaukumu, adresi, maksimālo maiņas garumu un minimālo atpūtas laiku starp maiņām. Metode iegūtDarbiniekus atgriež filiāles darbinieku sarakstu, iegūtGrafiku atgriež mēneša grafiku, bet mainītDatus un dzēst pārvalda filiāles datus. Filiāle ir sistēmas centrālā struktūra: tai ir piesaistīti darbinieki, un tai pieder grafiki.
+Filiāle attēlo konkrētu veikalu vai struktūrvienību un glabā nosaukumu, adresi, maksimālo maiņas garumu, minimālo atpūtas laiku starp maiņām, izveides laiku un dzēšanas karogu. Metode iegūtDarbiniekus atgriež filiāles darbinieku sarakstu, iegūtGrafiku atgriež mēneša grafiku, bet mainītDatus un dzēst pārvalda filiāles datus; dzēst atzīmē filiāli ar dzēšanas karogu. Filiāle ir sistēmas centrālā struktūra: tai ir piesaistīti darbinieki, un tai pieder grafiki.
 
 Grafika iestatījumu atribūti un klases
 
@@ -1004,81 +1006,77 @@ NodrošinājumaIntervāls attēlo prasību pēc darbinieku skaita dienas laika i
 
 *Grafika klases*
 
-DarbaGrafiks attēlo filiāles grafiku vienam mēnesim (gads, mēnesis, versija, ģenerēšanas laiks). Metode ģenerēt sastāda maiņas, ievērojot iestatījumus, darbinieku slodzes, apstiprinātās brīvdienas un slimības lapas. AprēķinātStundas katram darbiniekam salīdzina ieplānotās stundas ar mēneša normu, noteiktTrūkumu atrod intervālus, kuros nepietiek darbinieku, atrastAizvietotājus sastāda aizvietotāju kandidātu sarakstu, bet dzēst dzēš grafiku no šodienas. Versija nepieciešama, lai atklātu vienlaicīgas izmaiņas. Šī klase realizē sistēmas galveno mērķi.
+DarbaGrafiks attēlo filiāles grafiku vienam mēnesim (gads, mēnesis, versija, izveides laiks). Metode ģenerēt sastāda maiņas, ievērojot iestatījumus, darbinieku slodzes, apstiprinātās brīvdienas un slimības lapas. AprēķinātStundas katram darbiniekam salīdzina ieplānotās stundas ar mēneša normu, noteiktTrūkumu atrod intervālus, kuros nepietiek darbinieku, atrastAizvietotājus sastāda aizvietotāju kandidātu sarakstu, bet dzēst dzēš grafiku no šodienas. Versija nepieciešama, lai atklātu vienlaicīgas izmaiņas. Šī klase realizē sistēmas galveno mērķi.
 
-Maiņa attēlo vienu darbinieka maiņu: datumu, sākumu, beigas un darbinieka vārdu ieraksta izveides brīdī. Metode aprēķinātGarumu nosaka maiņas stundas, piešķirt piešķir maiņu darbiniekam, bet pārbaudītIerobežojumus pārbauda maiņas garumu, atpūtas laiku un to, vai darbiniekam tajā dienā jau nav maiņas. Darbinieka vārds tiek glabāts, lai maiņa saglabātos vēsturē arī pēc konta dzēšanas.
+Maiņa attēlo vienu darbinieka maiņu: datumu, sākumu un beigas; katrai maiņai ir norādīts darbinieks. Metode aprēķinātGarumu nosaka maiņas stundas, piešķirt piešķir maiņu darbiniekam, bet pārbaudītIerobežojumus pārbauda maiņas garumu, atpūtas laiku un to, vai darbiniekam tajā dienā jau nav maiņas. Brīvās maiņas netiek glabātas kā atsevišķi ieraksti; tās aprēķina no iestatījumiem un esošajām maiņām.
 
 *Prombūtņu klases*
 
-BrīvdienuPieteikums glabā darbinieka pieprasīto periodu, iemeslu, statusu (‘Gaida’, ‘Apstiprināts’, ‘Noraidīts’), noraidīšanas iemeslu un izskatīšanas laiku. Metodes apstiprināt un noraidīt maina statusu un fiksē izskatītāju, bet pārklājasAr pārbauda, vai periods nepārklājas ar citu periodu. Klase nepieciešama, jo apstiprinātas brīvdienas ietekmē grafika sastādīšanu.
+BrīvdienuPieteikums glabā darbinieka pieprasīto periodu, iemeslu, statusu (‘Gaida’, ‘Apstiprināts’, ‘Noraidīts’), noraidīšanas iemeslu, iesniegšanas laiku un izskatīšanas laiku. Metodes apstiprināt un noraidīt maina statusu un fiksē izskatītāju, bet pārklājasAr pārbauda, vai periods nepārklājas ar citu periodu. Klase nepieciešama, jo apstiprinātas brīvdienas ietekmē grafika sastādīšanu.
 
-SlimībasLapa glabā slimības periodu un iesniegšanas laiku (bez slimības iemesla). Metode reģistrēt saglabā lapu, bet atbrīvotMaiņas atzīmē darbinieka maiņas šajā periodā kā brīvas un atgriež to skaitu. Tā ir saistīta ar aizvietošanas procesu.
+SlimībasLapa glabā slimības periodu un iesniegšanas laiku (bez slimības iemesla). Metode reģistrēt saglabā lapu, bet atbrīvotMaiņas izdzēš darbinieka maiņas šajā periodā un atgriež to skaitu; to laiks tiek aprēķināts kā brīvs. Tā ir saistīta ar aizvietošanas procesu.
 
 *Atbalsta klases*
 
-ReģistrācijasSaite glabā saites kodu, lomu, slodzi (darbinieka saitei), izveides laiku, derīguma beigas un lietošanas statusu. Metode ģenerētKodu izveido neuzminamu kodu, irDerīga pārbauda derīgumu un lietošanas statusu, bet izmantot reģistrē jaunu lietotāju ar saitē noteikto lomu un piesaisti. Šī klase aizstāj nereģistrēta lietotāja klasi: reģistrācija notiek tikai ar saiti, tāpēc sistēmā nav atsevišķa objekta “nereģistrēts lietotājs”.
+ReģistrācijasSaite glabā koda jaucējkodu, lomu, slodzi (darbinieka saitei), izveides laiku, derīguma beigas un izmantošanas laiku. Metode ģenerētKodu izveido neuzminamu kodu, irDerīga pārbauda derīgumu un izmantošanas laiku, bet izmantot reģistrē jaunu lietotāju ar saitē noteikto lomu un piesaisti. Šī klase aizstāj nereģistrēta lietotāja klasi: reģistrācija notiek tikai ar saiti, tāpēc sistēmā nav atsevišķa objekta “nereģistrēts lietotājs”.
 
-VēsturesIeraksts glabā darbības veicēja vārdu un lomu, darbības veidu, objekta veidu, veco un jauno vērtību un laiku. Metode ierakstīt pievieno ierakstu vienā transakcijā ar pašu darbību, bet atlasīt izgūst ierakstus pēc lomas un laika perioda. Klase nodrošina izsekojamību un grafika rediģēšanas vēstures funkciju.
+VēsturesIeraksts glabā atsauci uz darbības veicēju, kā arī darbības veidu, objekta veidu, objekta nosaukumu, veco un jauno vērtību un laiku; lietotāja vārdu un lomu iegūst no saglabātā lietotāja ieraksta. Metode ierakstīt pievieno ierakstu vienā transakcijā ar pašu darbību, bet atlasīt izgūst ierakstus pēc lomas un laika perioda. Klase nodrošina izsekojamību un grafika rediģēšanas vēstures funkciju.
 
-EpastaPaziņojums attēlo e-pasta ziņojumu (adresāts, tēma, teksts, notikums). Metode sagatavot izveido ziņojuma saturu atbilstoši notikumam (piemēram, jauns pieteikums vai grafika izmaiņas), bet nosūtīt nosūta to un atgriež, vai tas izdevās. Paziņojumi netiek glabāti datu bāzē.
+EpastaPaziņojums attēlo e-pasta ziņojumu (adresāts, tēma, teksts, notikums, atsūtīšanas laiks). Metode sagatavot izveido ziņojuma saturu atbilstoši notikumam (piemēram, jauns pieteikums vai grafika izmaiņas), bet nosūtīt nosūta to un atgriež, vai tas izdevās. Paziņojumi netiek glabāti datu bāzē.
 
 ### 3.1.2. Klašu savstarpējās attiecības
 
 *Mantošana*. Klases Darbinieks, VecākaisDarbinieks, UzņēmumaAdministrators un SistēmasAdministrators manto abstrakto klasi ReģistrētsLietotājs. Mantošana izvēlēta tāpēc, ka visām lomām ir kopīgs profils un kopīgas funkcijas (autorizācija, profila pārvaldība), un tā ļauj tās aprakstīt vienu reizi. Klase ReģistrētsLietotājs ir abstrakta, jo katrs lietotājs ir konkrētas lomas pārstāvis. Mantošanas bultiņas vērstas uz bāzes klasi. USE CASE diagrammā uzņēmuma administrators papildus vispārina vecāko darbinieku; klašu diagrammā šī attiecība netiek dublēta, jo lomu tiesības tiek pārbaudītas atsevišķi (skat. 3.1.1. apakšnodaļu).
 
-Kompozīcija. Kompozīcija (aizpildīts rombs) izvēlēta tur, kur daļa ir veseluma strukturāla sastāvdaļa, nevar pastāvēt bez tā un tiek dzēsta kopā ar to.
+*Kompozīcija*. Kompozīcija (aizpildīts rombs) izvēlēta tur, kur daļa ir veseluma strukturāla sastāvdaļa, nevar pastāvēt bez tā un tiek dzēsta kopā ar to.
 
-- Uzņēmums 1 – 0..* Filiāle. Filiāle pieder tieši vienam uzņēmumam. Dzēšot uzņēmumu, tiek dzēstas arī tā filiāles.
-- Filiāle 1 – 0..7 DarbaLaiks un 1 – 0..* NodrošinājumaIntervāls. Darba laiks tiek norādīts ne vairāk kā vienu reizi katrai nedēļas dienai (līdz septiņiem ierakstiem). Intervālu skaits katrai dienai nav ierobežots. Maksimālais maiņas garums un minimālais atpūtas laiks ir Filiāles atribūti, tāpēc atsevišķa iestatījumu klase vai kompozīcija nav nepieciešama.
+- Uzņēmums 1 – 0..* Filiāle. Filiāle pieder tieši vienam uzņēmumam. Dzēšot uzņēmumu, tas un tā filiāles tiek atzīmētas ar dzēšanas karogu, saglabājot datus vēsturei.
+- Uzņēmums 1 – 0..* UzņēmumaAdministrators. Uzņēmuma administrators ir uzņēmuma konts; uzņēmuma dzēšana loģiski dzēš arī tā lietotājus, tāpēc saite modelēta kā kompozīcija. Kardinalitāte 0..* izvēlēta, jo uzņēmums tiek izveidots pirms pirmā administratora reģistrācijas; pēc reģistrācijas uzņēmumam jāpaliek vismaz vienam administratoram. Ieraksti netiek fiziski dzēsti, lai saglabātu vēsturi.
+- Filiāle 1 – 0..7 DarbaLaiks un 1 – 0..* NodrošinājumaIntervāls. Darba laiks tiek norādīts ne vairāk kā vienu reizi katrai nedēļas dienai (līdz septiņiem ierakstiem). Intervālu skaits katrai dienai nav ierobežots.
 - Filiāle 1 – 0..* DarbaGrafiks un DarbaGrafiks 1 – 0..* Maiņa. Filiālei ir atsevišķs grafiks katram mēnesim, un grafiks sastāv no maiņām. Piemēram, dzēšot mēneša grafiku, tiek dzēstas arī visas tā maiņas.
 
 *Agregācija*. Agregācija (tukšs rombs) izvēlēta tur, kur objekts ir piesaistīts veselumam, bet ir neatkarīgs lietotāja objekts un var pastāvēt arī bez tā.
 
-- Uzņēmums 1 – 0..* UzņēmumaAdministrators. Uzņēmuma administrators ir lietotāja konts, nevis uzņēmuma strukturāla daļa, tāpēc saite ir agregācija. Kardinalitāte 0..* izvēlēta, jo uzņēmums tiek izveidots pirms pirmā administratora reģistrācijas; pēc reģistrācijas uzņēmumam jāpaliek vismaz vienam administratoram.
 - Filiāle 1 – 0..* Darbinieks un Filiāle 1 – 0..* VecākaisDarbinieks. Darbinieks un vecākais darbinieks ir lietotāja konti, kas pieder vienai filiālei, bet kā lietotāja objekti var pastāvēt neatkarīgi no filiāles. Tāpēc šīs saites ir agregācija, nevis kompozīcija.
 
 *Asociācijas*. Asociācija izvēlēta, ja objekti ir saistīti, bet viens nepārtrauc otra pastāvēšanu.
 
-- Maiņa 0..* – 0..1 Darbinieks. Darbiniekam var būt daudz maiņu. Maiņa var būt bez darbinieka (brīva maiņa vai dzēsta darbinieka maiņa), tāpēc 0..1.
-- Darbinieks 1 – 0..* BrīvdienuPieteikums un 1 – 0..* SlimībasLapa. Šīs attiecības nav kompozīcija, jo pēc darbinieka konta dzēšanas iepriekšējo periodu apstiprinātie pieteikumi un slimības lapas paliek vēsturē.
+- Maiņa 0..* – 1 Darbinieks. Darbiniekam var būt daudz maiņu, un katrai maiņai ir tieši viens darbinieks. Maiņa bez darbinieka netiek glabāta; brīvās maiņas tiek aprēķinātas no iestatījumiem un esošajām maiņām.
+- Darbinieks 1 – 0..* BrīvdienuPieteikums un 1 – 0..* SlimībasLapa. Šīs attiecības nav kompozīcija, jo darbinieka konts tiek dzēsts loģiski un iepriekšējo periodu apstiprinātie pieteikumi un slimības lapas paliek vēsturē.
 - BrīvdienuPieteikums 0..* – 0..1 ReģistrētsLietotājs. Pieteikumu var izskatīt jebkura loma ar tiesībām (vecākais darbinieks vai administrators), tāpēc saite ir ar bāzes klasi. Pirms izskatīšanas izskatītāja nav (0..1).
 - ReģistrācijasSaite 0..* – 0..1 Uzņēmums un 0..* – 0..1 Filiāle. Saite attiecas tieši uz vienu no šiem objektiem: uzņēmuma administratora saite uz uzņēmumu, bet vadītāja un darbinieka saite uz filiāli.
-- VēsturesIeraksts 0..* – 0..1 ReģistrētsLietotājs. Katru darbību veic viens lietotājs. Pēc lietotāja dzēšanas ieraksts paliek ar saglabātu vārdu un lomu, tāpēc 0..1.
+- VēsturesIeraksts 0..* – 1 ReģistrētsLietotājs. Katru darbību veic viens lietotājs. Ieraksts vienmēr paliek saistīts ar saglabāto lietotāja ierakstu.
 - EpastaPaziņojums 0..* – 1 ReģistrētsLietotājs. Katram paziņojumam ir tieši viens adresāts, bet lietotājs var saņemt daudz paziņojumu.
-
-*Atkarība*. Klase ReģistrācijasSaite izmanto klasi ReģistrētsLietotājs ar atkarību «create»: metode izmantot rada jaunu lietotāju atbilstošajā lomā. Tā nav pastāvīga saite, jo pēc reģistrācijas lietotājs un saite vairs nav tieši saistīti.
-
-Visas diagrammā attēlotās attiecības izriet no sistēmas funkcionalitātes, lietotāju lomām un USE CASE diagrammas, un diagrammā nav neizmantotu vai nepamatotu attiecību.
 
 ## 3.2. Entītiju relāciju datu modelis
 
-Konceptuālais datu modelis izstrādāts Pītera Čena (Peter Chen) notācijā. ER diagramma attēlota 3. pielikumā un ir pieejama arī drawio failā `diagrams/er_diagramm.drawio`. Diagrammā lietoti šādi apzīmējumi: taisnstūris apzīmē entītiju, dubultais taisnstūris – vājo entītiju, elipse – atribūtu, pasvītrots atribūts ir identificējošais atribūts, atribūts ar pārtrauktu pasvītru ir vājās entītijas daļējā atslēga, rombs apzīmē relāciju, bet dubultais rombs – identificējošo relāciju. Kardinalitātes diagrammā norādītas ar `1` un `M`; neobligātās saites un minimālās kardinalitātes skaidrotas tekstā.
+Konceptuālais datu modelis izstrādāts Pītera Čena (Peter Chen) notācijā. ER diagramma attēlota 3. pielikumā. Diagrammā lietoti šādi apzīmējumi: taisnstūris apzīmē entītiju, dubultais taisnstūris – vājo entītiju, elipse – atribūtu, pasvītrots atribūts ir identificējošais atribūts, atribūts ar pārtrauktu pasvītru ir vājās entītijas daļējā atslēga, rombs apzīmē relāciju, bet dubultais rombs – identificējošo relāciju. Kardinalitātes diagrammā norādītas ar `1` un `M`; neobligātās saites un minimālās kardinalitātes skaidrotas tekstā.
 
-ER modelī iekļautas 11 entītijas: Uzņēmums, Filiāle, Lietotājs, Darba laiks, Nodrošinājuma intervāls, Darba grafiks, Maiņa, Brīvdienu pieteikums, Slimības lapa, Reģistrācijas saite un Darbību vēsture. Modelī apzināti nav iekļautas tehniskās entītijas Sesija un E-pasta maiņas pieprasījums, kā arī lielākā daļa tehnisko lauku (ārējās atslēgas, izveides laiki, grafika versija), jo tie pieder loģiskajam datu modelim. Loma un filiāles dalība nav atsevišķas entītijas: loma ir lietotāja atribūts, bet filiāles dalība – relācija “strādā” ar atribūtu Slodze.
+ER modelī iekļautas 11 entītijas: Uzņēmums, Filiāle, Lietotājs, Darba laiks, Nodrošinājuma intervāls, Darba grafiks, Maiņa, Brīvdienu pieteikums, Slimības lapa, Reģistrācijas saite un Darbību vēsture. Modelī apzināti nav iekļautas tehniskās entītijas Sesija un E-pasta maiņas pieprasījums, kā arī tehniskie lauki (ārējās atslēgas, ierakstu identifikatori, izveides laiki, grafika versija). Loma un filiāles dalība nav atsevišķas entītijas: loma ir lietotāja atribūts, bet filiāles dalība – relācija “strādā” ar atribūtu Slodze.
 
 ### 3.2.1. Entītijas un to atribūti
 
-**Uzņēmums.** Uzņēmums ir sistēmas klients, kuram pieder filiāles, lietotāji un ar tiem saistītie dati. Konceptuālajā modelī identificējošais atribūts ir `Nosaukums`, kas sistēmā ir unikāls. Tā kā nosaukums ir maināms (1.2.3.6. punkts), loģiskajā modelī primārā atslēga ir mākslīgs identifikators, bet nosaukuma unikalitāti nodrošina atsevišķa normalizētā atslēga (3.3.1. apakšnodaļa). Uzņēmums nepieciešams, lai nodalītu dažādu klientu datus un nodrošinātu piekļuves apjomu katram uzņēmumam atsevišķi.
+**Uzņēmums.** Uzņēmums ir sistēmas klients, kuram pieder filiāles, lietotāji un ar tiem saistītie dati. Konceptuālajā modelī identificējošais atribūts ir `Nosaukums`, kas sistēmā ir unikāls. Uzņēmums nepieciešams, lai nodalītu dažādu klientu datus un nodrošinātu piekļuves apjomu katram uzņēmumam atsevišķi. Uzņēmums netiek fiziski dzēsts, lai saglabātu atsauces no lietotājiem, filiālēm un darbību vēstures.
 
-**Filiāle.** Filiāle ir vājā entītija, jo tās nosaukums ir unikāls tikai konkrētā uzņēmuma ietvaros. Daļējā atslēga ir `Nosaukums`, bet pilnu identitāti veido īpašnieks `Uzņēmums` kopā ar šo nosaukumu. Arī filiāles nosaukums un adrese ir maināmi (1.2.4.5. punkts), tāpēc loģiskajā modelī lieto mākslīgu identifikatoru un atsevišķu unikālu atslēgu `(uzņēmums, normalizēts nosaukums)`. Filiāle glabā `Adresi`, `Maksimālo maiņas garumu` un `Minimālo atpūtas laiku`; šie divi pēdējie atribūti ir vispārējie grafika ierobežojumi, kas attiecas uz visiem filiāles mēnešiem. Filiāle ir sistēmas centrālā struktūrvienība, jo tai pieder darba laiks, nodrošinājuma intervāli, darba grafiki un filiāles lietotāji.
+**Filiāle.** Filiāle ir vājā entītija, jo tās nosaukums ir unikāls tikai konkrētā uzņēmuma ietvaros. Daļējā atslēga ir `Nosaukums`, bet pilnu identitāti veido īpašnieks `Uzņēmums` kopā ar šo nosaukumu. . Filiāle glabā `Adresi`, `Maksimālo maiņas garumu` un `Minimālo atpūtas laiku`; šie divi pēdējie atribūti ir vispārējie grafika ierobežojumi, kas attiecas uz visiem filiāles mēnešiem. Filiāle ir sistēmas centrālā struktūrvienība, jo tai pieder darba laiks, nodrošinājuma intervāli, darba grafiki un filiāles lietotāji. Filiāle netiek fiziski dzēsta.
 
-**Lietotājs.** Lietotājs ir persona ar kontu sistēmā. Konceptuālajā modelī identificējošais atribūts ir `E-pasts`, kas ir unikāls visā sistēmā. E-pasts ir maināms (1.2.2.3. punkts), tāpēc tas nevar būt primārā atslēga; loģiskajā modelī lieto mākslīgu identifikatoru un atsevišķu normalizētu e-pasta atslēgu. Entītija glabā `Vārdu`, `Uzvārdu`, `Paroles jaucējkodu` un `Lomu`. Loma ir atribūts, nevis atsevišķa priekšmeta entītija, jo tā ir fiksēts klasifikators ar četrām vērtībām un tai nav savas neatkarīgas datu struktūras; loģiskajā modelī to atbalsta neliela lomu klasifikatora tabula ar stabilu kodu un hierarhijas līmeni. Piesaiste uzņēmumam un filiālei attēlota ar relācijām, bet darbinieka slodze – kā relācijas “strādā” atribūts. Uzņēmuma administratoram ir tikai uzņēmums, darbiniekam un vecākajam darbiniekam — uzņēmums un filiāle, bet sistēmas administratoram nav neviena no tiem. Lietotāju var pārvietot uz citu tā paša uzņēmuma filiāli (3.1.1. apakšnodaļa).
+**Lietotājs.** Lietotājs ir persona ar kontu sistēmā. Konceptuālajā modelī identificējošais atribūts ir `E-pasts`, kas ir unikāls visā sistēmā. Entītija glabā `Vārdu`, `Uzvārdu`, `Paroles jaucējkodu` un `Lomu`. Loma ir atribūts, nevis atsevišķa priekšmeta entītija, jo tā ir fiksēts klasifikators ar četrām vērtībām un tai nav savas neatkarīgas datu struktūras. Piesaiste uzņēmumam un filiālei attēlota ar relācijām, bet darbinieka slodze – kā relācijas “strādā” atribūts. Uzņēmuma administratoram ir tikai uzņēmums, darbiniekam un vecākajam darbiniekam — uzņēmums un filiāle, bet sistēmas administratoram nav neviena no tiem. Lietotāju var pārvietot uz citu tā paša uzņēmuma filiāli (3.1.1. apakšnodaļa). Lietotājs netiek fiziski dzēsts, lai saglabātu atsauces no maiņām, pieteikumiem, slimības lapām un darbību vēstures.
 
 **Darba laiks.** Darba laiks ir vājā entītija, kas pieder filiālei. Daļējā atslēga ir `Nedēļas diena`, jo vienai filiālei katrā nedēļas dienā var būt ne vairāk kā viens darba laika ieraksts. Entītija glabā `Sākumu` un `Beigas`; diena, kurai ieraksta nav, tiek uzskatīta par filiāles slēgto dienu. Darba laiks nepieciešams, lai pārbaudītu, vai maiņa un nodrošinājuma intervāls atrodas filiāles darba laikā.
 
 **Nodrošinājuma intervāls.** Nodrošinājuma intervāls ir vājā entītija, kas pieder konkrētam darba laika ierakstam. Daļējā atslēga ir `Intervāla sākums`, jo vienas dienas intervāli nedrīkst pārklāties, tāpēc sākuma laiks ir unikāls konkrētajā darba dienā. Entītija glabā `Intervāla beigas` un `Darbinieku skaitu`. Intervāli nosaka, cik darbinieku katrā dienas daļā jāieplāno, un ir pamats stundu trūkuma aprēķinam.
 
-**Darba grafiks.** Darba grafiks ir vājā entītija, kas pieder filiālei. Daļējā atslēga ir `Gads` un `Mēnesis`: vienai filiālei vienā mēnesī var būt viens grafiks. Entītijai nav citu biznesa atribūtu; grafika versija un ģenerēšanas laiks ir tehniskie lauki, kas tiek pievienoti loģiskajā modelī un ER diagrammā nav attēloti. Grafiks nepieciešams, lai apvienotu viena mēneša maiņas un atbalstītu vienlaicīgas izmaiņas.
+**Darba grafiks.** Darba grafiks ir vājā entītija, kas pieder filiālei. Daļējā atslēga ir `Gads` un `Mēnesis`: vienai filiālei vienā mēnesī var būt viens grafiks. Entītijai nav citu biznesa atribūtu; grafika versija un izveides laiks ir tehniskie lauki, kas ER diagrammā nav attēloti. Grafiks nepieciešams, lai apvienotu viena mēneša maiņas un atbalstītu vienlaicīgas izmaiņas.
 
-**Maiņa.** Maiņa ir vājā entītija, kas pieder darba grafikam. Sākotnēji identitāti noteica grafiks, `Datums`, `Sākums`, `Beigas` un piešķirtais darbinieks, bet brīvajai maiņai darbinieks nav norādīts. Entītija glabā `Darbinieka vārdu`, kas saglabā ieraksta vēsturisko piederību arī pēc lietotāja dzēšanas vai maiņas pārpiešķiršanas. Maiņa ir galvenais grafika ieraksts: tā glabā konkrēto darba laiku, atbalsta brīvās maiņas un aizvietošanu.
+**Maiņa.** Maiņa ir vājā entītija, kas pieder lietotājam. Katrai maiņai ir tieši viens darbinieks; maiņa bez darbinieka netiek glabāta. Identitāti nosaka lietotājs un daļējā atslēga `Datums`, tāpēc vienam darbiniekam vienā dienā ir ne vairāk kā viena maiņa.  Entītija glabā `Datums`, `Sākums` un `Beigas`. Darba grafiks ar maiņu saistīts ar parastu relāciju “satur”, nevis identificējošo relāciju. Brīvās maiņas ir aprēķināts skats no iestatījumiem un esošajām maiņām, nevis atsevišķi ieraksti. Maiņa ir galvenais grafika ieraksts: tā glabā konkrēto darba laiku un atbalsta aizvietošanu.
 
-**Brīvdienu pieteikums.** Brīvdienu pieteikums ir vājā entītija, kas pieder lietotājam, kurš to iesniedz. Entītija glabā `Beigu datumu`, `Iemeslu`, `Statusu` (‘Gaida’, ‘Apstiprināts’, ‘Noraidīts’), `Noraidīšanas iemeslu`, `Izskatīšanas laiku` un `Darbinieka vārdu`. Pieteikums glabā arī filiāles vēsturisko piederību, lai pēc lietotāja pārvietošanas vai dzēšanas saglabātos piekļuves apjoms un vēsture. Pieteikums nepieciešams, lai darbinieks varētu pieteikt vēlamās brīvdienas, bet vecākais darbinieks vai administrators – tās apstiprināt vai noraidīt; izskatītājs attēlots kā atsevišķa neobligāta relācija. `Iemesls` tiek glabāts tikai pieteikumā un netiek iekļauts darbību vēsturē vai e-pasta paziņojumos.
+**Brīvdienu pieteikums.** Brīvdienu pieteikums ir vājā entītija, kas pieder lietotājam, kurš to iesniedz. Daļējā atslēga ir `Sākuma datums` un `Iesniegšanas laiks`. Entītija glabā `Sākuma datumu`, `Beigu datumu`, `Iemeslu`, `Statusu` (‘Gaida’, ‘Apstiprināts’, ‘Noraidīts’), `Noraidīšanas iemeslu`, `Iesniegšanas laiku` un `Izskatīšanas laiku`. Pieteikums nepieciešams, lai darbinieks varētu pieteikt vēlamās brīvdienas, bet vecākais darbinieks vai administrators – tās apstiprināt vai noraidīt; izskatītājs attēlots kā atsevišķa neobligāta relācija. `Iemesls` tiek glabāts tikai pieteikumā un netiek iekļauts darbību vēsturē vai e-pasta paziņojumos.
 
-**Slimības lapa.** Slimības lapa ir vājā entītija, kas pieder lietotājam. Entītija glabā `Beigu datumu`, `Iesniegšanas laiku`, `Darbinieka vārdu` un filiāles vēsturisko piederību. Slimības lapa tiek pieņemta kā fakts bez apstiprināšanas, un slimības iemesls vai diagnoze sistēmā netiek glabāta. Tā nepieciešama, lai slimības periodā atbrīvotu darbinieka maiņas un neplānotu viņu grafikā.
+**Slimības lapa.** Slimības lapa ir vājā entītija, kas pieder lietotājam. Daļējā atslēga ir `Sākuma datums`. Entītija glabā `Sākuma datumu`, `Beigu datumu` un `Iesniegšanas laiku`. Slimības lapa tiek pieņemta kā fakts bez apstiprināšanas, un slimības iemesls vai diagnoze sistēmā netiek glabāta. Tā nepieciešama, lai slimības periodā izdzēstu darbinieka maiņas un neplānotu viņu grafikā.
 
-**Reģistrācijas saite.** Reģistrācijas saite ir patstāvīga entītija, kuras identificējošais atribūts ir `Koda jaucējkods` – nejauši ģenerēta un unikāla saites koda jaucējkods. Entītija glabā `Lomu`, `Slodzi` (tikai darbinieka saitei), izveides laiku, `Derīguma termiņu` un izmantošanas laiku. Saite nepieciešama, jo reģistrācija sistēmā ir iespējama tikai pēc uzaicinājuma; tā nosaka jaunā lietotāja lomu un piesaistes apjomu. `Koda jaucējkods` nav tehniskā primārās atslēgas aizstājējs, bet gan lietotājam nododamais unikālais saites koda jaucējkods, tāpēc tas ir būtisks priekšmeta jomas atribūts. Pilnu kodu lietotājam parāda vienu reizi tā izveides brīdī un datu bāzē neglabā. Izveidotājs un mērķa uzņēmums vai filiāle attēloti ar relācijām.
+**Reģistrācijas saite.** Reģistrācijas saite ir patstāvīga entītija, kuras identificējošais atribūts ir `Koda jaucējkods` – nejauši ģenerēta un unikāla saites koda jaucējkods. ER diagrammā attēloti `Loma`, `Slodze` (tikai darbinieka saitei), `Derīguma termiņš` un `Izmantošanas laiks`; izveides laiks ir tehniskais lauks. Saite nepieciešama, jo reģistrācija sistēmā ir iespējama tikai pēc uzaicinājuma; tā nosaka jaunā lietotāja lomu un piesaistes apjomu. Pilnu kodu lietotājam parāda vienu reizi tā izveides brīdī un datu bāzē neglabā. Izveidotājs, saites izveidotais lietotājs un mērķa uzņēmums vai filiāle attēloti ar relācijām: `izveido` norāda saites autoru, bet `izmanto` – lietotāju, kas ar šo saiti reģistrējies.
 
-**Darbību vēsture.** Darbību vēsture ir patstāvīga entītija, kas glabā audita ierakstus. Tās atribūti ir `Laiks`, `Darbības veids`, `Objekta veids`, `Objekta nosaukums`, `Vecā vērtība`, `Jaunā vērtība`, `Lietotāja vārds`, `Loma`, `Uzņēmuma nosaukums` un `Filiāles nosaukums`. Ieraksts saglabā darbības brīža vārdu, lomu, uzņēmuma un filiāles nosaukumu, tāpēc tas paliek lasāms arī pēc lietotāja, uzņēmuma vai filiāles dzēšanas. Vēsture nepieciešama, lai nodrošinātu izsekojamību, grafika labojumu vēsturi un piekļuves kontroli atbilstoši lietotāja lomai.
+**Darbību vēsture.** Darbību vēsture ir patstāvīga entītija, kas glabā audita ierakstus. Tās atribūti ir `Laiks`, `Darbības veids`, `Objekta veids`, `Objekta nosaukums`, `Vecā vērtība` un `Jaunā vērtība`.  Vēsture nepieciešama, lai nodrošinātu izsekojamību, grafika labojumu vēsturi un piekļuves kontroli atbilstoši lietotāja lomai.
 
 ### 3.2.2. Entītiju savstarpējās relācijas
 
@@ -1094,35 +1092,37 @@ ER modelī iekļautas 11 entītijas: Uzņēmums, Filiāle, Lietotājs, Darba lai
 
 **Filiāle – sastāda – Darba grafiks (1 : M, identificējošā).** Viena filiāle sastāda vienu vai vairākus mēneša grafikus. Katrs darba grafiks pieder tieši vienai filiālei un attiecas uz vienu gadu un mēnesi.
 
-**Darba grafiks – satur – Maiņa (1 : M, identificējošā).** Viens darba grafiks satur vienu vai vairākas maiņas. Katra maiņa pieder tieši vienam darba grafikam un bez tā nevar pastāvēt.
+**Darba grafiks – satur – Maiņa (1 : M).** Viens darba grafiks satur vienu vai vairākas maiņas. Katrai maiņai ir tieši viens darba grafiks. Tā kā maiņas identitāti nosaka lietotājs un datums, šī ir parasta, nevis identificējošā relācija.
 
-**Lietotājs – veic – Maiņa (1 : M, neobligāta).** Viens lietotājs var veikt vienu vai vairākas maiņas. Katra maiņa var būt piesaistīta vienam lietotājam vai arī būt brīva; brīvajai maiņai lietotājs nav norādīts, tāpēc saite ir neobligāta.
+**Lietotājs – veic – Maiņa (1 : M, identificējošā).** Viens lietotājs var veikt vienu vai vairākas maiņas. Katrai maiņai ir tieši viens lietotājs; maiņa bez lietotāja netiek glabāta, tāpēc saite ir obligāta. Tā kā Maiņa ir vājā entītija, šī ir identificējošā relācija, kas kopā ar daļējo atslēgu `Datums` nosaka maiņas identitāti. Brīvās maiņas tiek aprēķinātas no iestatījumiem un esošajām maiņām.
 
-**Lietotājs – iesniedz – Brīvdienu pieteikums (1 : M, identificējošā).** Viens lietotājs iesniedz vienu vai vairākus brīvdienu pieteikumus. Kamēr lietotājs pastāv, katrs brīvdienu pieteikums pieder tieši vienam iesniedzējam. Pēc lietotāja dzēšanas apstiprinātais pieteikums saglabājas ar darbinieka vārdu un filiāles vēsturisko piederību, tāpēc saite kļūst neobligāta; neapstiprinātie pieteikumi tiek dzēsti (1.2.2.11. punkts).
+**Lietotājs – iesniedz – Brīvdienu pieteikums (1 : M, identificējošā).** Viens lietotājs iesniedz vienu vai vairākus brīvdienu pieteikumus. Kamēr lietotājs pastāv, katrs brīvdienu pieteikums pieder tieši vienam iesniedzējam. Pēc lietotāja loģiskās dzēšanas apstiprinātais pieteikums saglabājas un paliek saistīts ar saglabāto lietotāja ierakstu, no kura iegūst vārdu un filiāli; neapstiprinātie pieteikumi tiek dzēsti (1.2.2.11. punkts).
 
 **Lietotājs – izskata – Brīvdienu pieteikums (1 : M, neobligāta).** Viens lietotājs var izskatīt vienu vai vairākus brīvdienu pieteikumus. Katrs pieteikums var būt izskatīts tikai vienu reizi; pirms izskatīšanas izskatītājs nav norādīts, tāpēc saite ir neobligāta.
 
-**Lietotājs – iesniedz – Slimības lapa (1 : M, identificējošā).** Viens lietotājs iesniedz vienu vai vairākas slimības lapas. Kamēr lietotājs pastāv, katra slimības lapa pieder tieši vienam lietotājam. Pēc lietotāja dzēšanas slimības lapa saglabājas ar darbinieka vārdu un filiāles vēsturisko piederību, tāpēc saite kļūst neobligāta (1.2.2.11. punkts).
+**Lietotājs – iesniedz – Slimības lapa (1 : M, identificējošā).** Viens lietotājs iesniedz vienu vai vairākas slimības lapas. Kamēr lietotājs pastāv, katra slimības lapa pieder tieši vienam lietotājam. Pēc lietotāja loģiskās dzēšanas slimības lapa saglabājas un paliek saistīta ar saglabāto lietotāja ierakstu, no kura iegūst vārdu un filiāli (1.2.2.11. punkts).
+
+**Filiāle – Brīvdienu pieteikums / Slimības lapa.** Atsevišķa relācija nav paredzēta: pieteikuma un slimības lapas filiāle tiek iegūta no iesniedzēja lietotāja piesaistes.
 
 **Lietotājs – izveido – Reģistrācijas saite (1 : M).** Viens lietotājs izveido vienu vai vairākas reģistrācijas saites. Katra reģistrācijas saite ir izveidota tieši vienam lietotājam, kurš ir tās autors.
+
+**Lietotājs – izmanto – Reģistrācijas saite (1 : 1, neobligāta).** Viens lietotājs ir izveidots ar ne vairāk kā vienu reģistrācijas saiti, un viena saite izveido ne vairāk kā vienu lietotāju. Sistēmas administratoram šādas saites nav, un saite var palikt neizmantota; tāpēc minimālā kardinalitāte abās pusēs ir 0..1, bet diagrammā attēlota maksimālā kardinalitāte 1 : 1. `izveido` attiecas uz saites autoru, bet `izmanto` uz saites izveidoto lietotāju.
 
 **Uzņēmums – uzaicina – Reģistrācijas saite (1 : M, neobligāta).** Viens uzņēmums var būt norādīts vienā vai vairākās reģistrācijas saitēs. Katra uzņēmuma administratora saite attiecas tieši uz vienu uzņēmumu; darbinieka un vecākā darbinieka saitei uzņēmums nav norādīts.
 
 **Filiāle – uzaicina – Reģistrācijas saite (1 : M, neobligāta).** Viena filiāle var būt norādīta vienā vai vairākās reģistrācijas saitēs. Katra darbinieka vai vecākā darbinieka saite attiecas tieši uz vienu filiāli; uzņēmuma administratora saitei filiāle nav norādīta.
 
-**Lietotājs – veic – Darbību vēsture (1 : M, neobligāta).** Viens lietotājs var veikt vienu vai vairākas darbības, kas tiek ierakstītas vēsturē. Katrs vēstures ieraksts var būt saistīts ar vienu lietotāju; pēc lietotāja dzēšanas ieraksts saglabā lietotāja vārdu un lomu.
+**Lietotājs – veic – Darbību vēsture (1 : M, obligāta).** Viens lietotājs var veikt vienu vai vairākas darbības, kas tiek ierakstītas vēsturē. Katrs vēstures ieraksts ir saistīts ar vienu lietotāju; pēc lietotāja loģiskās dzēšanas ieraksts paliek saistīts ar saglabāto lietotāja ierakstu, no kura iegūst vārdu un lomu.
 
-**Uzņēmums – attiecas – Darbību vēsture (1 : M, neobligāta).** Viens uzņēmums var būt saistīts ar vienu vai vairākiem vēstures ierakstiem. Katrs vēstures ieraksts var attiekties uz vienu uzņēmumu; pēc uzņēmuma dzēšanas ieraksts saglabā uzņēmuma nosaukumu.
+**Uzņēmums – attiecas – Darbību vēsture (1 : M, neobligāta).** Viens uzņēmums var būt saistīts ar vienu vai vairākiem vēstures ierakstiem. Katrs vēstures ieraksts var attiekties uz vienu uzņēmumu; pēc uzņēmuma loģiskās dzēšanas ieraksts paliek saistīts ar saglabāto uzņēmuma ierakstu, no kura iegūst nosaukumu.
 
-**Filiāle – attiecas – Darbību vēsture (1 : M, neobligāta).** Viena filiāle var būt saistīta ar vienu vai vairākiem vēstures ierakstiem. Katrs vēstures ieraksts var attiekties uz vienu filiāli; pēc filiāles dzēšanas ieraksts saglabā filiāles nosaukumu.
+**Filiāle – attiecas – Darbību vēsture (1 : M, neobligāta).** Viena filiāle var būt saistīta ar vienu vai vairākiem vēstures ierakstiem. Katrs vēstures ieraksts var attiekties uz vienu filiāli; pēc filiāles loģiskās dzēšanas ieraksts paliek saistīts ar saglabāto filiāles ierakstu, no kura iegūst nosaukumu.
 
 ### 3.2.3. Modelēšanas lēmumi un atbilstība sistēmas koncepcijai
 
-ER modelī izmantotas septiņas vājās entītijas: Filiāle, Darba laiks, Nodrošinājuma intervāls, Darba grafiks, Maiņa, Brīvdienu pieteikums un Slimības lapa. To identitāti nosaka īpašnieks kopā ar daļējo atslēgu. Filiāles nosaukums ir unikāls tikai uzņēmuma ietvaros, nedēļas diena – tikai filiāles ietvaros, intervāla sākums – tikai darba dienas ietvaros, bet gads un mēnesis – tikai filiāles ietvaros. Maiņai, Brīvdienu pieteikumam un Slimības lapai dabiskās atslēgas nav viennozīmīgas. Pārējām entītijām saglabātas dabiskās atslēgas.
+ER modelī izmantotas septiņas vājās entītijas: Filiāle, Darba laiks, Nodrošinājuma intervāls, Darba grafiks, Maiņa, Brīvdienu pieteikums un Slimības lapa. To identitāti nosaka īpašnieks kopā ar daļējo atslēgu. Filiāles nosaukums ir unikāls tikai uzņēmuma ietvaros, nedēļas diena – tikai filiāles ietvaros, intervāla sākums – tikai darba dienas ietvaros, bet gads un mēnesis – tikai filiāles ietvaros. Maiņas identitāti nosaka lietotājs un `Datums`, brīvdienu pieteikuma – iesniedzējs, `Sākuma datums` un `Iesniegšanas laiks`, bet slimības lapas – iesniedzējs un `Sākuma datums`. ER diagrammā Maiņai papildus atzīmēts `Sākums`, bet Slimības lapai – `Iesniegšanas laiks`.
 
 Modelī nav daudz-pret-daudziem (M : N) relāciju, jo sistēmas koncepcija nosaka, ka lietotājs pieder vienam uzņēmumam un ne vairāk kā vienai filiālei, grafiks pieder vienai filiālei, bet maiņa – vienam grafikam. Ja nākotnē lietotājs varētu strādāt vairākās filiālēs, relācija “strādā” kļūtu M : N un tās atribūts `Slodze` paliktu uz starpentītijas; pašlaik šāda nepieciešamība sistēmas koncepcijā nav paredzēta.
-
-Atribūti `Darbinieka vārds` (Maiņa, Brīvdienu pieteikums, Slimības lapa) un `Lietotāja vārds`, `Loma`, `Uzņēmuma nosaukums`, `Filiāles nosaukums` (Darbību vēsture) ir apzināta denormalizācija. Tie nav lieki: tie saglabā vēsturisko informāciju pēc lietotāja, uzņēmuma vai filiāles dzēšanas, kā noteikts 1.2.2.11., 1.2.3.9., 1.2.4.7. un 1.2.13.6. punktā. Tāpēc ER modelī tie attēloti kā entītiju atribūti, bet loģiskajā modelī paliek kā momentuzņēmuma (snapshot) lauki.
 
 Loma nav modelēta kā atsevišķa priekšmeta entītija, jo tā ir fiksēts klasifikators ar četrām vērtībām un tai nav savas neatkarīgas datu struktūras; tā attēlota kā `Lietotāja` atribūts. Filiāles dalībnieks nav atsevišķa entītija, jo tā ir saite starp lietotāju un filiāli ar vienu atribūtu `Slodze`; tā attēlota kā relācija “strādā”. Sesija un E-pasta maiņas pieprasījums ir tehniskas tabulas, kas neattiecas uz priekšmeta jomu, tāpēc ER diagrammā nav iekļautas.
 

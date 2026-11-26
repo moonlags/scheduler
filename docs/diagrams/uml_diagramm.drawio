@@ -1,11 +1,11 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Klasu diagramma" id="klasu">
-    <mxGraphModel dx="1392" dy="782" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="2000" math="0" shadow="0">
+    <mxGraphModel dx="1414" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="2000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="base" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;&lt;i&gt;ReģistrētsLietotājs&lt;/i&gt;" vertex="1">
-          <mxGeometry height="386" width="320" x="998" y="40" as="geometry" />
+          <mxGeometry height="412" width="320" x="998" y="40" as="geometry" />
         </mxCell>
         <mxCell id="base_a0" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id : String" vertex="1">
           <mxGeometry height="26" width="320" y="40" as="geometry" />
@@ -25,29 +25,32 @@
         <mxCell id="base_a5" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- izveidesLaiks : DateTime" vertex="1">
           <mxGeometry height="26" width="320" y="170" as="geometry" />
         </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-19" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- dzēsts : boolean" vertex="1">
+          <mxGeometry height="26" width="320" y="196" as="geometry" />
+        </mxCell>
         <mxCell id="base_d" parent="base" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="320" y="196" as="geometry" />
+          <mxGeometry height="8" width="320" y="222" as="geometry" />
         </mxCell>
         <mxCell id="base_m0" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ pieslēgties(epasts, parole) : boolean" vertex="1">
-          <mxGeometry height="26" width="320" y="204" as="geometry" />
-        </mxCell>
-        <mxCell id="base_m1" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ atteikties() : void" vertex="1">
           <mxGeometry height="26" width="320" y="230" as="geometry" />
         </mxCell>
-        <mxCell id="base_m2" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ apskatītProfilu() : void" vertex="1">
+        <mxCell id="base_m1" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ atteikties() : void" vertex="1">
           <mxGeometry height="26" width="320" y="256" as="geometry" />
         </mxCell>
-        <mxCell id="base_m3" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītVārdu(vārds, uzvārds) : void" vertex="1">
+        <mxCell id="base_m2" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ apskatītProfilu() : void" vertex="1">
           <mxGeometry height="26" width="320" y="282" as="geometry" />
         </mxCell>
-        <mxCell id="base_m4" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītEpastu(jaunaisEpasts, parole) : boolean" vertex="1">
+        <mxCell id="base_m3" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītVārdu(vārds, uzvārds) : void" vertex="1">
           <mxGeometry height="26" width="320" y="308" as="geometry" />
         </mxCell>
-        <mxCell id="base_m5" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītParoli(esošā, jaunā) : boolean" vertex="1">
+        <mxCell id="base_m4" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītEpastu(jaunaisEpasts, parole) : boolean" vertex="1">
           <mxGeometry height="26" width="320" y="334" as="geometry" />
         </mxCell>
-        <mxCell id="base_m6" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dzēstKontu(parole) : boolean" vertex="1">
+        <mxCell id="base_m5" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītParoli(esošā, jaunā) : boolean" vertex="1">
           <mxGeometry height="26" width="320" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="base_m6" parent="base" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dzēstKontu(parole) : boolean" vertex="1">
+          <mxGeometry height="26" width="320" y="386" as="geometry" />
         </mxCell>
         <mxCell id="dar" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="Darbinieks" vertex="1">
           <mxGeometry height="164" width="410" x="1366" y="762" as="geometry" />
@@ -158,7 +161,7 @@
           <mxGeometry height="26" width="404" y="138" as="geometry" />
         </mxCell>
         <mxCell id="uzn" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="Uzņēmums" vertex="1">
-          <mxGeometry height="216" width="320" x="585" y="800" as="geometry" />
+          <mxGeometry height="242" width="320" x="585" y="800" as="geometry" />
         </mxCell>
         <mxCell id="uzn_a0" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id : String" vertex="1">
           <mxGeometry height="26" width="320" y="26" as="geometry" />
@@ -169,23 +172,26 @@
         <mxCell id="uzn_a2" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- izveidesLaiks : DateTime" vertex="1">
           <mxGeometry height="26" width="320" y="78" as="geometry" />
         </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-20" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- dzēsts : boolean" vertex="1">
+          <mxGeometry height="26" width="320" y="104" as="geometry" />
+        </mxCell>
         <mxCell id="uzn_d" parent="uzn" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="320" y="104" as="geometry" />
+          <mxGeometry height="8" width="320" y="130" as="geometry" />
         </mxCell>
         <mxCell id="uzn_m0" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ pievienotFiliāli(nosaukums, adrese) : Filiāle" vertex="1">
-          <mxGeometry height="26" width="320" y="112" as="geometry" />
-        </mxCell>
-        <mxCell id="uzn_m1" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītNosaukumu(nosaukums) : boolean" vertex="1">
           <mxGeometry height="26" width="320" y="138" as="geometry" />
         </mxCell>
-        <mxCell id="uzn_m2" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ iegūtFiliāles() : List" vertex="1">
+        <mxCell id="uzn_m1" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītNosaukumu(nosaukums) : boolean" vertex="1">
           <mxGeometry height="26" width="320" y="164" as="geometry" />
         </mxCell>
-        <mxCell id="uzn_m3" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dzēst() : void" vertex="1">
+        <mxCell id="uzn_m2" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ iegūtFiliāles() : List" vertex="1">
           <mxGeometry height="26" width="320" y="190" as="geometry" />
         </mxCell>
+        <mxCell id="uzn_m3" parent="uzn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dzēst() : void" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
         <mxCell id="fil" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="Filiāle" vertex="1">
-          <mxGeometry height="268" width="301" x="1007.5" y="860" as="geometry" />
+          <mxGeometry height="320" width="301" x="1007.5" y="860" as="geometry" />
         </mxCell>
         <mxCell id="fil_a0" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id : String" vertex="1">
           <mxGeometry height="26" width="301" y="26" as="geometry" />
@@ -202,23 +208,29 @@
         <mxCell id="fil_a4" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- minAtpūtasLaiks : float" vertex="1">
           <mxGeometry height="26" width="301" y="130" as="geometry" />
         </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-8" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- izveidesLaiks : DateTime" vertex="1">
+          <mxGeometry height="26" width="301" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-21" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- dzēsts : boolean" vertex="1">
+          <mxGeometry height="26" width="301" y="182" as="geometry" />
+        </mxCell>
         <mxCell id="fil_d" parent="fil" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="301" y="156" as="geometry" />
+          <mxGeometry height="8" width="301" y="208" as="geometry" />
         </mxCell>
         <mxCell id="fil_m0" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ iegūtDarbiniekus() : List" vertex="1">
-          <mxGeometry height="26" width="301" y="164" as="geometry" />
-        </mxCell>
-        <mxCell id="fil_m1" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ iegūtGrafiku(gads, mēnesis) : DarbaGrafiks" vertex="1">
-          <mxGeometry height="26" width="301" y="190" as="geometry" />
-        </mxCell>
-        <mxCell id="fil_m2" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītDatus(nosaukums, adrese) : boolean" vertex="1">
           <mxGeometry height="26" width="301" y="216" as="geometry" />
         </mxCell>
-        <mxCell id="fil_m3" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dzēst() : void" vertex="1">
+        <mxCell id="fil_m1" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ iegūtGrafiku(gads, mēnesis) : DarbaGrafiks" vertex="1">
           <mxGeometry height="26" width="301" y="242" as="geometry" />
         </mxCell>
+        <mxCell id="fil_m2" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ mainītDatus(nosaukums, adrese) : boolean" vertex="1">
+          <mxGeometry height="26" width="301" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="fil_m3" parent="fil" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dzēst() : void" vertex="1">
+          <mxGeometry height="26" width="301" y="294" as="geometry" />
+        </mxCell>
         <mxCell id="dl" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="DarbaLaiks" vertex="1">
-          <mxGeometry height="138" width="224" x="976" y="1380" as="geometry" />
+          <mxGeometry height="138" width="224" x="1030" y="1225" as="geometry" />
         </mxCell>
         <mxCell id="dl_a0" parent="dl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- nedēļasDiena : int" vertex="1">
           <mxGeometry height="26" width="224" y="26" as="geometry" />
@@ -236,25 +248,22 @@
           <mxGeometry height="26" width="224" y="112" as="geometry" />
         </mxCell>
         <mxCell id="int" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="NodrošinājumaIntervāls" vertex="1">
-          <mxGeometry height="164" width="282" x="988" y="1550" as="geometry" />
-        </mxCell>
-        <mxCell id="int_a0" parent="int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- nedēļasDiena : int" vertex="1">
-          <mxGeometry height="26" width="282" y="26" as="geometry" />
+          <mxGeometry height="138" width="282" x="988" y="1440" as="geometry" />
         </mxCell>
         <mxCell id="int_a1" parent="int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- sākums : Time" vertex="1">
-          <mxGeometry height="26" width="282" y="52" as="geometry" />
+          <mxGeometry height="26" width="282" y="26" as="geometry" />
         </mxCell>
         <mxCell id="int_a2" parent="int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- beigas : Time" vertex="1">
-          <mxGeometry height="26" width="282" y="78" as="geometry" />
+          <mxGeometry height="26" width="282" y="52" as="geometry" />
         </mxCell>
         <mxCell id="int_a3" parent="int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- darbiniekuSkaits : int" vertex="1">
-          <mxGeometry height="26" width="282" y="104" as="geometry" />
+          <mxGeometry height="26" width="282" y="78" as="geometry" />
         </mxCell>
         <mxCell id="int_d" parent="int" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="282" y="130" as="geometry" />
+          <mxGeometry height="8" width="282" y="104" as="geometry" />
         </mxCell>
         <mxCell id="int_m0" parent="int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ atrodasDarbaLaikā(darbaLaiks) : boolean" vertex="1">
-          <mxGeometry height="26" width="282" y="138" as="geometry" />
+          <mxGeometry height="26" width="282" y="112" as="geometry" />
         </mxCell>
         <mxCell id="gr" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="DarbaGrafiks" vertex="1">
           <mxGeometry height="268" width="263" x="1290" y="1340" as="geometry" />
@@ -268,7 +277,7 @@
         <mxCell id="gr_a2" parent="gr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- versija : int" vertex="1">
           <mxGeometry height="26" width="263" y="78" as="geometry" />
         </mxCell>
-        <mxCell id="gr_a3" parent="gr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- ģenerēšanasLaiks : DateTime" vertex="1">
+        <mxCell id="XjAXhP23oMx99mYFEx8i-9" parent="gr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- izveidesLaiks : DateTime" vertex="1">
           <mxGeometry height="26" width="263" y="104" as="geometry" />
         </mxCell>
         <mxCell id="gr_d" parent="gr" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
@@ -290,7 +299,7 @@
           <mxGeometry height="26" width="263" y="242" as="geometry" />
         </mxCell>
         <mxCell id="ier" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="Maiņa" vertex="1">
-          <mxGeometry height="216" width="250" x="1446" y="1010" as="geometry" />
+          <mxGeometry height="190" width="250" x="1446" y="1010" as="geometry" />
         </mxCell>
         <mxCell id="ier_a0" parent="ier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- datums : Date" vertex="1">
           <mxGeometry height="26" width="250" y="26" as="geometry" />
@@ -301,23 +310,20 @@
         <mxCell id="ier_a2" parent="ier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- beigas : Time" vertex="1">
           <mxGeometry height="26" width="250" y="78" as="geometry" />
         </mxCell>
-        <mxCell id="ier_a4" parent="ier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- darbiniekaVārds : String" vertex="1">
-          <mxGeometry height="26" width="250" y="104" as="geometry" />
-        </mxCell>
         <mxCell id="ier_d" parent="ier" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="250" y="130" as="geometry" />
+          <mxGeometry height="8" width="250" y="104" as="geometry" />
         </mxCell>
         <mxCell id="ier_m0" parent="ier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ aprēķinātGarumu() : float" vertex="1">
-          <mxGeometry height="26" width="250" y="138" as="geometry" />
+          <mxGeometry height="26" width="250" y="112" as="geometry" />
         </mxCell>
         <mxCell id="ier_m1" parent="ier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ piešķirt(darbinieks) : boolean" vertex="1">
-          <mxGeometry height="26" width="250" y="164" as="geometry" />
+          <mxGeometry height="26" width="250" y="138" as="geometry" />
         </mxCell>
         <mxCell id="ier_m3" parent="ier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ pārbaudītIerobežojumus() : boolean" vertex="1">
-          <mxGeometry height="26" width="250" y="190" as="geometry" />
+          <mxGeometry height="26" width="250" y="164" as="geometry" />
         </mxCell>
         <mxCell id="bri" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="BrīvdienuPieteikums" vertex="1">
-          <mxGeometry height="320" width="269" x="1436.5" y="399" as="geometry" />
+          <mxGeometry height="294" width="269" x="1436.5" y="399" as="geometry" />
         </mxCell>
         <mxCell id="bri_a0" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- sākumaDatums : Date" vertex="1">
           <mxGeometry height="26" width="269" y="26" as="geometry" />
@@ -337,26 +343,23 @@
         <mxCell id="bri_a5" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- izskatīšanasLaiks : DateTime" vertex="1">
           <mxGeometry height="26" width="269" y="156" as="geometry" />
         </mxCell>
-        <mxCell id="bri_a6" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- darbiniekaVārds : String" vertex="1">
+        <mxCell id="XjAXhP23oMx99mYFEx8i-6" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- iesniegšanasLaiks : DateTime" vertex="1">
           <mxGeometry height="26" width="269" y="182" as="geometry" />
         </mxCell>
-        <mxCell id="bri_a7" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- filiāle : Filiāle" vertex="1">
-          <mxGeometry height="26" width="269" y="208" as="geometry" />
-        </mxCell>
         <mxCell id="bri_d" parent="bri" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="269" y="234" as="geometry" />
+          <mxGeometry height="8" width="269" y="208" as="geometry" />
         </mxCell>
         <mxCell id="bri_m0" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ apstiprināt(izskatītājs) : void" vertex="1">
-          <mxGeometry height="26" width="269" y="242" as="geometry" />
+          <mxGeometry height="26" width="269" y="216" as="geometry" />
         </mxCell>
         <mxCell id="bri_m1" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ noraidīt(izskatītājs, iemesls) : void" vertex="1">
-          <mxGeometry height="26" width="269" y="268" as="geometry" />
+          <mxGeometry height="26" width="269" y="242" as="geometry" />
         </mxCell>
         <mxCell id="bri_m2" parent="bri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ pārklājasAr(no, līdz) : boolean" vertex="1">
-          <mxGeometry height="26" width="269" y="294" as="geometry" />
+          <mxGeometry height="26" width="269" y="268" as="geometry" />
         </mxCell>
         <mxCell id="sli" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="SlimībasLapa" vertex="1">
-          <mxGeometry height="216" width="212" x="1720" y="980" as="geometry" />
+          <mxGeometry height="164" width="212" x="1720" y="980" as="geometry" />
         </mxCell>
         <mxCell id="sli_a0" parent="sli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- sākumaDatums : Date" vertex="1">
           <mxGeometry height="26" width="212" y="26" as="geometry" />
@@ -367,20 +370,14 @@
         <mxCell id="sli_a2" parent="sli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- iesniegšanasLaiks : DateTime" vertex="1">
           <mxGeometry height="26" width="212" y="78" as="geometry" />
         </mxCell>
-        <mxCell id="sli_a3" parent="sli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- darbiniekaVārds : String" vertex="1">
-          <mxGeometry height="26" width="212" y="104" as="geometry" />
-        </mxCell>
-        <mxCell id="sli_a4" parent="sli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- filiāle : Filiāle" vertex="1">
-          <mxGeometry height="26" width="212" y="130" as="geometry" />
-        </mxCell>
         <mxCell id="sli_d" parent="sli" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="212" y="156" as="geometry" />
+          <mxGeometry height="8" width="212" y="104" as="geometry" />
         </mxCell>
         <mxCell id="sli_m0" parent="sli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ reģistrēt() : boolean" vertex="1">
-          <mxGeometry height="26" width="212" y="164" as="geometry" />
+          <mxGeometry height="26" width="212" y="112" as="geometry" />
         </mxCell>
         <mxCell id="sli_m1" parent="sli" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ atbrīvotMaiņas() : int" vertex="1">
-          <mxGeometry height="26" width="212" y="190" as="geometry" />
+          <mxGeometry height="26" width="212" y="138" as="geometry" />
         </mxCell>
         <mxCell id="sai" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="ReģistrācijasSaite" vertex="1">
           <mxGeometry height="268" width="429" x="550" y="1095" as="geometry" />
@@ -416,49 +413,37 @@
           <mxGeometry height="26" width="429" y="242" as="geometry" />
         </mxCell>
         <mxCell id="vst" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="VēsturesIeraksts" vertex="1">
-          <mxGeometry height="346" width="333" x="1446" y="40" as="geometry" />
-        </mxCell>
-        <mxCell id="vst_a0" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- lietotājaVārds : String" vertex="1">
-          <mxGeometry height="26" width="333" y="26" as="geometry" />
-        </mxCell>
-        <mxCell id="vst_a1" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- lietotājaLoma : String" vertex="1">
-          <mxGeometry height="26" width="333" y="52" as="geometry" />
+          <mxGeometry height="242" width="333" x="1420" y="112" as="geometry" />
         </mxCell>
         <mxCell id="vst_a2" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- darbībasVeids : String" vertex="1">
-          <mxGeometry height="26" width="333" y="78" as="geometry" />
+          <mxGeometry height="26" width="333" y="26" as="geometry" />
         </mxCell>
         <mxCell id="vst_a3" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- objektaVeids : String" vertex="1">
-          <mxGeometry height="26" width="333" y="104" as="geometry" />
+          <mxGeometry height="26" width="333" y="52" as="geometry" />
         </mxCell>
         <mxCell id="vst_a7" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- objektaNosaukums : String" vertex="1">
-          <mxGeometry height="26" width="333" y="130" as="geometry" />
+          <mxGeometry height="26" width="333" y="78" as="geometry" />
         </mxCell>
         <mxCell id="vst_a4" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- vecāVērtība : String" vertex="1">
-          <mxGeometry height="26" width="333" y="156" as="geometry" />
+          <mxGeometry height="26" width="333" y="104" as="geometry" />
         </mxCell>
         <mxCell id="vst_a5" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- jaunāVērtība : String" vertex="1">
-          <mxGeometry height="26" width="333" y="182" as="geometry" />
+          <mxGeometry height="26" width="333" y="130" as="geometry" />
         </mxCell>
         <mxCell id="vst_a6" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- laiks : DateTime" vertex="1">
-          <mxGeometry height="26" width="333" y="208" as="geometry" />
-        </mxCell>
-        <mxCell id="vst_a8" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- uzņēmumaNosaukums : String" vertex="1">
-          <mxGeometry height="26" width="333" y="234" as="geometry" />
-        </mxCell>
-        <mxCell id="vst_a9" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- filiālesNosaukums : String" vertex="1">
-          <mxGeometry height="26" width="333" y="260" as="geometry" />
+          <mxGeometry height="26" width="333" y="156" as="geometry" />
         </mxCell>
         <mxCell id="vst_d" parent="vst" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="333" y="286" as="geometry" />
+          <mxGeometry height="8" width="333" y="182" as="geometry" />
         </mxCell>
         <mxCell id="vst_m0" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ ierakstīt(darbība, objekts, vecā, jaunā) : void" vertex="1">
-          <mxGeometry height="26" width="333" y="294" as="geometry" />
+          <mxGeometry height="26" width="333" y="190" as="geometry" />
         </mxCell>
         <mxCell id="vst_m1" parent="vst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ atlasīt(loma, no, līdz) : List" vertex="1">
-          <mxGeometry height="26" width="333" y="320" as="geometry" />
+          <mxGeometry height="26" width="333" y="216" as="geometry" />
         </mxCell>
         <mxCell id="epa" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="EpastaPaziņojums" vertex="1">
-          <mxGeometry height="190" width="237" x="680" y="110" as="geometry" />
+          <mxGeometry height="216" width="237" x="680" y="100" as="geometry" />
         </mxCell>
         <mxCell id="epa_a0" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- adresāts : String" vertex="1">
           <mxGeometry height="26" width="237" y="26" as="geometry" />
@@ -472,14 +457,17 @@
         <mxCell id="epa_a3" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- notikums : String" vertex="1">
           <mxGeometry height="26" width="237" y="104" as="geometry" />
         </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-7" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- atsūtīšanasLaiks : DateTime" vertex="1">
+          <mxGeometry height="26" width="237" y="130" as="geometry" />
+        </mxCell>
         <mxCell id="epa_d" parent="epa" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="237" y="130" as="geometry" />
+          <mxGeometry height="8" width="237" y="156" as="geometry" />
         </mxCell>
         <mxCell id="epa_m0" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ sagatavot(notikums, dati) : void" vertex="1">
-          <mxGeometry height="26" width="237" y="138" as="geometry" />
+          <mxGeometry height="26" width="237" y="164" as="geometry" />
         </mxCell>
         <mxCell id="epa_m1" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ nosūtīt() : boolean" vertex="1">
-          <mxGeometry height="26" width="237" y="164" as="geometry" />
+          <mxGeometry height="26" width="237" y="190" as="geometry" />
         </mxCell>
         <mxCell id="e4" edge="1" parent="1" source="uzn" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="fil" value="">
           <mxGeometry relative="1" x="0.0022" as="geometry">
@@ -534,7 +522,7 @@
         </mxCell>
         <mxCell id="n9" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
           <mxGeometry relative="1" x="-0.82" y="-12" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint y="-3" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="n10" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
@@ -543,39 +531,39 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e9" edge="1" parent="1" source="fil" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="dl" value="">
-          <mxGeometry relative="1" as="geometry">
+          <mxGeometry relative="1" x="0.0309" as="geometry">
             <Array as="points">
-              <mxPoint x="1158" y="1380" />
-              <mxPoint x="1100" y="1380" />
+              <mxPoint x="1158" y="1210" />
+              <mxPoint x="1158" y="1210" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="n13" connectable="0" parent="e9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.2903" y="-12" as="geometry">
-            <mxPoint y="-61" as="offset" />
+          <mxGeometry relative="1" x="0.134" y="-12" as="geometry">
+            <mxPoint x="-1" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="n14" connectable="0" parent="e9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..7" vertex="1">
           <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint x="-1" y="7" as="offset" />
+            <mxPoint x="-1" y="-4" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e10" edge="1" parent="1" source="fil" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="int" value="">
-          <mxGeometry relative="1" x="-0.0106" as="geometry">
+        <mxCell id="e10" edge="1" parent="1" source="dl" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="int" value="">
+          <mxGeometry relative="1" x="-0.0132" as="geometry">
             <Array as="points">
-              <mxPoint x="1251" y="1430" />
-              <mxPoint x="1251" y="1430" />
+              <mxPoint x="1142" y="1500" />
+              <mxPoint x="1142" y="1500" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="n15" connectable="0" parent="e10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="-12" as="geometry">
-            <mxPoint y="-13" as="offset" />
+          <mxGeometry relative="1" x="-0.6898" y="-12" as="geometry">
+            <mxPoint y="-2" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="n16" connectable="0" parent="e10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.7871" y="-12" as="geometry">
-            <mxPoint y="28" as="offset" />
+          <mxGeometry relative="1" x="0.4797" y="-12" as="geometry">
+            <mxPoint x="-1" y="10" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e11" edge="1" parent="1" source="fil" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="gr" value="">
@@ -588,12 +576,12 @@
         </mxCell>
         <mxCell id="n17" connectable="0" parent="e11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
           <mxGeometry relative="1" x="-0.5775" y="-12" as="geometry">
-            <mxPoint y="-35" as="offset" />
+            <mxPoint y="-29" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="n18" connectable="0" parent="e11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
           <mxGeometry relative="1" x="0.7653" y="-12" as="geometry">
-            <mxPoint y="15" as="offset" />
+            <mxPoint y="11" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e12" edge="1" parent="1" source="gr" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="ier" value="">
@@ -606,7 +594,7 @@
         </mxCell>
         <mxCell id="n19" connectable="0" parent="e12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
           <mxGeometry relative="1" x="-0.6561" y="-12" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint x="6" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="n20" connectable="0" parent="e12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
@@ -622,9 +610,9 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n22" connectable="0" parent="e13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..1" vertex="1">
+        <mxCell id="n22" connectable="0" parent="e13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
           <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint x="-5" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e14" edge="1" parent="1" source="dar" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="bri" value="">
@@ -671,9 +659,9 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n31" connectable="0" parent="e16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..1" vertex="1">
+        <mxCell id="n31" connectable="0" parent="e16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
           <mxGeometry relative="1" x="0.8223" y="-12" as="geometry">
-            <mxPoint x="-12" as="offset" />
+            <mxPoint x="-4" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e17" edge="1" parent="1" source="sai" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="uzn" value="">
@@ -697,12 +685,12 @@
         <mxCell id="e18" edge="1" parent="1" source="sai" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="fil" value="">
           <mxGeometry relative="1" x="0.2289" as="geometry">
             <Array as="points">
-              <mxPoint x="713.5" y="1030" />
+              <mxPoint x="713.5" y="1050" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="n35" connectable="0" parent="e18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="-0.7821" y="-12" as="geometry">
+          <mxGeometry relative="1" x="-0.7699" y="-12" as="geometry">
             <mxPoint y="26" as="offset" />
           </mxGeometry>
         </mxCell>
@@ -716,12 +704,12 @@
         </mxCell>
         <mxCell id="n37" connectable="0" parent="e19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
           <mxGeometry relative="1" x="-0.8168" y="-12" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint x="-3" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n38" connectable="0" parent="e19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..1" vertex="1">
+        <mxCell id="n38" connectable="0" parent="e19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
           <mxGeometry relative="1" x="0.8168" y="-12" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint x="-2" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e20" edge="1" parent="1" source="epa" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="base" value="">
@@ -729,7 +717,7 @@
         </mxCell>
         <mxCell id="n40" connectable="0" parent="e20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
           <mxGeometry relative="1" x="-0.822" y="-12" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint x="1" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="n41" connectable="0" parent="e20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
@@ -737,33 +725,22 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e21" edge="1" parent="1" source="sai" style="dashed=1;endArrow=open;endSize=10;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="base" value="">
-          <mxGeometry relative="1" x="0.0864" as="geometry">
-            <Array as="points">
-              <mxPoint x="500" y="390" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="n43" connectable="0" parent="e21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="«create»" vertex="1">
-          <mxGeometry relative="1" x="0.0864" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="t7KYOI7UCYSHJdslgrrp-1" edge="1" parent="1" source="dar" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" target="base_m6" value="">
-          <mxGeometry relative="1" width="160" x="-0.2" as="geometry">
+          <mxGeometry relative="1" width="160" x="-0.113" as="geometry">
             <Array as="points">
+              <mxPoint x="1468.5" y="750" />
               <mxPoint x="1390" y="750" />
-              <mxPoint x="1390" y="413" />
+              <mxPoint x="1390" y="439" />
             </Array>
             <mxPoint x="1260" y="620" as="sourcePoint" />
             <mxPoint x="1420" y="620" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="XUm3s8S17oVoiyFvuJ0F-2" edge="1" parent="1" source="sen" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="base" value="">
-          <mxGeometry relative="1" width="160" x="0.0792" as="geometry">
+          <mxGeometry relative="1" width="160" x="0.0667" as="geometry">
             <Array as="points">
-              <mxPoint x="1252.5" y="470" />
-              <mxPoint x="1238" y="470" />
+              <mxPoint x="1252.5" y="480" />
+              <mxPoint x="1238" y="480" />
             </Array>
             <mxPoint x="1250" y="690" as="sourcePoint" />
             <mxPoint x="1410" y="690" as="targetPoint" />
@@ -775,10 +752,56 @@
         <mxCell id="XUm3s8S17oVoiyFvuJ0F-4" edge="1" parent="1" source="sys" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="base" value="">
           <mxGeometry relative="1" width="160" x="-0.5057" as="geometry">
             <Array as="points">
-              <mxPoint x="664" y="329.5" />
+              <mxPoint x="664" y="350" />
+              <mxPoint x="960" y="350" />
+              <mxPoint x="960" y="349" />
             </Array>
             <mxPoint x="450" y="580" as="sourcePoint" />
             <mxPoint x="610" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-13" edge="1" parent="1" source="base_m5" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sai_a0" value="">
+          <mxGeometry relative="1" x="-0.2693" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="413" />
+              <mxPoint x="830" y="470" />
+              <mxPoint x="520" y="470" />
+              <mxPoint x="520" y="1134" />
+            </Array>
+            <mxPoint x="490" y="450" as="sourcePoint" />
+            <mxPoint x="463" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-14" connectable="0" parent="XjAXhP23oMx99mYFEx8i-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.7721" y="-12" as="geometry">
+            <mxPoint x="125" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-15" connectable="0" parent="XjAXhP23oMx99mYFEx8i-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9561" y="-12" as="geometry">
+            <mxPoint x="13" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-16" edge="1" parent="1" source="sai_a2" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="base_m4" value="">
+          <mxGeometry relative="1" x="-0.6432" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="1186" />
+              <mxPoint x="500" y="400" />
+              <mxPoint x="750" y="400" />
+              <mxPoint x="750" y="361" />
+            </Array>
+            <mxPoint x="270" y="1179" as="sourcePoint" />
+            <mxPoint x="400" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-17" connectable="0" parent="XjAXhP23oMx99mYFEx8i-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.6792" y="-12" as="geometry">
+            <mxPoint x="28" y="162" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XjAXhP23oMx99mYFEx8i-18" connectable="0" parent="XjAXhP23oMx99mYFEx8i-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.6116" y="-12" as="geometry">
+            <mxPoint x="473" y="-594" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
