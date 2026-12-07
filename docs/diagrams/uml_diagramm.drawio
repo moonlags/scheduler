@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Klasu diagramma" id="klasu">
-    <mxGraphModel dx="1414" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="2000" math="0" shadow="0">
+    <mxGraphModel dx="1704" dy="988" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="2000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -385,7 +385,7 @@
         <mxCell id="sai_a0" parent="sai" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- kodaJaucējkods : String" vertex="1">
           <mxGeometry height="26" width="429" y="26" as="geometry" />
         </mxCell>
-        <mxCell id="sai_a1" parent="sai" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- loma : String" vertex="1">
+        <mxCell id="sai_a1" parent="sai" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- loma : int" vertex="1">
           <mxGeometry height="26" width="429" y="52" as="geometry" />
         </mxCell>
         <mxCell id="sai_a2" parent="sai" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- slodze : float" vertex="1">
@@ -443,7 +443,7 @@
           <mxGeometry height="26" width="333" y="216" as="geometry" />
         </mxCell>
         <mxCell id="epa" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;" value="EpastaPaziņojums" vertex="1">
-          <mxGeometry height="216" width="237" x="680" y="100" as="geometry" />
+          <mxGeometry height="190" width="237" x="680" y="100" as="geometry" />
         </mxCell>
         <mxCell id="epa_a0" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- adresāts : String" vertex="1">
           <mxGeometry height="26" width="237" y="26" as="geometry" />
@@ -457,17 +457,14 @@
         <mxCell id="epa_a3" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- notikums : String" vertex="1">
           <mxGeometry height="26" width="237" y="104" as="geometry" />
         </mxCell>
-        <mxCell id="XjAXhP23oMx99mYFEx8i-7" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- atsūtīšanasLaiks : DateTime" vertex="1">
-          <mxGeometry height="26" width="237" y="130" as="geometry" />
-        </mxCell>
         <mxCell id="epa_d" parent="epa" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="237" y="156" as="geometry" />
+          <mxGeometry height="8" width="237" y="130" as="geometry" />
         </mxCell>
         <mxCell id="epa_m0" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ sagatavot(notikums, dati) : void" vertex="1">
-          <mxGeometry height="26" width="237" y="164" as="geometry" />
+          <mxGeometry height="26" width="237" y="138" as="geometry" />
         </mxCell>
         <mxCell id="epa_m1" parent="epa" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ nosūtīt() : boolean" vertex="1">
-          <mxGeometry height="26" width="237" y="190" as="geometry" />
+          <mxGeometry height="26" width="237" y="164" as="geometry" />
         </mxCell>
         <mxCell id="e4" edge="1" parent="1" source="uzn" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="fil" value="">
           <mxGeometry relative="1" x="0.0022" as="geometry">
