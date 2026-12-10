@@ -223,7 +223,7 @@
         <mxCell id="8JJ6fjhpXg1LytS2NgYl-89" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Noraidīšanas iemesls" vertex="1">
           <mxGeometry height="40" width="100" x="337" y="83" as="geometry" />
         </mxCell>
-        <mxCell id="8JJ6fjhpXg1LytS2NgYl-90" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Iemesls" vertex="1">
+        <mxCell id="8JJ6fjhpXg1LytS2NgYl-90" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Pieteikuma iemesls" vertex="1">
           <mxGeometry height="40" width="100" x="477" y="155" as="geometry" />
         </mxCell>
         <mxCell id="8JJ6fjhpXg1LytS2NgYl-91" edge="1" parent="1" source="8JJ6fjhpXg1LytS2NgYl-90" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="8JJ6fjhpXg1LytS2NgYl-12" value="">
