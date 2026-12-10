@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Lapa-1" id="ru_4Bqpl7xF9I6tKaA4r">
-    <mxGraphModel dx="3358" dy="988" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3068" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -274,7 +274,7 @@
             <mxRectangle height="30" width="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="HZI1wDWs3jzihT6ZFOdV-103" parent="HZI1wDWs3jzihT6ZFOdV-101" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Adrese Simbolu virkne (200) NOT NULL UNIQUE" vertex="1">
+        <mxCell id="HZI1wDWs3jzihT6ZFOdV-103" parent="HZI1wDWs3jzihT6ZFOdV-101" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Adrese Simbolu virkne (200) NOT NULL" vertex="1">
           <mxGeometry height="30" width="310" x="30" as="geometry">
             <mxRectangle height="30" width="310" as="alternateBounds" />
           </mxGeometry>
@@ -374,10 +374,10 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-1" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;" value="Lomas" vertex="1">
-          <mxGeometry height="90" width="280" x="-855" y="1010" as="geometry" />
+          <mxGeometry height="90" width="290" x="-865" y="1060" as="geometry" />
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-2" parent="cqObe1evT07W92-6BGB4-1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;" value="" vertex="1">
-          <mxGeometry height="30" width="280" y="30" as="geometry" />
+          <mxGeometry height="30" width="290" y="30" as="geometry" />
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-3" parent="cqObe1evT07W92-6BGB4-2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;whiteSpace=wrap;html=1;" value="PK" vertex="1">
           <mxGeometry height="30" width="30" as="geometry">
@@ -385,12 +385,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-4" parent="cqObe1evT07W92-6BGB4-2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;overflow=hidden;whiteSpace=wrap;html=1;" value="Id Vesels skaitlis" vertex="1">
-          <mxGeometry height="30" width="250" x="30" as="geometry">
-            <mxRectangle height="30" width="250" as="alternateBounds" />
+          <mxGeometry height="30" width="260" x="30" as="geometry">
+            <mxRectangle height="30" width="260" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-5" parent="cqObe1evT07W92-6BGB4-1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-          <mxGeometry height="30" width="280" y="60" as="geometry" />
+          <mxGeometry height="30" width="290" y="60" as="geometry" />
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-6" parent="cqObe1evT07W92-6BGB4-5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
           <mxGeometry height="30" width="30" as="geometry">
@@ -398,8 +398,8 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-7" parent="cqObe1evT07W92-6BGB4-5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Nosaukums Simbolu virkne (200) NOT NULL" vertex="1">
-          <mxGeometry height="30" width="250" x="30" as="geometry">
-            <mxRectangle height="30" width="250" as="alternateBounds" />
+          <mxGeometry height="30" width="260" x="30" as="geometry">
+            <mxRectangle height="30" width="260" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-52" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;" value="Uzņēmuma administratori" vertex="1">
@@ -497,7 +497,7 @@
             <mxRectangle height="30" width="60" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="cqObe1evT07W92-6BGB4-87" parent="cqObe1evT07W92-6BGB4-85" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" value="Slodze Decimālskaitlis NOT NULL" vertex="1">
+        <mxCell id="cqObe1evT07W92-6BGB4-87" parent="cqObe1evT07W92-6BGB4-85" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" value="Slodze Vesels skaitlis NOT NULL" vertex="1">
           <mxGeometry height="30" width="240" x="60" as="geometry">
             <mxRectangle height="30" width="240" as="alternateBounds" />
           </mxGeometry>
@@ -513,7 +513,7 @@
             <mxRectangle height="30" width="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="cqObe1evT07W92-6BGB4-94" parent="cqObe1evT07W92-6BGB4-92" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;overflow=hidden;whiteSpace=wrap;html=1;" value="Slodzes apzimējums Decimālskaitlis" vertex="1">
+        <mxCell id="cqObe1evT07W92-6BGB4-94" parent="cqObe1evT07W92-6BGB4-92" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;overflow=hidden;whiteSpace=wrap;html=1;" value="Id Vesels skaitlis" vertex="1">
           <mxGeometry height="30" width="260" x="30" as="geometry">
             <mxRectangle height="30" width="260" as="alternateBounds" />
           </mxGeometry>
@@ -600,7 +600,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-166" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;" value="Reģistrācijas saite" vertex="1">
-          <mxGeometry height="210" width="290" x="-865" y="760" as="geometry" />
+          <mxGeometry height="270" width="290" x="-865" y="760" as="geometry" />
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-167" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;" value="" vertex="1">
           <mxGeometry height="30" width="290" y="30" as="geometry" />
@@ -636,26 +636,13 @@
             <mxRectangle height="30" width="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="cqObe1evT07W92-6BGB4-172" parent="cqObe1evT07W92-6BGB4-170" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Slodze Decimālskaitlis" vertex="1">
-          <mxGeometry height="30" width="260" x="30" as="geometry">
-            <mxRectangle height="30" width="260" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="cqObe1evT07W92-6BGB4-173" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-          <mxGeometry height="30" width="290" y="120" as="geometry" />
-        </mxCell>
-        <mxCell id="cqObe1evT07W92-6BGB4-174" parent="cqObe1evT07W92-6BGB4-173" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="FK" vertex="1">
-          <mxGeometry height="30" width="30" as="geometry">
-            <mxRectangle height="30" width="30" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="cqObe1evT07W92-6BGB4-175" parent="cqObe1evT07W92-6BGB4-173" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Loma Vesels skaitlis NOT NULL" vertex="1">
+        <mxCell id="cqObe1evT07W92-6BGB4-172" parent="cqObe1evT07W92-6BGB4-170" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Slodze Vesels skaitlis" vertex="1">
           <mxGeometry height="30" width="260" x="30" as="geometry">
             <mxRectangle height="30" width="260" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-176" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-          <mxGeometry height="30" width="290" y="150" as="geometry" />
+          <mxGeometry height="30" width="290" y="120" as="geometry" />
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-177" parent="cqObe1evT07W92-6BGB4-176" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
           <mxGeometry height="30" width="30" as="geometry">
@@ -668,7 +655,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-179" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-          <mxGeometry height="30" width="290" y="180" as="geometry" />
+          <mxGeometry height="30" width="290" y="150" as="geometry" />
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-180" parent="cqObe1evT07W92-6BGB4-179" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=0;overflow=hidden;whiteSpace=wrap;html=1;" value="FK" vertex="1">
           <mxGeometry height="30" width="30" as="geometry">
@@ -680,14 +667,54 @@
             <mxRectangle height="30" width="260" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-238" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
+          <mxGeometry height="30" width="290" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-239" parent="cqObe1evT07W92-6BGB4-238" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=0;overflow=hidden;whiteSpace=wrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="30" width="30" as="geometry">
+            <mxRectangle height="30" width="30" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-240" parent="cqObe1evT07W92-6BGB4-238" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;overflow=hidden;whiteSpace=wrap;html=1;" value="Izveidotāja id Simbolu virkne (26) NOT NULL" vertex="1">
+          <mxGeometry height="30" width="260" x="30" as="geometry">
+            <mxRectangle height="30" width="260" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-249" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
+          <mxGeometry height="30" width="290" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-250" parent="cqObe1evT07W92-6BGB4-249" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=0;overflow=hidden;whiteSpace=wrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="30" width="30" as="geometry">
+            <mxRectangle height="30" width="30" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-251" parent="cqObe1evT07W92-6BGB4-249" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;overflow=hidden;whiteSpace=wrap;html=1;" value="Izmantoja Simbolu virkne (26)" vertex="1">
+          <mxGeometry height="30" width="260" x="30" as="geometry">
+            <mxRectangle height="30" width="260" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-173" parent="cqObe1evT07W92-6BGB4-166" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
+          <mxGeometry height="30" width="290" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-174" parent="cqObe1evT07W92-6BGB4-173" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="30" width="30" as="geometry">
+            <mxRectangle height="30" width="30" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-175" parent="cqObe1evT07W92-6BGB4-173" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="Loma Vesels skaitlis NOT NULL" vertex="1">
+          <mxGeometry height="30" width="260" x="30" as="geometry">
+            <mxRectangle height="30" width="260" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-186" edge="1" parent="1" source="cqObe1evT07W92-6BGB4-2" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cqObe1evT07W92-6BGB4-173" value="">
-          <mxGeometry height="100" relative="1" width="100" as="geometry">
+          <mxGeometry height="100" relative="1" width="100" x="0.3294" as="geometry">
             <Array as="points">
-              <mxPoint x="-880" y="1055" />
-              <mxPoint x="-880" y="895" />
+              <mxPoint x="-865" y="1100" />
+              <mxPoint x="-890" y="1100" />
+              <mxPoint x="-890" y="1015" />
             </Array>
             <mxPoint x="-430" y="310" as="sourcePoint" />
-            <mxPoint x="-330" y="210" as="targetPoint" />
+            <mxPoint x="-870" y="1050" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cqObe1evT07W92-6BGB4-187" edge="1" parent="1" source="cqObe1evT07W92-6BGB4-92" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="cqObe1evT07W92-6BGB4-170" value="">
@@ -881,6 +908,22 @@
             </Array>
             <mxPoint x="1240" y="930" as="sourcePoint" />
             <mxPoint x="1340" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-241" edge="1" parent="1" source="HZI1wDWs3jzihT6ZFOdV-3" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="cqObe1evT07W92-6BGB4-238" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="-960" y="650" as="sourcePoint" />
+            <mxPoint x="-880" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cqObe1evT07W92-6BGB4-252" edge="1" parent="1" source="HZI1wDWs3jzihT6ZFOdV-3" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="cqObe1evT07W92-6BGB4-249" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <Array as="points">
+              <mxPoint x="-940" y="265" />
+              <mxPoint x="-940" y="985" />
+            </Array>
+            <mxPoint x="-1050" y="590" as="sourcePoint" />
+            <mxPoint x="-1120" y="880" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
