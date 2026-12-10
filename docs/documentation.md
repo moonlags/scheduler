@@ -56,10 +56,15 @@ Aleksandrs Kļimanovs · Rīga · 2026./2027. m.g.
     - 3.2.1. Entītijas un to atribūti
     - 3.2.2. Entītiju savstarpējās relācijas
     - 3.2.3. Modelēšanas lēmumi un atbilstība sistēmas koncepcijai
+  - 3.3. Datu glabāšanas struktūra
+  - 3.4. Datu bāzes atbilstības izvērtējums trešajai normālformai
+- 4. DATU BĀZES SISTĒMAS REALIZĀCIJA UN TESTĒŠANA
+  - 4.1. Datu bāzes realizācija
 - PIELIKUMI
   - Lietošanas gadījumu (USE CASE) diagramma
   - UML klašu diagramma
   - Entītiju relāciju (ER) diagramma
+  - Datu bāzes tabulu saišu shēma
 
 # IEVADS
 
@@ -100,7 +105,6 @@ Sistēmā tiks nodrošināta šāda ieejas informācija, ko ievada lietotājs.
 2. Informācija par **uzņēmumiem** sastāvēs no šādiem datiem.
 - Nosaukums – uzņēmuma nosaukums – burtu teksts ar izmēru līdz 255 rakstzīmēm (piem. SIA Veikals).
 3. Informācija par **filiālēm** sastāvēs no šādiem datiem.
-- Nosaukums – filiāles nosaukums – burtu teksts ar izmēru līdz 255 rakstzīmēm (piem. Rīgas centra filiāle).
 - Adrese – filiāles adrese – burtu teksts ar izmēru līdz 255 rakstzīmēm (piem. Brīvības iela 10, Rīga).
 4. Informācija par **reģistrācijas saitēm** sastāvēs no šādiem datiem.
 - Loma – lomas, kurai tiek izveidota saite – burtu teksts ar izvēli: ‘Uzņēmuma administrators’, ‘Vecākais darbinieks’, ‘Darbinieks’.
@@ -142,7 +146,7 @@ Sistēmā tiks nodrošināta šāda ieejas informācija, ko ievada lietotājs.
 Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1. **Uzņēmumu saraksts** (sistēmas administrators). Katram uzņēmumam tiek attēlots nosaukums un filiāļu skaits. Saraksts tiek attēlots pēc uzņēmuma nosaukuma alfabētiskā secībā.
-2. **Filiāļu saraksts** (uzņēmuma administrators). Katrai filiālei tiek attēlots nosaukums, adrese un darbinieku skaits.
+2. **Filiāļu saraksts** (uzņēmuma administrators). Katrai filiālei tiek attēlota adrese un darbinieku skaits.
 3. **Filiāles darbinieku saraksts** (vecākais darbinieks, uzņēmuma administrators). Katram darbiniekam tiek attēlots vārds, uzvārds, e-pasts, loma un slodze (tikai darbiniekiem).
 4. **Darba grafiks (darbinieks, vecākais darbinieks, uzņēmuma administrators).** Grafiks tiek attēlots tabulā izvēlētajam mēnesim: rindās darbinieki, kolonnās mēneša dienas, šūnās maiņas sākuma un beigu laiks. Darbinieks redz visas filiāles darbinieku maiņas, bet dienas, kad kolēģis nestrādā brīvdienas vai slimības dēļ, viņam tiek atzīmētas vienādi kā ‘Nestrādā’. Vecākais darbinieks un uzņēmuma administrators redz arī iemeslu (‘Brīvdiena’ vai ‘Slimība’).
 5. **Darbinieku stundu kopsavilkums** (vecākais darbinieks, uzņēmuma administrators). Katram darbiniekam tiek attēlota mēneša stundu norma (darba dienu skaits, reizināts ar 8 stundām un slodzi), grafikā ieplānoto stundu summa un starpība starp tām.
@@ -172,7 +176,6 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 | Lietotājs pieprasa e-pasta maiņu | "Apstiprinājuma saite nosūtīta uz jauno e-pastu" |
 | Nav piekļuves tiesību | "Nav piekļuves tiesību" |
 | Mēģinājums izveidot uzņēmumu ar jau esošu nosaukumu | “Uzņēmums ar šādu nosaukumu jau eksistē" |
-| Mēģinājums izveidot filiāli ar jau esošu nosaukumu uzņēmumā | “Filiāle ar šādu nosaukumu šajā uzņēmumā jau eksistē” |
 | Ievadīta slodze nav skaitlis, kas lielāks par 0 un nav lielāks par 1 | “Slodzei jābūt skaitlim, kas lielāks par 0 un nav lielāks par 1” |
 | Reģistrācijas saite izveidota | “Reģistrācijas saite izveidota” |
 | Mēģinājums dzēst lietotāju | “Vai tiešām dzēst lietotāju?” |
@@ -307,21 +310,19 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 ### 1.2.4. Filiāļu pārvaldība
 
-1.2.4.1. Uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja izveidot filiāli, ievadot filiāles nosaukumu un adresi.
+1.2.4.1. Uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja izveidot filiāli, ievadot filiāles adresi.
 
-1.2.4.2. Izveidojot vai rediģējot filiāli, sistēmai jāpārbauda, ka nosaukums un adrese nav tukši un katrs nepārsniedz 255 rakstzīmes. Ja kāds lauks nav aizpildīts, jāizvada kļūdas paziņojums “Aizpildiet visus obligātos laukus”.
+1.2.4.2. Izveidojot vai rediģējot filiāli, sistēmai jāpārbauda, ka adrese nav tukša un nepārsniedz 255 rakstzīmes. Ja lauks nav aizpildīts, jāizvada kļūdas paziņojums “Aizpildiet visus obligātos laukus”.
 
-1.2.4.3. Sistēmai jāpārbauda filiāles nosaukuma unikalitāte uzņēmuma ietvaros, neņemot vērā lielos un mazos burtus, tostarp latviešu diakritiskos burtus. Ja filiāle ar šādu nosaukumu jau eksistē, jāizvada kļūdas paziņojums “Filiāle ar šādu nosaukumu šajā uzņēmumā jau eksistē”.
+1.2.4.3. Uzņēmuma administratoram jānodrošina iespēja apskatīt uzņēmuma filiāļu sarakstu, attēlojot katrai filiālei adresi un darbinieku skaitu.
 
-1.2.4.4. Uzņēmuma administratoram jānodrošina iespēja apskatīt uzņēmuma filiāļu sarakstu, attēlojot katrai filiālei nosaukumu, adresi un darbinieku skaitu.
+1.2.4.4. Uzņēmuma administratoram jānodrošina iespēja rediģēt filiāles adresi.
 
-1.2.4.5. Uzņēmuma administratoram jānodrošina iespēja rediģēt filiāles nosaukumu un adresi.
+1.2.4.5. Uzņēmuma administratoram jānodrošina iespēja dzēst filiāli. Pirms dzēšanas sistēmai jāattēlo brīdinājums ar darbinieku un vecāko darbinieku skaitu, kas tiks izdzēsti, un jāpieprasa paroles ievade apstiprināšanai kā 1.2.3.8. punktā.
 
-1.2.4.6. Uzņēmuma administratoram jānodrošina iespēja dzēst filiāli. Pirms dzēšanas sistēmai jāattēlo brīdinājums ar darbinieku un vecāko darbinieku skaitu, kas tiks izdzēsti, un jāpieprasa paroles ievade apstiprināšanai kā 1.2.3.8. punktā.
+1.2.4.6. Dzēšot filiāli, filiāle un tās lietotāji jāatzīmē ar dzēšanas karogiem; lietotāju sesijas jāizdzēš, bet reģistrācijas saites jāuzskata par nederīgām. Fiziska datu dzēšana nav jāveic: grafika iestatījumi, grafika ieraksti, brīvdienu pieteikumi, slimības lapas un darbību vēstures ieraksti saglabājas, bet dzēstās filiāles dati netiek attēloti aktīvajos skatos.
 
-1.2.4.7. Dzēšot filiāli, filiāle un tās lietotāji jāatzīmē ar dzēšanas karogiem; lietotāju sesijas jāizdzēš, bet reģistrācijas saites jāuzskata par nederīgām. Fiziska datu dzēšana nav jāveic: grafika iestatījumi, grafika ieraksti, brīvdienu pieteikumi, slimības lapas un darbību vēstures ieraksti saglabājas, bet dzēstās filiāles dati netiek attēloti aktīvajos skatos.
-
-1.2.4.8. Pēc veiksmīgas uzņēmuma vai filiāles izveides, rediģēšanas vai dzēšanas sistēmai jāizvada paziņojums “Dati saglabāti” vai “Ieraksts dzēsts”.
+1.2.4.7. Pēc veiksmīgas uzņēmuma vai filiāles izveides, rediģēšanas vai dzēšanas sistēmai jāizvada paziņojums “Dati saglabāti” vai “Ieraksts dzēsts”.
 
 ### 1.2.5. Reģistrācijas saišu pārvaldība
 
@@ -335,7 +336,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 
 1.2.5.5. Sistēmai jāizveido unikāla, nejauši ģenerēta saite, kuru nav iespējams uzminēt, un jāattēlo tā lietotājam nokopēšanai. Saite jānodod personai ārpus sistēmas, un sistēmai tā pašai nav jānosūta.
 
-1.2.5.6. Sistēmai jāglabā katras saites koda jaucējkods, loma, uzņēmums vai filiāle, slodze (darbinieka saitei), izveides laiks, izveidotājs, derīguma termiņš un izmantošanas laiks. Saites derīguma termiņš ir 7 dienas, kā noteikts 1.2.1.2. punktā. Pilns saites kods lietotājam jāattēlo tikai izveides brīdī un datu bāzē nav jāglabā.
+1.2.5.6. Sistēmai jāglabā katras saites kods, loma, uzņēmums vai filiāle, slodze (darbinieka saitei), izveidotājs, izmantotais lietotājs un derīguma termiņš. Saites derīguma termiņš ir 7 dienas, kā noteikts 1.2.1.2. punktā. Saites kods lietotājam jāattēlo izveides brīdī.
 
 1.2.5.7. Reģistrējoties pēc darbinieka saites, sistēmai jāsaglabā saitē norādītā slodze izveidotā darbinieka kontā.
 
@@ -618,13 +619,12 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 1.2.16.4. Datu bāzei jānodrošina šādi ierobežojumi:
 
 - e-pasta unikalitāte pēc normalizētas vērtības;
-- uzņēmuma nosaukuma unikalitāte un filiāles nosaukuma unikalitāte uzņēmuma ietvaros, salīdzinot Unicode reģistrnejutīgi;
-- slodzes vērtība, kas lielāka par 0 un nav lielāka par 1;
+- uzņēmuma nosaukuma unikalitāte, salīdzinot Unicode reģistrnejutīgi;
+- slodzes stundu skaits ir lielāks par 0 un nav lielāks par 160;
 - sistēmas administratoram nav piesaistes uzņēmumam vai filiālei, uzņēmuma administratoram ir tikai uzņēmums, bet darbiniekam un vecākajam darbiniekam — uzņēmums un filiāle; filiālei jāpieder tam pašam uzņēmumam;
 - lietotāja loma, piesaistes apjoms un slodzes esamība atbilst lomai (slodze tikai darbiniekam);
-- vienam darbiniekam vienā dienā ne vairāk kā viens grafika ieraksts;
-- vienai filiālei vienā mēnesī ne vairāk kā viens darba grafiks, un grafikam jābūt versijai;
-- statusu, datumu, laiku un garumu derīgums (piemēram, sākums pirms beigām, datumu secība un vērtību diapazoni);
+- vienam darbiniekam vienā dienā ne vairāk kā viena maiņa;
+- datu, datumu, laiku un garumu derīgums (piemēram, sākums pirms beigām, datumu secība un vērtību diapazoni);
 - dzēšanas karogs uzņēmumam, filiālei un lietotājam; dzēstie ieraksti netiek fiziski dzēsti;
 - saistīto datu atsauču integritāte un loģiska dzēšana, vienlaikus saglabājot saistītos ierakstus un darbību vēsturi;
 - darbību vēstures ierakstu nemaināmība.
@@ -637,9 +637,9 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 
 1.2.17.1. Sistēmai jānodrošina lietotāja atrašana pēc e-pasta un paroles jaucējkoda pārbaude, kā arī sesijas derīguma pārbaude pēc sesijas koda un derīguma termiņa (1.2.1.10.–1.2.1.12. punkts, 1.2.15.5. punkts).
 
-1.2.17.2. Sistēmai jānodrošina saišu derīguma pārbaude pēc koda jaucējkoda, izmantošanas laika un derīguma termiņa (reģistrācijas saitēm 7 dienas, e-pasta apstiprinājuma saitēm 24 stundas) (1.2.1.2., 1.2.2.6. punkts).
+1.2.17.2. Sistēmai jānodrošina saišu derīguma pārbaude pēc koda, izmantotā lietotāja un derīguma termiņa (reģistrācijas saitēm 7 dienas, e-pasta apstiprinājuma saitēm 24 stundas) (1.2.1.2., 1.2.2.6. punkts).
 
-1.2.17.3. Sistēmai jānodrošina uzņēmumu saraksta izgūšana ar filiāļu skaitu un filiāļu saraksta izgūšana ar darbinieku skaitu, apvienojot tabulas un aprēķinot skaitu katrai grupai (1.2.3.4., 1.2.4.4. punkts).
+1.2.17.3. Sistēmai jānodrošina uzņēmumu saraksta izgūšana ar filiāļu skaitu un filiāļu saraksta izgūšana ar darbinieku skaitu, apvienojot tabulas un aprēķinot skaitu katrai grupai (1.2.3.4., 1.2.4.3. punkts).
 
 1.2.17.4. Sistēmai jānodrošina filiāles lietotāju saraksta izgūšana ar lomu un slodzi, sakārtota pēc uzvārda (1.2.6.1.–1.2.6.2. punkts).
 
@@ -661,7 +661,7 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 
 1.2.17.13. Sistēmai jānodrošina datu izmaiņas, kas skar vairākas tabulas, vienā transakcijā: grafika ģenerēšana (esošo ierakstu dzēšana un jaunu ievietošana), pieteikuma apstiprināšana (statusa maiņa un darbinieka maiņu dzēšana), aizvietošana (jauna maiņas ieraksta izveide) un uzņēmuma vai filiāles loģiskā dzēšana (dzēšanas karogu piešķiršana) (1.2.16.1. punkts).
 
-1.2.17.14. Sistēmai jānodrošina unikalitātes pārbaudes pirms datu saglabāšanas: e-pasta, uzņēmuma nosaukuma (neņemot vērā lielos un mazos burtus) un filiāles nosaukuma uzņēmuma ietvaros (1.2.1.5., 1.2.3.3., 1.2.4.3. punkts). Salīdzināšanai jāizmanto normalizēta vērtība, kas saglabāta atsevišķā unikālā laukā, jo SQLite `NOCASE` neatbalsta latviešu diakritiskos burtus.
+1.2.17.14. Sistēmai jānodrošina unikalitātes pārbaudes pirms datu saglabāšanas: e-pasta un uzņēmuma nosaukuma (neņemot vērā lielos un mazos burtus) (1.2.1.5., 1.2.3.3. punkts). Salīdzināšanai jāizmanto normalizēta vērtība, kas saglabāta atsevišķā unikālā laukā, jo SQLite `NOCASE` neatbalsta latviešu diakritiskos burtus.
 
 ## 1.3. Nefunkcionālās prasības
 
@@ -673,7 +673,7 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
 
 **1.3.4. Korektums**: Uzģenerētais grafiks nedrīkst pārkāpt cietos ierobežojumus: maksimālo maiņas garumu, minimālo atpūtas laiku, vienu maiņu dienā un mēneša stundu normu (1.2.8.5.–1.2.8.8. punkts). Stundu kopsavilkumam un stundu trūkuma ziņojumam jābūt aprēķinātam no grafika ierakstiem un iestatījumiem tā, lai pēc jebkuras labošanas rezultāts atbilstu aktuālajam grafikam.
 
-**1.3.5. Drošība**: Paroles jāglabā kā jaucējkods ar sāli, izmantojot lēnu paroļu jaukšanas algoritmu (piemēram, bcrypt vai Argon2). Visam datu apmaiņas trafikam jānotiek ar HTTPS. Sesijas identifikatoriem un reģistrācijas un apstiprinājuma saišu kodiem jābūt nejauši ģenerētiem un neuzminamiem, un datu bāzē jāglabā tikai to jaucējkodi. Sesijas sīkdatnēm jābūt atzīmētām ar HttpOnly, Secure un SameSite. Datu bāzes pieprasījumos lietotāja ievadītie dati jānodod kā parametri, nevis jāiekļauj pieprasījuma tekstā, un attēlotie lietotāja dati jāapstrādā tā, lai tie netiktu izpildīti kā kods. Formām, kas maina datus, jābūt aizsargātām pret CSRF.
+**1.3.5. Drošība**: Paroles jāglabā kā jaucējkods ar sāli, izmantojot lēnu paroļu jaukšanas algoritmu (piemēram, bcrypt vai Argon2). Visam datu apmaiņas trafikam jānotiek ar HTTPS. Sesijas identifikatoriem un e-pasta apstiprinājuma saišu kodiem jābūt nejauši ģenerētiem un neuzminamiem, un datu bāzē jāglabā tikai to jaucējkodi. Reģistrācijas saites kods tiek glabāts tekstā, lai to varētu izmantot vienreizējai reģistrācijai. Sesijas sīkdatnēm jābūt atzīmētām ar HttpOnly, Secure un SameSite. Datu bāzes pieprasījumos lietotāja ievadītie dati jānodod kā parametri, nevis jāiekļauj pieprasījuma tekstā, un attēlotie lietotāja dati jāapstrādā tā, lai tie netiktu izpildīti kā kods. Formām, kas maina datus, jābūt aizsargātām pret CSRF.
 
 **1.3.6. Personas datu aizsardzība**: Sistēmai jāglabā tikai nepieciešamie personas dati (vārds, uzvārds, e-pasts). Slimības iemesls un diagnoze netiek glabāti, bet brīvdienu pieteikumu iemesli un slimības fakts ir pieejami tikai vecākajam darbiniekam un uzņēmuma administratoram (1.2.15.6. punkts). E-pasta paziņojumi nedrīkst saturēt slimības vai brīvdienu iemeslu. Dzēstie lietotāji tiek saglabāti ar dzēšanas karogu, lai nodrošinātu vēstures un citu ierakstu atsauces; tie netiek izmantoti aktīvajā sistēmā.
 
@@ -757,38 +757,19 @@ Sistēmas administrators nav piesaistīts nevienam uzņēmumam un nav uzņēmuma
 
 ## 1.5. Datu bāzes plānotais saturs
 
-Sistēmas datu bāze tiek veidota kā relāciju datu bāze. Tās plānotais saturs izriet no 1.2. apakšpunktā aprakstītās funkcionalitātes un ir apkopots 1.5. tabulā.
+Datu bāzē ir vērts glabāt tikai to informāciju, kas nepieciešama sistēmas lēmumu pieņemšanai un ko nevar droši atvasināt no citiem datiem. Tāpēc tiek glabāta informācija par uzņēmumiem un to filiālēm, lietotāju kontiem un lomām, darbinieku piesaisti filiālei un slodzi, filiāles darba laiku un nepieciešamo darbinieku skaitu, kā arī par konkrētām maiņām, brīvdienu pieteikumiem un slimības periodiem.
 
-*1.5. tab. Datu bāzes entītijas*
+Uzņēmumi un filiāles ir nepieciešami, lai nodalītu dažādu klientu datus un noteiktu, kurai struktūrvienībai attiecas darbinieki, grafika ierobežojumi un pieteikumi. Filiāles darba laiks un prasītais darbinieku skaits dažādos dienas intervālos ir grafika sastādīšanas ievaddati: bez tiem nevar pārbaudīt, vai maiņa atrodas atvērtajā laikā un vai katrā intervālā ir pietiekami daudz darbinieku. Filiāles līmenī tiek glabāti arī grafika ierobežojumi – maksimālais maiņas garums un minimālais atpūtas laiks, jo tie attiecas uz visām filiāles maiņām.
 
-| **Entītija** | **Nozīme** | **Galvenie atribūti** |
-| --- | --- | --- |
-| Uzņēmums | klients, kas izmanto sistēmu | nosaukums (unikāls, reģistrnejutīgs), nosaukuma normalizētā atslēga, izveides laiks, dzēsts |
-| Filiāle | uzņēmuma veikals vai struktūrvienība | uzņēmums, nosaukums (unikāls uzņēmuma ietvaros), adrese, maksimālais maiņas garums, minimālais atpūtas laiks, izveides laiks, dzēsts |
-| Lietotājs | persona ar kontu | vārds, uzvārds, e-pasts (unikāls pēc normalizētas vērtības), paroles jaucējkods, loma, uzņēmums (nav norādīts sistēmas administratoram), filiāle (darbiniekam un vecākajam darbiniekam) un slodze (tikai darbiniekam), izveides laiks, dzēsts |
-| Reģistrācijas saite | vienreizēja saite jauna lietotāja reģistrācijai | koda jaucējkods, loma, uzņēmums vai filiāle, slodze (darbinieka saitei), izveidotājs, izveidotais lietotājs, izveides laiks, derīguma termiņš, izmantošanas laiks |
-| Darba laiks | filiāles darba laiks pa nedēļas dienām | filiāle, nedēļas diena, sākums, beigas |
-| Nodrošinājuma intervāls | prasītais darbinieku skaits dienas intervālā | darba laiks (filiāle, nedēļas diena), intervāla sākums, intervāla beigas, darbinieku skaits |
-| Darba grafiks | filiāles grafiks vienam mēnesim | filiāle, gads, mēnesis, versija, izveides laiks |
-| Maiņa | viena darbinieka maiņa dienā | grafiks, darbinieks, datums, sākums, beigas |
-| Brīvdienu pieteikums | darbinieka vēlamās brīvdienas | darbinieks, sākuma un beigu datums, iemesls, statuss, noraidīšanas iemesls, iesniegšanas laiks, izskatīšanas laiks un lietotājs |
-| Slimības lapa | darbinieka slimības periods | darbinieks, sākuma un beigu datums, iesniegšanas laiks |
-| Darbību vēsture | visu datu izmaiņu žurnāls | lietotājs, uzņēmums, filiāle, darbības veids, objekta veids, objekta nosaukums, vecā un jaunā vērtība, laiks |
-| Sesija | tehniskā tabula lietotāja pieslēguma sesijai | koda jaucējkods, lietotājs, izveides laiks, derīguma termiņš |
-| E-pasta maiņas pieprasījums | tehniskā tabula gaidošam e-pasta maiņas apstiprinājumam | lietotājs, jaunais e-pasts, koda jaucējkods, izveides laiks, derīguma termiņš, izmantošanas laiks |
-| Loma | fiksēts lomu klasifikators | kods, nosaukums, hierarhijas līmenis |
+Lietotāju konti ir nepieciešami autentifikācijai un piekļuves tiesību noteikšanai. Katram lietotājam ir loma un piesaistes apjoms: darbinieks vai vecākais darbinieks ir piesaistīts filiālei, uzņēmuma administrators – uzņēmumam, bet sistēmas administrators nav piesaistīts nevienam uzņēmumam. Darbiniekam papildus glabā viņa slodzi, jo no tās aprēķina mēneša stundu normu un salīdzina ar ieplānotajām stundām. Slodzes vērtības un lomu nosaukumi tiek uzturēti vienoti, lai viena un tā pati slodze vai loma visā sistēmā nozīmētu vienu un to pašu.
 
-Entītiju savstarpējās saites:
+Reģistrācijas saites ir nepieciešamas, jo sistēmā nav publiskas reģistrācijas: jauns lietotājs var pievienoties tikai pēc uzaicinājuma. Saitē tiek fiksēta loma, uzņēmums un, ja nepieciešams, filiāle un slodze, kā arī derīguma termiņš, izveidotājs un izmantotais lietotājs. Tas ļauj vienā vietā noteikt jaunā lietotāja tiesības, novērst to, ka lietotājs pats izvēlas lomu vai piesaistes apjomu, un nodrošināt, ka saiti var izmantot tikai vienu reizi.
 
-- uzņēmums 1 : N filiāle un 1 : N lietotājs (sistēmas administratoram uzņēmuma nav);
-- filiāle 1 : N lietotājs (darbinieks vai vecākais darbinieks; saitei ir atribūts slodze, kas attiecas tikai uz darbinieku); lietotāju var pārvietot uz citu tā paša uzņēmuma filiāli;
-- lietotājs 1 : N reģistrācijas saite (izveidotājs), lietotājs 1 : 0..1 reģistrācijas saite (izmantotā saite, ar kuru lietotājs reģistrējies; viena saite izveido ne vairāk kā vienu lietotāju, saite var palikt neizmantota, un sistēmas administratoram tās nav), uzņēmums 0..1 : N reģistrācijas saite un filiāle 0..1 : N reģistrācijas saite (saite attiecas uz vienu no tiem);
-- filiāle 1 : N darba laiks, darba laiks 1 : N nodrošinājuma intervāls;
-- filiāle 1 : N darba grafiks, darba grafiks 1 : N maiņa (parasta relācija; maiņas identitāti nosaka lietotājs un datums); vienai filiālei vienā mēnesī ir ne vairāk kā viens grafiks;
-- lietotājs 1 : N maiņa (identificējošā; katrai maiņai ir norādīts darbinieks; brīvās maiņas netiek glabātas kā ieraksti, tās aprēķina no iestatījumiem un esošajām maiņām); vienam darbiniekam vienā dienā ir ne vairāk kā viena maiņa;
-- lietotājs 1 : N brīvdienu pieteikums (iesniedzējs) un 0..1 : N brīvdienu pieteikums (izskatītājs); pieteikuma filiāle tiek iegūta no iesniedzēja lietotāja;
-- lietotājs 1 : N slimības lapa; slimības lapas filiāle tiek iegūta no iesniedzēja lietotāja;
-- lietotājs 1 : N darbību vēsture, uzņēmums 0..1 : N darbību vēsture un filiāle 0..1 : N darbību vēsture; lietotāja vārds, loma, uzņēmuma un filiāles nosaukums tiek attēloti no saglabātajiem ierakstiem;
+Maiņas tiek glabātas kā konkrēti darbinieka darba ieraksti ar datumu, sākuma un beigu laiku un filiāli, kurā maiņa notiek. Filiāle tiek fiksēta pie maiņas, lai visu filiāles maiņu atlasei nav katru reizi jāapvieno darbinieka piederība un lai saglabātu vēsturisko filiāli, ja darbinieks vēlāk tiek pārvietots. Tie ir vienīgais avots, no kura iegūst gan ikdienas grafika skatu, gan mēneša nostrādātās stundas un to salīdzinājumu ar normu. Atsevišķi netiek glabāti aprēķinātie lielumi – stundu summas, normas izpilde, darbinieku trūkums vai brīvās maiņas –, jo tos var aprēķināt no maiņām un iestatījumiem; to glabāšana radītu datu dublēšanos un pretrunas pēc katra labojuma.
+
+Brīvdienu pieteikumi un slimības periodi ir jāglabā, jo tie ietekmē darbinieka pieejamību un grafika sastādīšanu. Pieteikumam tiek saglabāts periods, darbinieka norādītais iemesls, apstiprinājuma rezultāts un noraidīšanas iemesls, ja pieteikums noraidīts. Slimības periodam pietiek ar sākuma un beigu datumu; slimības iemesls vai diagnoze netiek glabāta, jo sistēmai tas nav nepieciešams un tas ir jutīga informācija.
+
+Tehniskie sesiju un drošības dati šajā sadaļā netiek aplūkoti, jo tie neveido biznesa informāciju, par kuru lietotājs pieņem lēmumus.
 
 ## 1.6. Lietotāju tipisko darbību scenāriji
 
@@ -994,7 +975,7 @@ USE CASE diagrammā darbinieks, vecākais darbinieks un sistēmas administrators
 
 Uzņēmums attēlo sistēmas klientu un glabā nosaukumu, izveides laiku un dzēšanas karogu. Metodes pievienotFiliāli, mainītNosaukumu, iegūtFiliāles un dzēst nodrošina uzņēmuma datu un filiāļu saraksta pārvaldību. Dzēšot uzņēmumu, tas un tā filiāles tiek atzīmētas ar dzēšanas karogu, saglabājot datus vēsturei. Klase ir nepieciešama, jo visa informācija sistēmā ir sadalīta pa uzņēmumiem.
 
-Filiāle attēlo konkrētu veikalu vai struktūrvienību un glabā nosaukumu, adresi, maksimālo maiņas garumu, minimālo atpūtas laiku starp maiņām, izveides laiku un dzēšanas karogu. Metode iegūtDarbiniekus atgriež filiāles darbinieku sarakstu, iegūtGrafiku atgriež mēneša grafiku, bet mainītDatus un dzēst pārvalda filiāles datus; dzēst atzīmē filiāli ar dzēšanas karogu. Filiāle ir sistēmas centrālā struktūra: tai ir piesaistīti darbinieki, un tai pieder grafiki.
+Filiāle attēlo konkrētu veikalu vai struktūrvienību un glabā adresi, maksimālo maiņas garumu, minimālo atpūtas laiku starp maiņām, izveides laiku un dzēšanas karogu. Metode iegūtDarbiniekus atgriež filiāles darbinieku sarakstu, iegūtGrafiku atgriež mēneša grafiku, bet mainītDatus un dzēst pārvalda filiāles datus; dzēst atzīmē filiāli ar dzēšanas karogu. Filiāle ir sistēmas centrālā struktūra: tai ir piesaistīti darbinieki, un tai pieder grafiki.
 
 Grafika iestatījumu atribūti un klases
 
@@ -1018,7 +999,7 @@ SlimībasLapa glabā slimības periodu un iesniegšanas laiku (bez slimības iem
 
 *Atbalsta klases*
 
-ReģistrācijasSaite glabā koda jaucējkodu, lomu, slodzi (darbinieka saitei), izveides laiku, derīguma beigas un izmantošanas laiku. Metode ģenerētKodu izveido neuzminamu kodu, irDerīga pārbauda derīgumu un izmantošanas laiku, bet izmantot reģistrē jaunu lietotāju ar saitē noteikto lomu un piesaisti. Šī klase aizstāj nereģistrēta lietotāja klasi: reģistrācija notiek tikai ar saiti, tāpēc sistēmā nav atsevišķa objekta “nereģistrēts lietotājs”.
+ReģistrācijasSaite glabā kodu, lomu, slodzi (darbinieka saitei), derīguma termiņu, izveidotāju un izmantoto lietotāju. Metode ģenerētKodu izveido neuzminamu kodu, irDerīga pārbauda derīgumu un to, vai saite vēl nav izmantota, bet izmantot reģistrē jaunu lietotāju ar saitē noteikto lomu un piesaisti. Šī klase aizstāj nereģistrēta lietotāja klasi: reģistrācija notiek tikai ar saiti, tāpēc sistēmā nav atsevišķa objekta “nereģistrēts lietotājs”.
 
 VēsturesIeraksts glabā atsauci uz darbības veicēju, kā arī darbības veidu, objekta veidu, objekta nosaukumu, veco un jauno vērtību un laiku; lietotāja vārdu un lomu iegūst no saglabātā lietotāja ieraksta. Metode ierakstīt pievieno ierakstu vienā transakcijā ar pašu darbību, bet atlasīt izgūst ierakstus pēc lomas un laika perioda. Klase nodrošina izsekojamību un grafika rediģēšanas vēstures funkciju.
 
@@ -1066,7 +1047,7 @@ ER modelī iekļautas astoņas entītijas: Uzņēmums, Filiāle, Lietotājs, Dar
 
 **Nodrošinājuma intervāls.** Nodrošinājuma intervāls ir vājā entītija, kas pieder konkrētam darba laika ierakstam. Daļējā atslēga ir `Intervāla sākums`, jo vienas dienas intervāli nedrīkst pārklāties, tāpēc sākuma laiks ir unikāls konkrētajā darba dienā. Entītija glabā `Intervāla beigas` un `Darbinieku skaitu`. Intervāli nosaka, cik darbinieku katrā dienas daļā jāieplāno, un ir pamats stundu trūkuma aprēķinam.
 
-**Brīvdienu pieteikums.** Brīvdienu pieteikums ir vājā entītija, kas pieder lietotājam, kurš to iesniedz.  Entītija glabā `Sākuma datumu`, `Beigu datumu`, `Pieteikuma iemeslu`, `Statusu` (‘Gaida’, ‘Apstiprināts’, ‘Noraidīts’) un `Noraidīšanas iemeslu`. Pieteikums nepieciešams, lai darbinieks varētu pieteikt vēlamās brīvdienas, bet vecākais darbinieks vai administrators – tās apstiprināt vai noraidīt. `Pieteikuma iemesls` ir darbinieka norādītais pieteikuma iemesls, bet `Noraidīšanas iemesls` – izskatītāja norādītais noraidījuma iemesls; abi tiek glabāti tikai pieteikumā.
+**Brīvdienu pieteikums.** Brīvdienu pieteikums ir vājā entītija, kas pieder lietotājam, kurš to iesniedz.  Entītija glabā `Sākuma datumu`, `Beigu datumu`, `Pieteikuma iemeslu`, `Apstiprināts` un `Noraidīšanas iemeslu`. Pieteikums nepieciešams, lai darbinieks varētu pieteikt vēlamās brīvdienas, bet vecākais darbinieks vai administrators – tās apstiprināt vai noraidīt. `Pieteikuma iemesls` ir darbinieka norādītais pieteikuma iemesls, bet `Noraidīšanas iemesls` – izskatītāja norādītais noraidījuma iemesls; abi tiek glabāti tikai pieteikumā.
 
 **Slimības lapa.** Slimības lapa ir vājā entītija, kas pieder lietotājam. Entītija glabā `Sākuma datumu` un `Beigu datumu`. Slimības lapa tiek pieņemta kā fakts bez apstiprināšanas, un slimības iemesls vai diagnoze sistēmā netiek glabāta. Tā nepieciešama, lai slimības periodā izslēgtu darbinieku no grafika.
 
@@ -1096,6 +1077,377 @@ Loma nav modelēta kā atsevišķa entītija, jo tā ir fiksēts klasifikators a
 
 Reģistrācijas saite ir patstāvīga entītija, jo tā pastāv pirms lietotāja izveides un var palikt neizmantota. Tā vienmēr attiecas uz uzņēmumu, bet filiāli norāda tikai darbinieka un vecākā darbinieka saitei.
 
+## 3.3. Datu glabāšanas struktūra
+
+Loģiskais datu modelis izriet no 3.2. sadaļā aprakstītā ER modeļa. Tabulu saišu shēma attēlota 4. pielikumā, un tajā ir 14 tabulas: Uzņēmums, Filiāle, Lietotāji, Lomas, Darbinieki, Vecākie darbinieki, Uzņēmuma administratori, Reģistrācijas saite, Darba laiks, Nodrošinājuma intervāls, Slodzes, Maiņas, Brīvdienu pieteikums un Slimības lapa.
+
+**Atbilstība ER modelim un veiktās izmaiņas.** ER modelī bija astoņas entītijas, bet loģiskajā modelī tās realizētas ar 14 tabulām. Izmaiņas nav nejaušas: tās nepieciešamas, lai novērstu datu dublēšanos, saglabātu atsevišķus lomas un piesaistes atribūtus un realizētu ER modelī attēlotos relāciju atribūtus relāciju datu bāzē. Galvenās atbilstības ir šādas.
+
+| **ER elements** | **Loģiskās tabulas** | **Izmaiņas un pamatojums** |
+| --- | --- | --- |
+| Filiāle | Filiāle | `Adrese` vairs nav unikāla, jo adrese var atkārtoties un mainīties |
+| Lietotājs | Lietotāji, Darbinieki, Vecākie darbinieki, Uzņēmuma administratori, Lomas | `E-pasts` paliek unikāls. `Loma` atribūts izņemts no `Lietotāji`; lomu nosaka ieraksts attiecīgajā lomu tabulā. `Lomas` paliek kā lomu klasifikators reģistrācijas saitēm. |
+| Darba laiks | Darba laiks | Unikalitāte noteikta ar `UNIQUE(Filiāles id, Nedēļas diena)` |
+| Reģistrācijas saite | Reģistrācijas saite | Pievienoti `Izveidotāja id` un `Izmantoja` FK. |
+| Relācijas `pieder` atribūti `Datums`, `Sākums`, `Beigas` | Maiņas | Atribūti izdalīti atsevišķā tabulā ar primāro atslēgu `(Datums, Lietotāja id)`; papildus glabāts `Filiāles id` FK, lai atvieglotu maiņu atlasi. |
+| Relācijas `pieder` atribūts `Slodze` | Slodzes, Darbinieki.Slodze | Slodze normalizēta atsevišķā klasifikatorā; `Darbinieki` glabā tikai ārējo atslēgu uz `Slodzes`. |
+
+**Dabisko un tehnisko atslēgu izvēle.** `Uzņēmums.Nosaukums` un `Lietotāji.E-pasts` ir unikāli, tāpēc tie saglabāti kā alternatīvās atslēgas, bet primārā atslēga ir `Id`, jo nosaukums un e-pasts var mainīties. `Filiāle.Adrese` nav unikāla, tāpēc `Id` ir vienīgā stabilā atslēga. `Darba laiks` dabiskā atslēga `(Filiāles id, Nedēļas diena)` saglabāta kā `UNIQUE`, bet `Id` izvēlēts, lai `Nodrošinājuma intervāls` atsauktos uz stabilu atslēgu. `Nodrošinājuma intervāls` un `Maiņas` lieto dabiskas kompozītās atslēgas, jo tās ir stabilas un nepieciešamas identitātei. `Brīvdienu pieteikums` un `Slimības lapa` lieto `Id`, jo vienam lietotājam var būt vairāki periodi un datumi vieni paši neidentificē ierakstu. `Lomas` un `Slodzes` lieto veselu skaitļu `Id`, bet to nosaukumi ir `UNIQUE` alternatīvās atslēgas.
+
+**Attiecību kardinalitāte.** Shēmā nav tiešu M:N attiecību. Lomu tabulas ir 1 : 1 ar `Lietotāji`, pārējās saites ir 1 : N, un katru 1 : 1 saiti nodrošina primārā atslēga, kas vienlaikus ir ārējā atslēga. Atsevišķas starptabulas nav nepieciešamas, jo visi daudz-pret-daudzi gadījumi konceptuālajā modelī nav paredzēti.
+
+Tabulu shēmā attēlotas galvenās atslēgas un daļa ierobežojumu; tekstā papildus norādīti `UNIQUE` un `CHECK` ierobežojumi, kas izriet no 1.1. un 1.2.16.4. punkta prasībām. Datu bāzē simbolu virkņu laukiem norādīti maksimālie garumi, bet lietotāja ievadei 1.1. sadaļā noteikti stingrāki ierobežojumi: e-pastam un vārdam līdz 100 rakstzīmēm, uzņēmuma nosaukumam, adresei un iemesliem līdz 255 rakstzīmēm.
+
+Pilns `CREATE TABLE` skripts ir 4.1. sadaļā. Tas veidots SQLite `STRICT` tabulām, tāpēc loģiskie tipi attēloti šādi: `CHAR`/`VARCHAR` - `TEXT` ar `CHECK(length(...))`; `DECIMAL` - `REAL` ar diapazona `CHECK`; `DATE` - `TEXT` ar formāta `CHECK`; `TIME` - `INTEGER` kā minūtes kopš pusnakts (0–1439); `DATETIME` - `INTEGER` kā UNIX sekundes; `BOOLEAN` - `INTEGER` ar `CHECK (col IN (0,1))`. Saskarnē laiki joprojām tiek ievadīti un attēloti `HH:MM`; pārveidošana uz minūtēm notiek lietotnes slānī. Tas nodrošina, ka SQL atbilst tabulu aprakstam un ir izpildāms SQLite. `DEFAULT` apzināti netiek lietots biznesa laukiem, jo noklusējuma vērtība varētu maskēt neaizpildītu obligāto datu kļūdu; vienīgais netiešais noklusējums ir `Apstiprināts IS NULL`, kas nozīmē “gaida”.
+
+**Uzņēmums.** Tabulā glabā sistēmas klientu – uzņēmumu, kuram pieder filiāles, administratori un reģistrācijas saites. Tā ir patstāvīga tabula, jo uzņēmums pastāv arī pirms tam, kad tam pievienota pirmā filiāle vai administrators.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | CHAR(26) | PK | uzņēmuma identifikators (ULID) |
+| Nosaukums | VARCHAR(255) | NOT NULL, UNIQUE | uzņēmuma nosaukums |
+
+**Filiāle.** Tabulā glabā uzņēmuma struktūrvienību un filiāles līmeņa grafika ierobežojumus. Filiāle pieder tieši vienam uzņēmumam, tāpēc `Uzņēmuma id` ir obligāta ārējā atslēga. Adreses unikalitāte netiek prasīta, jo viena adrese var atkārtoties dažādās struktūrvienībās un adrese var mainīties.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | CHAR(26) | PK | filiāles identifikators |
+| Adrese | VARCHAR(255) | NOT NULL | filiāles adrese |
+| Minimālais atpūtas laiks | DECIMAL(4,1) | NOT NULL, CHECK (>= 0) | minimālais atpūtas laiks starp maiņām stundās |
+| Maksimālais maiņas garums | DECIMAL(4,1) | NOT NULL, CHECK (> 0 AND <= 24) | maksimālais vienas maiņas garums stundās |
+| Uzņēmuma id | CHAR(26) | NOT NULL, FK Uzņēmums(Id) | uzņēmums, kuram pieder filiāle |
+
+**Lietotāji.** Tabulā glabā visu lomu kopīgos konta datus. Lomu tabulā nav, jo tā tiek noteikta ar ierakstu `Darbinieki`, `Vecākie darbinieki` vai `Uzņēmuma administratori`; sistēmas administratoram nevienā no šīm tabulām ieraksta nav. Šāds risinājums novērš lomas dublēšanos un ļauj katrai lomai glabāt atšķirīgus piesaistes atribūtus.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | CHAR(26) | PK | lietotāja identifikators |
+| E-pasts | VARCHAR(200) | NOT NULL, UNIQUE | unikāla e-pasta adrese |
+| Vārds | VARCHAR(200) | NOT NULL | lietotāja vārds |
+| Uzvārds | VARCHAR(200) | NOT NULL | lietotāja uzvārds |
+| Paroles jaucējkods | VARCHAR(200) | NOT NULL | paroles jaucējkods (bcrypt) |
+
+**Lomas.** Tabulā glabā lomu klasifikatoru, ko izmanto reģistrācijas saites. Tā neaizstāj lomu tabulas: tā nosaka, kāda loma tiks piešķirta jaunam lietotājam pēc saites izmantošanas.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | INT | PK | lomas kods |
+| Nosaukums | VARCHAR(255) | NOT NULL, UNIQUE | lomas nosaukums |
+
+**Darbinieki.** Tabulā glabā darbinieka piesaisti filiālei un viņa slodzei. Tā ir 1 : 1 tabula ar `Lietotāji`: primārā atslēga ir arī ārējā atslēga, tāpēc vienam lietotājam šajā tabulā var būt ne vairāk kā viens ieraksts.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Lietotāja id | CHAR(26) | PK, FK Lietotāji(Id) | darbinieka konts |
+| Filiāles id | CHAR(26) | NOT NULL, FK Filiāle(Id) | filiāle, kurā darbinieks strādā |
+| Slodze | INT | NOT NULL, FK Slodzes(Id) | darbinieka slodzes klasifikators |
+
+**Vecākie darbinieki.** Tabulā glabā vecākā darbinieka piesaisti filiālei. Tā ir 1 : 1 tabula ar `Lietotāji`; primārā atslēga ir arī ārējā atslēga.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Lietotāja id | CHAR(26) | PK, FK Lietotāji(Id) | vecākā darbinieka konts |
+| Filiāles id | CHAR(26) | NOT NULL, FK Filiāle(Id) | filiāle, kuru vecākais darbinieks pārvalda |
+
+**Uzņēmuma administratori.** Tabulā glabā uzņēmuma administratora piesaisti uzņēmumam. Tā ir 1 : 1 tabula ar `Lietotāji`; primārā atslēga ir arī ārējā atslēga.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Lietotāja id | CHAR(26) | PK, FK Lietotāji(Id) | administratora konts |
+| Uzņēmuma id | CHAR(26) | NOT NULL, FK Uzņēmums(Id) | uzņēmums, kuru administrators pārvalda |
+
+**Reģistrācijas saite.** Tabulā glabā vienreizēju saiti jauna lietotāja reģistrācijai. Saite nosaka lomu, uzņēmumu un, ja loma ir saistīta ar filiāli, arī filiāli un slodzi. `Izveidotāja id` norāda lietotāju, kurš saiti izveidoja, bet `Izmantoja` – lietotāju, kurš ar to reģistrējās; kamēr `Izmantoja` ir `NULL`, saite nav izmantota. Kods tiek glabāts tekstā, jo to izmanto vienreizējai reģistrācijai.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Kods | VARCHAR(50) | PK | saites kods |
+| Filiāles id | CHAR(26) | NULL, FK Filiāle(Id) | filiāle darbinieka un vecākā darbinieka saitei |
+| Slodze | INT | NULL, FK Slodzes(Id) | slodze tikai darbinieka saitei |
+| Derīguma termiņš | INTEGER | NOT NULL, CHECK (> 0) | saites derīguma beigu laiks UNIX sekundēs |
+| Uzņēmuma id | CHAR(26) | NOT NULL, FK Uzņēmums(Id) | uzņēmums, kuram lietotājs tiks piesaistīts |
+| Izveidotāja id | CHAR(26) | NOT NULL, FK Lietotāji(Id) | saiti izveidojušais lietotājs |
+| Izmantoja | CHAR(26) | NULL, UNIQUE, FK Lietotāji(Id) | lietotājs, kurš saiti izmantoja |
+| Loma | INT | NOT NULL, FK Lomas(Id) | reģistrējamā lietotāja loma |
+
+**Darba laiks.** Tabulā glabā filiāles darba laiku katrai nedēļas dienai. Vienai filiālei vienā nedēļas dienā var būt ne vairāk kā viens ieraksts; to nodrošina kompozītais `UNIQUE(Filiāles id, Nedēļas diena)`. Atsevišķi `Filiāles id` un `Nedēļas diena` nav unikāli, jo vienai filiālei ir vairākas darba dienas un viena nedēļas diena atkārtojas dažādās filiālēs.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | CHAR(26) | PK | darba laika ieraksta identifikators |
+| Filiāles id | CHAR(26) | NOT NULL, FK Filiāle(Id) | filiāle, kurai ieraksts pieder |
+| Nedēļas diena | TINYINT | NOT NULL, CHECK (BETWEEN 1 AND 7) | nedēļas diena (1 – pirmdiena, 7 – svētdiena) |
+| Sākums | INTEGER | NOT NULL, CHECK (0–1439, < Beigas) | filiāles darba sākums minūtēs pēc pusnakts |
+| Beigas | INTEGER | NOT NULL, CHECK (0–1439, > Sākums) | filiāles darba beigas minūtēs pēc pusnakts |
+
+**Nodrošinājuma intervāls.** Tabulā glabā prasīto darbinieku skaitu konkrētā darba laika intervālā. Intervāls pieder darba laika ierakstam, tāpēc primārā atslēga ir kompozīta: `(Darba laika id, Intervāla sākums)`. Intervāla sākums ir unikāls tikai konkrētā darba laika ietvaros, nevis visā tabulā.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Darba laika id | CHAR(26) | PK, FK Darba laiks(Id) | darba laika ieraksts, kuram intervāls pieder |
+| Intervāla sākums | INTEGER | PK, CHECK (0–1439) | intervāla sākums minūtēs pēc pusnakts |
+| Intervāla beigas | INTEGER | NOT NULL, CHECK (0–1439, > Intervāla sākums) | intervāla beigas minūtēs pēc pusnakts |
+| Darbinieku skaits | INT | NOT NULL, CHECK (>= 0) | nepieciešamais darbinieku skaits intervālā |
+
+**Slodzes.** Tabulā glabā slodzes klasifikatoru: nosaukumu un atbilstošo stundu skaitu. Tā izdalīta atsevišķi, lai darbinieka un reģistrācijas saites tabulās neglabātu atkārtotu slodzes nosaukumu un stundu skaitu. No `Stundu skaits` atvasināma 1.1. sadaļā lietotā slodzes daļa: `Stundu skaits / 160`.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | INT | PK | slodzes kods |
+| Nosaukums | VARCHAR(255) | NOT NULL, UNIQUE | slodzes nosaukums |
+| Stundu skaits | INT | NOT NULL, CHECK (> 0 AND <= 160) | slodzes stundu skaits nedēļā |
+
+**Maiņas.** Tabulā glabā darbinieka maiņu konkrētā datumā. Maiņas identitāti nosaka datums un lietotājs, tāpēc primārā atslēga ir `(Datums, Lietotāja id)`. Papildus tiek glabāts `Filiāles id` kā ārējā atslēga. Tā ir apzināta denormalizācija: filiāle ir atvasināma no lietotāja piederības, bet tās glabāšana ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar `Darbinieki` un `Filiāle` un saglabā maiņas vēsturisko filiāli, ja darbinieks tiek pārvietots. Tāpēc `Maiņas` formāli neatbilst 2NF un 3NF; tas pamatots 3.4. sadaļā.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Datums | DATE | PK | maiņas datums |
+| Lietotāja id | CHAR(26) | PK, FK Lietotāji(Id) | darbinieks, kuram maiņa piešķirta |
+| Filiāles id | CHAR(26) | NOT NULL, FK Filiāle(Id) | filiāle, kurā maiņa notiek |
+| Sākums | INTEGER | NOT NULL, CHECK (0–1439, < Beigas) | maiņas sākums minūtēs pēc pusnakts |
+| Beigas | INTEGER | NOT NULL, CHECK (0–1439, > Sākums) | maiņas beigas minūtēs pēc pusnakts |
+
+**Brīvdienu pieteikums.** Tabulā glabā darbinieka vēlamo brīvdienu pieteikumu. Pieteikuma apstiprinājuma stāvoklis tiek glabāts ar `Apstiprināts BOOLEAN`: `NULL` nozīmē, ka pieteikums vēl gaida izskatīšanu, `TRUE` – apstiprināts, `FALSE` – noraidīts. `Noraidīšanas iemesls` ir jēgpilns tikai tad, ja pieteikums ir noraidīts.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | CHAR(26) | PK | pieteikuma identifikators |
+| Sākuma datums | DATE | NOT NULL | vēlamo brīvdienu sākums |
+| Beigu datums | DATE | NOT NULL, CHECK (>= Sākuma datums) | vēlamo brīvdienu beigas |
+| Apstiprināts | BOOLEAN | NULL | NULL – gaida, TRUE – apstiprināts, FALSE – noraidīts |
+| Noraidīšanas iemesls | VARCHAR(500) | NULL | izskatītāja norādītais noraidīšanas iemesls |
+| Pieteikuma iemesls | VARCHAR(500) | NULL | darbinieka norādītais pieteikuma iemesls |
+| Lietotāja id | CHAR(26) | NOT NULL, FK Lietotāji(Id) | pieteikumu iesniegušais lietotājs |
+
+**Slimības lapa.** Tabulā glabā darbinieka slimības periodu. Slimības iemesls vai diagnoze netiek glabāta. Ieraksts pieder lietotājam, tāpēc `Lietotāja id` ir obligāta ārējā atslēga.
+
+| **Lauks** | **Tips** | **Ierobežojumi** | **Nozīme** |
+| --- | --- | --- | --- |
+| Id | CHAR(26) | PK | slimības lapas identifikators |
+| Sākuma datums | DATE | NOT NULL | slimības perioda sākums |
+| Beigu datums | DATE | NOT NULL, CHECK (>= Sākuma datums) | slimības perioda beigas |
+| Lietotāja id | CHAR(26) | NOT NULL, FK Lietotāji(Id) | darbinieks, kuram slimības lapa pieder |
+
+## 3.4. Datu bāzes atbilstības izvērtējums trešajai normālformai
+
+Trešā normālforma (3NF) prasa, lai tabula būtu pirmajā un otrajā normālformā un tajā nebūtu tranzitīvu funkcionālo atkarību no primārās atslēgas uz neprimāriem atribūtiem. Izvērtējums veikts tabulām, kas attēlotas 4. pielikuma shēmā, izmantojot konkrētus laukus un funkcionālās atkarības.
+
+**Pirmā normālforma.** Visi aplūkotie lauki ir atomāri: tabulās nav masīvu, atkārtotu grupu vai vairāku vērtību vienā laukā. Laika intervāli netiek glabāti kā saraksts vienā laukā, bet katrs intervāls ir atsevišķa `Nodrošinājuma intervāls` rinda; tāpat katra maiņa ir atsevišķa `Maiņas` rinda. Arī `Lomas` un `Slodzes` ir atsevišķas klasifikatoru tabulas, nevis atkārtotas vērtības citās tabulās, tāpēc 1NF prasības ir izpildītas.
+
+**Otrā normālforma.** 2NF prasa, lai katrs neprimārais atribūts būtu pilnībā atkarīgs no visas primārās atslēgas, nevis no tās daļas. Lielākajā daļā tabulu primārā atslēga ir vienkārša (`Id` vai `Lietotāja id`), tāpēc daļēja atkarība nevar rasties. Divām tabulām ir kompozīta primārā atslēga:
+
+- `Nodrošinājuma intervāls`: `(Darba laika id, Intervāla sākums) - Intervāla beigas, Darbinieku skaits`. `Intervāla beigas` un `Darbinieku skaits` nav atkarīgi tikai no `Darba laika id` vai tikai no `Intervāla sākums`; tie raksturo konkrēto intervālu kopumā. Tāpēc daļējas atkarības nav.
+- `Maiņas`: `(Datums, Lietotāja id) - Sākums, Beigas`. `Sākums` un `Beigas` nav atkarīgi tikai no datuma (dažādiem darbiniekiem tajā pašā datumā var būt dažādi maiņas laiki) un nav atkarīgi tikai no lietotāja (vienam lietotājam dažādos datumos var būt dažādi maiņas laiki). Tomēr `Filiāles id` ir atkarīgs no `Lietotāja id`, jo darbinieks pieder filiālei; tā kā `Lietotāja id` ir daļa no kompozītās atslēgas, tā ir daļēja atkarība. Tāpēc `Maiņas` formāli neatbilst 2NF un līdz ar to arī 3NF; tas ir apzināts izņēmums, kas pamatots tālāk.
+
+**Trešā normālforma.** 3NF pārkāpums būtu tad, ja neprimārs atribūts būtu atkarīgs no cita neprimāra atribūta, nevis tieši no primārās atslēgas. Tabulu līmenī situācija ir šāda.
+
+- `Uzņēmums`: `Id - Nosaukums`; `Nosaukums - Id`, jo nosaukums ir unikāls. Abu atribūtu savstarpējā atkarība ir atļauta, jo `Nosaukums` ir alternatīvā atslēga, nevis neprimārs atribūts. Tabulā nav citu atribūtu, tāpēc 3NF ir izpildīta.
+- `Filiāle`: `Id - Adrese, Minimālais atpūtas laiks, Maksimālais maiņas garums, Uzņēmuma id`. `Adrese` nav unikāla, tāpēc tā nav alternatīvā atslēga; tomēr tā arī nenosaka citus neprimāros atribūtus. `Uzņēmuma id` ir ārējā atslēga, un uzņēmuma nosaukums tabulā netiek dublēts, tāpēc tranzitīvas atkarības nav. Ja nākotnē prasītu adreses unikalitāti uzņēmuma ietvaros, `UNIQUE(Uzņēmuma id, Adrese)` padarītu adresi par daļu no alternatīvās atslēgas; arī tad 3NF saglabātos.
+- `Lietotāji`: `Id - E-pasts, Vārds, Uzvārds, Paroles jaucējkods`; `E-pasts - Id`, jo e-pasts ir unikāls. Lomas atribūta tabulā nav, tāpēc nav arī atkarības `Id - Loma`, kas dublētos ar lomu tabulām. 3NF ir izpildīta.
+- `Lomas`: `Id - Nosaukums`; `Nosaukums - Id`, jo nosaukums ir unikāls. 3NF ir izpildīta.
+- `Darbinieki`: `Lietotāja id - Filiāles id, Slodze`. `Filiāles id - Uzņēmuma id` pastāv starp filiāles un uzņēmuma tabulām, bet `Darbinieki` tabulā uzņēmuma atribūts netiek glabāts, tāpēc tranzitīvas atkarības nav. Tāpat `Slodze - Slodzes.Nosaukums, Slodzes.Stundu skaits`, bet `Darbinieki` glabā tikai `Slodze` FK, nevis slodzes nosaukumu vai stundas. 3NF ir izpildīta.
+- `Vecākie darbinieki`: `Lietotāja id - Filiāles id`. Uzņēmums un tā nosaukums netiek dublēti; 3NF ir izpildīta.
+- `Uzņēmuma administratori`: `Lietotāja id - Uzņēmuma id`. Uzņēmuma nosaukums netiek dublēts; 3NF ir izpildīta.
+- `Darba laiks`: `Id - Filiāles id, Nedēļas diena, Sākums, Beigas`. Ir arī alternatīvā atslēga `(Filiāles id, Nedēļas diena)`, jo šis pāris ir unikāls. `Sākums` un `Beigas` ir atkarīgi no filiāles un nedēļas dienas kopumā, nevis no viena no tiem atsevišķi. 3NF ir izpildīta.
+- `Nodrošinājuma intervāls`: kompozītā atslēga jau tika pārbaudīta 2NF ietvaros; neprimārie atribūti `Intervāla beigas` un `Darbinieku skaits` ir atkarīgi no visas atslēgas. Tranzitīvu atkarību nav, jo intervāla beigas un darbinieku skaits neveido atsevišķu klasifikatoru, kas būtu jāizdala. 3NF ir izpildīta.
+- `Slodzes`: `Id - Nosaukums, Stundu skaits`. Ja `Nosaukums` ir unikāls, tas ir alternatīvā atslēga, tāpēc atkarība `Nosaukums - Stundu skaits` nav tranzitīva atkarība no neprimāra atribūta. Ja nosaukums nebūtu unikāls, `Id - Nosaukums - Stundu skaits` būtu 3NF pārkāpums; tāpēc `UNIQUE(Nosaukums)` ir nepieciešams. Tabulā netiek glabāta arī slodzes daļa 0..1 formā, tāpēc nav dubulta daudzuma atribūta; to iegūst kā `Stundu skaits / 40`.
+- `Maiņas`: `(Datums, Lietotāja id) - Sākums, Beigas, Filiāles id`. `Filiāles id` ir atkarīgs no `Lietotāja id`, tāpēc tas ir daļēji atkarīgs no kompozītās atslēgas (skat. 2NF). Tāpēc `Maiņas` nav 3NF; tā ir apzināta denormalizācija, lai vienā vaicājumā iegūtu visas filiāles maiņas bez papildu savienojuma.
+- `Brīvdienu pieteikums`: `Id - Sākuma datums, Beigu datums, Apstiprināts, Pieteikuma iemesls, Noraidīšanas iemesls, Lietotāja id`. `Apstiprināts` ir trīsvērtīgs domēns (`NULL`, `TRUE`, `FALSE`), nevis atsevišķa statusa tabula; tas neveido tranzitīvu atkarību. `Noraidīšanas iemesls` ir pieteikuma atribūts un ir jēgpilns tikai noraidīšanas gadījumā; to ierobežo `CHECK` un lietotnes loģika. 3NF ir izpildīta.
+- `Slimības lapa`: `Id - Sākuma datums, Beigu datums, Lietotāja id`. Nav citu neprimāro atribūtu, no kuriem rastos tranzitīva atkarība. 3NF ir izpildīta.
+
+**Apzinātā novirze: `Reģistrācijas saite`.** Šī ir viena no divām apzinātajām novirzēm. Tabulā ir gan `Uzņēmuma id`, gan `Filiāles id`. Ja saite ir darbinieka vai vecākā darbinieka saite, `Filiāles id` nosaka uzņēmumu, jo filiāle pieder tikai vienam uzņēmumam. Tāpēc pastāv atkarība `Kods - Filiāles id - Uzņēmuma id`, kas nozīmē, ka `Uzņēmuma id` ir tranzitīvi atkarīgs no `Kods` caur `Filiāles id`. Formāli tas ir 3NF pārkāpums.
+
+Šāds risinājums ir apzināts, jo viena un tā pati tabula apkalpo divus saites veidus:
+
+- uzņēmuma administratora saiti, kurai filiāle nav norādīta un kurai `Uzņēmuma id` ir vienīgais piesaistes atribūts;
+- darbinieka un vecākā darbinieka saiti, kurai ir norādīta filiāle un kurai uzņēmums izriet no filiāles.
+
+Ja `Uzņēmuma id` tiktu izņemts, administratora saitei piesaistes uzņēmums nebūtu kur glabāt. Ja tiktu veidotas divas atsevišķas saites tabulas, rastos divi kodu kopumi un sarežģītāka saites izmantošanas loģika. Tāpēc izvēlēta viena tabula ar kontrolētu dublēšanu. Tās ietekme:
+
+- darbinieka un vecākā darbinieka saitei `Uzņēmuma id` ir lieks, jo to var iegūt no `Filiāles id`;
+- pastāv risks ievadīt filiāli, kas nepieder norādītajam uzņēmumam, ja to nepārbauda;
+- ja filiāles piederība uzņēmumam kādreiz mainītos, saites uzņēmums varētu kļūt nekonsekvents.
+
+Lai risku samazinātu, jānodrošina, ka `Filiāles id` pieder `Uzņēmuma id`. To var realizēt ar kompozīto ārējo atslēgu `(Uzņēmuma id, Filiāles id)` uz `Filiāle(Uzņēmuma id, Id)` vai ar trigeri, kas pārbauda piederību pirms ieraksta saglabāšanas. Papildus jāpārbauda, ka `Slodze` ir norādīta tikai darbinieka saitei un ka `Filiāles id` ir norādīts darbinieka un vecākā darbinieka saitei, bet nav norādīts uzņēmuma administratora saitei. Šie nosacījumi nav izsakāmi tikai ar vienkāršu `CHECK`, jo tie ir atkarīgi no lomas vērtības; tos var realizēt ar trigeriem vai lietotnes loģiku. Šī ir apzināta kompromisa risinājums, kas saglabā vienu saites tabulu un vienu kodu telpu, vienlaikus prasot papildu integritātes pārbaudi.
+
+**Apzinātā novirze: `Maiņas`.** Tabulā papildus `Lietotāja id` tiek glabāts `Filiāles id`. Darbinieks pieder vienai filiālei, tāpēc `Lietotāja id - Filiāles id`; tā kā primārā atslēga ir `(Datums, Lietotāja id)`, `Filiāles id` ir daļēji atkarīgs no atslēgas. Formāli tas pārkāpj 2NF un līdz ar to arī 3NF. Denormalizācija ir apzināta: tā ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar `Darbinieki` un `Filiāle`, kas ir galvenais grafika skata vaicājums. Vienlaikus `Filiāles id` tiek saglabāts kā maiņas momentuzņēmums, tāpēc darbinieka pārvietošana nemaina vēsturiskās maiņas. Ietekme: filiāle tiek dublēta katrā maiņas ierakstā; pastāv risks ievadīt filiāli, kas neatbilst darbiniekam maiņas izveides brīdī. Lai to ierobežotu, pirms maiņas saglabāšanas jāpārbauda, ka `Filiāles id` atbilst darbinieka piesaistei; vēsturiskajām maiņām šo atbilstību nedrīkst automātiski pārrakstīt. Ja prioritāte būtu stingra 3NF, `Filiāles id` būtu jāizņem un filiāle jāiegūst ar savienojumu; šajā darbā izvēlēta lasīšanas vienkāršība.
+
+**Lomu tabulu integritāte.** `Darbinieki`, `Vecākie darbinieki` un `Uzņēmuma administratori` ir 1 : 1 apakštabulas ar `Lietotāji`: to primārā atslēga ir arī ārējā atslēga, tāpēc katrā atsevišķajā tabulā lietotājam var būt ne vairāk kā viens ieraksts. Tomēr datu bāze ar primārajām atslēgām vien nevar aizliegt vienam lietotājam būt vienlaikus divās lomu tabulās. Tas nav 3NF pārkāpums, bet gan integritātes ierobežojums: loma tiek noteikta pēc tā, kurā tabulā ieraksts ir, tāpēc divi ieraksti radītu pretrunīgu lomu. Šo nosacījumu jānodrošina ar trigeri vai lietotnes loģiku. Alternatīva būtu viena `Lietotāja loma` tabula ar lomas FK, taču tā dublētu informāciju, kas jau izriet no lomu tabulām. Pašreizējais risinājums ir 3NF, bet prasa papildu integritātes kontroli.
+
+**Secinājumi.** No 14 tabulām 12 atbilst 3NF. `Reģistrācijas saite` apzināti satur vienu tranzitīvu atkarību (`Kods - Filiāles id - Uzņēmuma id`), kas saistīta ar divu saites veidu apvienošanu vienā tabulā; tās ietekme ir dokumentēta un ierobežojama ar kompozīto ārējo atslēgu vai trigeri. `Maiņas` satur `Filiāles id`, kas ir daļēji atkarīgs no `Lietotāja id`, tāpēc tabula formāli neatbilst 2NF/3NF; tas ir apzināts kompromiss lasīšanas vienkāršībai un vēsturiskās filiāles saglabāšanai. `Slodzes` tabulā 3NF tiek saglabāta ar `UNIQUE(Nosaukums)`, kas neļauj nosaukumam kļūt par neprimāru atribūtu, no kura būtu atkarīgs `Stundu skaits`. Datu dublēšanās ir novērsta, izdalot `Lomas`, `Slodzes`, `Darbinieki`, `Vecākie darbinieki` un `Uzņēmuma administratori`; `Reģistrācijas saite` un `Maiņas` ir apzinātas izņēmuma tabulas.
+
+# 4. DATU BĀZES SISTĒMAS REALIZĀCIJA UN TESTĒŠANA
+
+## 4.1. Datu bāzes realizācija
+
+Datu bāzes realizācija tika veikta, izmantojot SQL `CREATE TABLE` komandas. Katra tabula izveidota atbilstoši 3.3. sadaļā aprakstītajai tabulu struktūrai un 4. pielikuma shēmai, nodrošinot primārās un ārējās atslēgas, `NOT NULL`, `UNIQUE`, `CHECK` un `DEFAULT` lietojuma pamatojumu. Skripts paredzēts SQLite 3.37 vai jaunākai versijai un izmanto `STRICT` tabulas. Identifikatori ir tulkoti angļu valodā un uzrakstīti izmantojot snake_case. Skripta beigās ievietoti lomu un slodžu atsauces dati, jo bez tiem nevar izveidot derīgu reģistrācijas saiti vai darbinieku.
+
+```sql
+PRAGMA foreign_keys = ON;
+
+BEGIN TRANSACTION;
+
+CREATE TABLE company (
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255)
+) STRICT;
+
+CREATE TABLE branch (
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    address TEXT NOT NULL CHECK (length(address) BETWEEN 1 AND 255),
+    min_rest REAL NOT NULL CHECK (min_rest >= 0),
+    max_shift_len REAL NOT NULL CHECK (max_shift_len > 0 AND max_shift_len <= 24),
+    company_id TEXT NOT NULL CHECK (length(company_id) = 26),
+    UNIQUE (company_id, id),
+    FOREIGN KEY (company_id) REFERENCES company(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE users(
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    email TEXT NOT NULL UNIQUE CHECK (length(email) BETWEEN 3 AND 200),
+    name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 200),
+    surname TEXT NOT NULL CHECK (length(surname) BETWEEN 1 AND 200),
+    password_hash TEXT NOT NULL CHECK (length(password_hash) BETWEEN 1 AND 200)
+) STRICT;
+
+CREATE TABLE roles(
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255)
+) STRICT;
+
+CREATE TABLE workloads(
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255),
+    hour_count INTEGER NOT NULL CHECK (hour_count > 0 AND hour_count <= 40)
+) STRICT;
+
+CREATE TABLE employees(
+    user_id TEXT PRIMARY KEY CHECK (length(user_id) = 26),
+    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
+    workload INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (workload) REFERENCES workloads(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE senior_employees(
+    user_id TEXT PRIMARY KEY CHECK (length(user_id) = 26),
+    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE company_admins(
+    user_id TEXT PRIMARY KEY CHECK (length(user_id) = 26),
+    company_id TEXT NOT NULL CHECK (length(company_id) = 26),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (company_id) REFERENCES company(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE reg_link(
+    code TEXT PRIMARY KEY CHECK (length(code) BETWEEN 1 AND 50),
+    branch_id TEXT CHECK (branch_id IS NULL OR length(branch_id) = 26),
+    workload INTEGER,
+    validity INTEGER NOT NULL CHECK (validity > 0),
+    company_id TEXT NOT NULL CHECK (length(company_id) = 26),
+    creator_id TEXT NOT NULL CHECK (length(creator_id) = 26),
+    used_id TEXT UNIQUE CHECK (used_id IS NULL OR length(used_id) = 26),
+    role INTEGER NOT NULL,
+    FOREIGN KEY (company_id) REFERENCES company(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (company_id, branch_id) REFERENCES branch(company_id, id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (workload) REFERENCES workloads(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (creator_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (used_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (role) REFERENCES roles(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE work_time(
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
+    weekday INTEGER NOT NULL CHECK (weekday BETWEEN 1 AND 7),
+    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
+    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
+    CHECK (start < end),
+    UNIQUE (branch_id, weekday),
+    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE coverage(
+    work_time_id TEXT NOT NULL CHECK (length(work_time_id) = 26),
+    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
+    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
+    employee_count INTEGER NOT NULL CHECK (employee_count >= 0),
+    PRIMARY KEY (work_time_id, start),
+    CHECK (start < end),
+    FOREIGN KEY (work_time_id) REFERENCES work_time(id) ON UPDATE CASCADE ON DELETE CASCADE
+) STRICT;
+
+CREATE TABLE shifts(
+    day TEXT NOT NULL CHECK (day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(day) = day),
+    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
+    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
+    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
+    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
+    PRIMARY KEY (day, user_id),
+    CHECK (start < end),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE vacation_request(
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(start_date) = start_date),
+    end_date TEXT NOT NULL CHECK (end_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(end_date) = end_date),
+    confirmed INTEGER CHECK (confirmed IS NULL OR confirmed IN (0, 1)),
+    rejection_reason TEXT CHECK (rejection_reason IS NULL OR length(rejection_reason) <= 500),
+    application_reason TEXT CHECK (application_reason IS NULL OR length(application_reason) <= 500),
+    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
+    CHECK (end_date >= start_date),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE medical_record (
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(start_date) = start_date),
+    end_date TEXT NOT NULL CHECK (end_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(end_date) = end_date),
+    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
+    CHECK (end_date >= start_date),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+INSERT INTO roles(id, name) VALUES
+    (1, 'Darbinieks'),
+    (2, 'Vecākais darbinieks'),
+    (3, 'Uzņēmuma administrators');
+
+INSERT INTO workloads(id, name, hour_count) VALUES
+    (1, 'Pilna slodze', 40),
+    (2, 'Trīs ceturtdaļu slodze', 30),
+    (3, 'Puse slodzes', 20),
+    (4, 'Ceturtdaļslodze', 10);
+
+COMMIT;
+```
+
+**Izmantoto ierobežojumu pamatojums**
+
+| **Ierobežojums** | **Pamatojums** |
+| --- | --- |
+| `PRIMARY KEY` | Katrai tabulai ir primārā atslēga. `shifts` un `coverage` lieto kompozītu atslēgu, jo ieraksta identitāti nosaka tikai abi lauki kopā. |
+| `NOT NULL` | Obligātie lauki nepieļauj nepilnīgu ierakstu. Piemēram, maiņu nevar izveidot bez datuma, darbinieka un laika; pieteikumu nevar izveidot bez lietotāja un perioda. |
+| `UNIQUE` | Novērš dublikātus: lietotāja e-pasts, uzņēmuma nosaukums, lomas un slodzes nosaukums, `work_time` pāris `(branch_id, weekday)` un `reg_link.used_id`. |
+| `CHECK` | Ierobežo garumus, skaitļu diapazonus, nedēļas dienu, `BOOLEAN` vērtības, datumu secību, laika minūtes (0–1439) un UNIX laika pozitīvumu. Tas aizstāj SQLite neieviesto `VARCHAR` garuma kontroli. |
+| `FOREIGN KEY` | Nodrošina, ka filiāle, lietotājs, loma, slodze un citi saistītie ieraksti pastāv pirms atsauces izveides. |
+| `ON UPDATE CASCADE` | Ja tiek mainīta atslēgas vērtība, saistītās atsauces tiek atjauninātas automātiski. ULID atslēgas praksē nemainās, bet ierobežojums novērš nekonsekventas saites. |
+| `ON DELETE CASCADE` | Izmantots tikai lomu apakštabulām un `coverage`, kas bez vecāka ieraksta nevar pastāvēt. Dzēšot lietotāju, tiek dzēsti arī viņa lomas ieraksti; dzēšot darba laiku, tiek dzēsti tā intervāli. |
+| `ON DELETE RESTRICT` | Izmantots pārējām ārējām atslēgām, lai neļautu dzēst uzņēmumu, filiāli, lietotāju vai atsauces datus, kam vēl ir saistīti maiņu, pieteikumu, slimības lapu vai saišu ieraksti. |
+| Kompozītā ārējā atslēga `(company_id, branch_id)` | Nodrošina, ka `reg_link` norādītā filiāle pieder norādītajam uzņēmumam. Ja filiāle nav norādīta, nosacījums netiek piemērots, bet uzņēmuma atsauce joprojām tiek pārbaudīta. |
+| `DEFAULT` | Biznesa laukiem apzināti netiek lietots, lai noklusējuma vērtība nemaskētu neaizpildītu obligāto datu kļūdu. `confirmed IS NULL` ir netiešs sākotnējais stāvoklis “gaida”. |
+| Indeksi, skati un trigeri | Papildu indeksi un skati nav definēti; primārās atslēgas un `UNIQUE` jau nodrošina indeksus. Trigeri nav iekļauti; 3.4. sadaļā tie norādīti kā ieteikums lomu un reģistrācijas saišu nosacījumu stingrākai pārbaudei. |
+
+**Papildu paskaidrojums**
+
+Ārējo atslēgu darbības izvēlētas atbilstoši sistēmas loģikai. `ON DELETE CASCADE` attiecas tikai uz ierakstiem, kas bez vecāka zaudē nozīmi: lomu apakštabulām un nodrošinājuma intervāliem. Pārējos gadījumos izmantots `ON DELETE RESTRICT`, jo maiņas, brīvdienu pieteikumi, slimības lapas un reģistrācijas saites ir saglabājamas vēstures un uzskaites vajadzībām. `reg_link` kompozītā ārējā atslēga novērš iespēju norādīt filiāli no cita uzņēmuma; `branch` papildu `UNIQUE (company_id, id)` ir tehniski nepieciešams šai pārbaudei un nemaina tabulas loģisko nozīmi. `shifts.branch_id` ir apzināta denormalizācija: tā ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar `employees` un `branch`, bet pirms ieraksta saglabāšanas jāpārbauda, ka filiāle atbilst darbiniekam; vēsturiskajām maiņām filiāli nedrīkst automātiski mainīt. Nosacījumi, kurus nevar izteikt ar vienkāršu `CHECK` (lomas un piesaistes atbilstība, lietotāja vienlaicīga piederība vairākām lomu tabulām), jāpārbauda lietotnes loģikā vai ar trigeriem.
+
 # PIELIKUMI
 
 1.pielikums
@@ -1115,3 +1467,9 @@ Reģistrācijas saite ir patstāvīga entītija, jo tā pastāv pirms lietotāja
 ## Entītiju relāciju (ER) diagramma
 
 ![image](media/er.png)
+
+4.pielikums
+
+## Datu bāzes tabulu saišu shēma
+
+![image](media/table.png)

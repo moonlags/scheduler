@@ -217,7 +217,7 @@
         <mxCell id="8JJ6fjhpXg1LytS2NgYl-87" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Beigu datums" vertex="1">
           <mxGeometry height="40" width="100" x="452" as="geometry" />
         </mxCell>
-        <mxCell id="8JJ6fjhpXg1LytS2NgYl-88" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Statuss" vertex="1">
+        <mxCell id="8JJ6fjhpXg1LytS2NgYl-88" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Apstiprināts" vertex="1">
           <mxGeometry height="40" width="100" x="567" as="geometry" />
         </mxCell>
         <mxCell id="8JJ6fjhpXg1LytS2NgYl-89" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Noraidīšanas iemesls" vertex="1">
