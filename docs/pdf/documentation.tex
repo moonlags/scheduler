@@ -90,11 +90,11 @@
 % ---------- Lists ----------
 \usepackage{enumitem}
 \setlist[itemize,1]{labelindent=1.25cm,leftmargin=*,label=\textbullet,labelsep=0.5em,
-  itemsep=0pt,topsep=6pt,parsep=0pt}
+  itemsep=0pt,topsep=6pt,parsep=0pt,before=\raggedright}
 \setlist[itemize,2]{labelindent=1.88cm,leftmargin=*,label=-,labelsep=0.5em,
-  itemsep=0pt,topsep=4pt,parsep=0pt}
+  itemsep=0pt,topsep=4pt,parsep=0pt,before=\raggedright}
 \setlist[itemize,3]{labelindent=2.52cm,leftmargin=*,label=\textasteriskcentered,labelsep=0.5em,
-  itemsep=0pt,topsep=4pt,parsep=0pt}
+  itemsep=0pt,topsep=4pt,parsep=0pt,before=\raggedright}
 \setlist[enumerate,1]{labelindent=1.25cm,leftmargin=*,label=\arabic*.,labelsep=0.5em,
   itemsep=0pt,topsep=6pt,parsep=0pt}
 \setlist[enumerate,2]{labelindent=1.88cm,leftmargin=*,
@@ -327,7 +327,7 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
 \hline
 \textbf{Situācija} & \textbf{Ziņojums} \\
 \hline
@@ -460,7 +460,7 @@ Notikusi neparedzēta kļūda & “Notikusi neparedzēta kļūda. Mēģiniet vē
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{Notikums} & \textbf{Saņēmējs} & \textbf{Paziņojuma saturs} \\
 \hline
@@ -872,7 +872,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
 \hline
 \textbf{Loma} & \textbf{Piekļuves apjoms} \\
 \hline
@@ -1084,7 +1084,7 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1126,7 +1126,7 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1169,7 +1169,7 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1215,7 +1215,7 @@ Brīvās maiņas pēc 4. soļa aizvieto 1.6.4. scenārijā aprakstītajā kārt�
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1259,7 +1259,7 @@ SVID analīze veikta piedāvātajai sistēmai. Stiprās un vājās puses (iekš�
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
 \hline
 \textbf{Stiprās puses (S)} & \textbf{Vājās puses (W)} \\
 \hline
@@ -1332,7 +1332,7 @@ Iespējamie pilnveidošanas virzieni, sakārtoti pēc prioritātes, apkopoti 2.2
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{Nr.} & \textbf{Virziens} & \textbf{Pamatojums} \\
 \hline
@@ -1505,7 +1505,7 @@ Loģiskais datu modelis izriet no 3.2. sadaļā aprakstītā ER modeļa. Tabulu 
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-8pt\relax}|}
 \hline
 \textbf{ER elements} & \textbf{Loģiskās tabulas} & \textbf{Izmaiņas un pamatojums} \\
 \hline
@@ -1547,7 +1547,7 @@ Pilns \texttt{CREATE TABLE} skripts ir 4.1. sadaļā. Tas veidots SQLite \texttt
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1573,7 +1573,7 @@ Nosaukums & VARCHAR(255) & NOT NULL, UNIQUE & uzņēmuma nosaukums \\
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1605,7 +1605,7 @@ Uzņēmuma id & CHAR(26) & NOT NULL, FK Uzņēmums(Id) & uzņēmums, kuram piede
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1637,7 +1637,7 @@ Paroles jaucējkods & VARCHAR(200) & NOT NULL & paroles jaucējkods (bcrypt) \\
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1663,7 +1663,7 @@ Nosaukums & VARCHAR(255) & NOT NULL, UNIQUE & lomas nosaukums \\
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1691,7 +1691,7 @@ Slodze & INTEGER & NOT NULL, FK Slodzes(Id) & darbinieka slodzes klasifikators \
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1717,7 +1717,7 @@ Filiāles id & CHAR(26) & NOT NULL, FK Filiāle(Id) & filiāle, kuru vecākais d
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1743,7 +1743,7 @@ Uzņēmuma id & CHAR(26) & NOT NULL, FK Uzņēmums(Id) & uzņēmums, kuru admini
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1781,7 +1781,7 @@ Loma & INTEGER & NOT NULL, FK Lomas(Id) & reģistrējamā lietotāja loma \\
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1813,7 +1813,7 @@ Beigas & INTEGER & NOT NULL, CHECK (0–1439, > Sākums) & filiāles darba beiga
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1843,7 +1843,7 @@ Darbinieku skaits & INTEGER & NOT NULL, CHECK (>= 0) & nepieciešamais darbiniek
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1871,7 +1871,7 @@ Stundu skaits & INTEGER & NOT NULL, CHECK (> 0 AND <= 160) & slodzes stundu skai
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1903,7 +1903,7 @@ Beigas & INTEGER & NOT NULL, CHECK (0–1439, > Sākums) & maiņas beigas minūt
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1939,7 +1939,7 @@ Lietotāja id & CHAR(26) & NOT NULL, FK Lietotāji(Id) & pieteikumu iesniegušai
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2500\linewidth-8pt\relax}|}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -2179,7 +2179,7 @@ COMMIT;
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
 \hline
 \textbf{Ierobežojums} & \textbf{Pamatojums} \\
 \hline
