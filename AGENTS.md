@@ -22,37 +22,59 @@ Not implemented: schedule generation (`internal/schedule` does not exist),
 routed employee UI, invite-based registration, profile management,
 organizations/branches, the four-role model, day-off/sick-leave requests,
 audit log, e-mail. `users.is_admin` is a placeholder for the real role model.
+Migration `00001_init.sql` predates the planned 14-table schema in
+`docs/pdf/documentation.tex` §3.3/§4.1 (`company`, `branch`, role subtables,
+workloads, `shifts`, requests, history).
 
-Product scope lives in `docs/documentation.md` (requirements IDs `§1.2.x` are
-stable; cite them in reviews/tests). Key rules that constrain future code:
+Product scope lives in `docs/pdf/documentation.tex` (requirement IDs like
+`1.2.8.9` are stable; cite them in reviews/tests). Key rules that constrain
+future code:
 
-- Roles, hierarchy `Darbinieks < Vecākais darbinieks < Uzņēmuma administrators
-  < Sistēmas administrators`; a higher role may do the lower role's actions
-  within its own scope. Enforce server-side per request, never in templates.
-- Invite-only registration, single-use link, 7 days, role + company/branch
-  baked into the link. No public sign-up.
-- Scheduling: month norm = working days × 8 h × workload (0..1); one continuous
-  shift per employee per day; shift inside branch hours and ≤ max length; min
-  rest between shifts; planned hours may exceed norm only with a manual-edit
-  warning; approved day-offs and sick leave are never scheduled; prefer
-  employees with fewer planned hours.
-- Hour summary and shortage report are computed on every read, never stored.
-- Approving a day-off or filing sick leave clears the employee from affected
-  future shifts, keeping date/time as a free shift. Free shifts are visible to
-  seniors/admins only.
-- Every multi-table write runs in one `sqlx` transaction; the audit entry is
-  written in the same transaction as the action.
-- Optimistic concurrency via a schedule `version`; on mismatch fail with
-  "changed since opened" and do not save.
+- Roles: `Darbinieks < Vecākais darbinieks < Uzņēmuma administrators`; a higher
+  role inherits the lower role's actions within its own scope. `Sistēmas
+  administrators` is not under company admin and does not manage branches,
+  employees or schedules; it inherits only registered-user capabilities.
+  Enforce server-side per request, never in templates.
+- Invite-only registration: single-use link, 7 days, role + company (+ branch
+  for senior/employee, + workload for employee) baked into the link; link code
+  stored in plain text. No public sign-up. Email-change confirmation link: 24 h,
+  single-use, hash stored in DB.
+- Scheduling: month norm = working days × 8 h × workload (0..1; planned
+  classifier `workloads.hour_count` 160/120/80/40, fraction = hours/40); one
+  continuous shift per employee per day, inside branch hours, ≤ max length,
+  respecting min rest between shifts; shifts never cross midnight. Generate
+  only current/future months, replacing from today and preserving earlier days;
+  approved day-offs and sick leave are never scheduled; prefer employees with
+  fewer planned hours. Generation must not exceed month norm; manual edits may
+  exceed it only after a warning/confirmation.
+- Hour summary, shortage report and free shifts are computed on every read,
+  never stored. Free shifts are derived from branch settings minus existing
+  shift records (no row without an employee) and visible to seniors/company
+  admins only.
+- Approving a day-off or filing sick leave deletes the employee's affected
+  shifts from today onward; the freed interval is computed as a free shift.
+  Free shifts cannot be edited/deleted directly; past shifts cannot be changed.
+- Every data-changing action runs in one `sqlx` transaction; the audit entry is
+  written in the same transaction. Audit entries are immutable (DB-enforced
+  against UPDATE/DELETE), reference the acting user/company/branch, and survive
+  logical deletions. Display name/surname/role are read from the saved user
+  record, not duplicated in history. Operational entities (`company`, `branch`,
+  `users`) use deletion flags, not physical deletion.
+- Optimistic concurrency via conditional update (schedule version or request
+  status) and affected-rows check; on mismatch show "Grafiks ir mainīts,
+  atsvaidziniet skatu" / "Pieteikums jau ir izskatīts" and save nothing.
 - UI text/messages are Latvian (e.g. `Nepareizs e-pasts vai parole`); dates
-  `DD.MM.YYYY`, times `HH:MM`; shift times are Latvia-local, system event
-  times UTC; shifts never cross midnight.
-- Never store day-off/sick-leave reasons in the audit log or e-mail. Audit
-  entries snapshot display names/roles and are immutable; they intentionally
-  have no FK integrity so history survives deletions. Operational data
-  cascades; history does not.
-- Validate everything server-side; SMTP e-mail is best-effort and must not
-  block or roll back the action.
+  `DD.MM.YYYY` (`DD.MM.GGGG` in the thesis), times `HH:MM`; shift times are
+  Latvia-local, system event times UTC.
+- Never store a sickness reason/diagnosis. Vacation request reasons are stored
+  and visible only to senior/company admins. Never put passwords, link codes,
+  vacation or sickness reasons in the audit log or e-mail; rejection e-mail
+  includes only the senior's rejection reason.
+- Validate everything server-side mirroring `documentation.tex` requirements.
+  SMTP e-mail is sent only after the DB commit, best-effort, failure logged,
+  and must not block or roll back the action.
+- Planned schema uses SQLite `STRICT` tables with `CHECK`/`UNIQUE`/composite-FK
+  constraints from `documentation.tex` §3.3–§3.4, and versioned migrations.
 
 ## Architecture & Data Flow
 
@@ -96,8 +118,11 @@ a named fragment for HTMX. Both set `Vary: HX-Request`.
 | `internal/web/templates/pages/` | one file per full page, `content` block |
 | `internal/web/templates/fragments/` | HTMX partials, named after the file |
 | `internal/web/static/` | `bulma.min.css`, `htmx.min.js` (embedded) |
-| `docs/` | Latvian thesis, requirements, diagrams, presentation |
-| `docs/diagrams/` | drawio sources (UML, use case, ER) |
+| `docs/pdf/` | Latvian thesis LaTeX source (`documentation.tex`) and PDF |
+| `docs/diagrams/` | drawio sources (UML, use case, ER, table schema) |
+| `docs/media/` | rendered diagram PNGs |
+| `docs/presentation/` | presentation sources |
+| `docs/requirements/` | assignment and style requirements |
 
 ## Development Commands
 
@@ -181,10 +206,11 @@ attributes (`hx-post`, `hx-target`, `hx-swap`) in markup.
   (`created_at`).
 - Use `?` placeholders, uppercase SQL keywords, and `sqlx` scanning; no ORM.
 
-**Security.** bcrypt for passwords; cookies `HttpOnly` + `SameSite=Lax`, and
+**Security.** bcrypt for passwords; cookies `HttpOnly` + `SameSite=Lax`,
 `Secure` only on HTTPS (so local HTTP works); server-side validation mirrors
-`docs/documentation.md` §1.2. Cross-origin protection is
-`http.NewCrossOriginProtection` — there are no per-form CSRF tokens yet.
+`docs/pdf/documentation.tex` requirements `1.2.x.y`. Cross-origin protection is
+`http.NewCrossOriginProtection` — there are no per-form CSRF tokens yet
+(thesis §1.3.5 requires CSRF protection on state-changing forms).
 
 ## Important Files
 
@@ -193,10 +219,11 @@ attributes (`hx-post`, `hx-target`, `hx-swap`) in markup.
 | `cmd/scheduler/main.go` | startup chain; `log.Fatalf("step: %v", err)` |
 | `internal/config/config.go` | four env vars; `DB_URI` is the only required one |
 | `internal/store/store.go` | `Open`, pragmas, embedded goose `Up` |
-| `internal/store/migrations/00001_init.sql` | `users`, `sessions`, `organizations`, `roles` (seeded 1–3) |
+| `docs/pdf/documentation.tex` | product scope, requirements, planned schema (source of truth) |
+| `internal/store/migrations/00001_init.sql` | `users`, `sessions`, `organizations`, `roles` (seeded 1–3); predates planned schema |
 | `internal/store/user.go` | `User`, bcrypt hashing, `EnsureAdmin` upsert |
 | `internal/store/session.go` | save/delete/purge; token is a SHA-256 BLOB |
-| `internal/store/employee.go` | employee CRUD; **the `employees` table is not in any migration yet** |
+| `internal/store/employee.go` | employee CRUD against an unmigrated `employees` table; unrouted |
 | `internal/web/server.go` | route table and middleware order |
 | `internal/web/auth.go` | login/logout, `withUser`, `requireUser`, `requireAdmin` |
 | `internal/web/session.go` | cookie `sid`, 30-day TTL, Secure detection |
@@ -208,14 +235,19 @@ Known traps:
 
 - `employees` is queried by `internal/store/employee.go` but no migration
   creates the table. Add the migration before routing those handlers.
+- Current migration `00001_init.sql` uses `organizations`, `users.is_admin`
+  and role names that differ from the planned schema (companies, branches,
+  role subtables, workloads, deletion flags). Align migrations with
+  `documentation.tex` §3.3/§4.1 when implementing features; never edit an
+  applied migration.
 - `EnsureAdmin` re-hashes and overwrites the admin password on every
-  startup, so DB-side password changes are lost.
-- `users.is_admin` predates the four-role model; move to
-  `roles`/`organizations`/branch memberships when the first non-admin feature
-  lands.
+  startup, so DB-side password changes are lost. Thesis `1.2.1.13` requires
+  restarts not to reset a changed admin password.
+- `users.is_admin` predates the four-role model; replace it with the role
+  subtables (`employees`, `senior_employees`, `company_admins`) when the first
+  non-admin feature lands.
 - `internal/schedule` does not exist; all scheduling rules are still to be
   implemented.
-- README still points at a nonexistent `docs/explaining.txt`.
 
 ## Runtime/Tooling Preferences
 
@@ -227,10 +259,6 @@ Known traps:
   whole toolchain; run them manually.
 - Embedded assets mean a rebuild is required after changing templates,
   static files or migrations; no asset mounts or external migration step.
-- Docs conversion tooling (when refreshing thesis sources): `pandoc` for
-  `.docx`, `pdftotext -enc UTF-8 -layout` for `.pdf` (UTF-8 is required for
-  Latvian diacritics); keep converted Markdown next to its source under
-  `docs/`.
 
 ## Testing & QA
 
@@ -263,9 +291,3 @@ Commands:
 go test ./...
 go test ./internal/store        # one package
 ```
-
-For HTTP tests, build the router with `web.New(store)` and use the exposed
-`Server.Handler()`; no test HTTP helpers exist yet. Once scheduling rules
-land (`docs/documentation.md` §1.2), add table-driven tests for them. There is
-no coverage threshold; add tests for behavior that can plausibly break, not
-for wiring.

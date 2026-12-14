@@ -89,14 +89,18 @@
 
 % ---------- Lists ----------
 \usepackage{enumitem}
-\setlist[itemize]{labelindent=1.25cm,leftmargin=*,label=\textbullet,labelsep=0.5em,
+\setlist[itemize,1]{labelindent=1.25cm,leftmargin=*,label=\textbullet,labelsep=0.5em,
   itemsep=0pt,topsep=6pt,parsep=0pt}
+\setlist[itemize,2]{labelindent=1.88cm,leftmargin=*,label=-,labelsep=0.5em,
+  itemsep=0pt,topsep=4pt,parsep=0pt}
+\setlist[itemize,3]{labelindent=2.52cm,leftmargin=*,label=\textasteriskcentered,labelsep=0.5em,
+  itemsep=0pt,topsep=4pt,parsep=0pt}
 \setlist[enumerate,1]{labelindent=1.25cm,leftmargin=*,label=\arabic*.,labelsep=0.5em,
   itemsep=0pt,topsep=6pt,parsep=0pt}
-\setlist[enumerate,2]{labelindent=0pt,leftmargin=*,
+\setlist[enumerate,2]{labelindent=1.88cm,leftmargin=*,
   label=\arabic{enumi}.\arabic*.,labelsep=0.5em,
   itemsep=0pt,topsep=4pt,parsep=0pt}
-\setlist[enumerate,3]{labelindent=0pt,leftmargin=*,
+\setlist[enumerate,3]{labelindent=2.52cm,leftmargin=*,
   label=\arabic{enumi}.\arabic{enumii}.\arabic*.,labelsep=0.5em,
   itemsep=0pt,topsep=4pt,parsep=0pt}
 
@@ -144,6 +148,25 @@
   \addcontentsline{toc}{appendix}{\numberline{#1.pielikums.}#2}%
 }
 
+% Table number (10 pt, right-aligned above title) and title (12 pt bold, centred).
+\def\tabulasnumurs{}
+\def\tabulasturpinajumsprefix#1 tabula{#1 tab.}
+\newcommand{\tabulaskontinuacija}[1]{%
+  \multicolumn{#1}{r}{\fontsize{10}{12}\selectfont
+    \expandafter\tabulasturpinajumsprefix\tabulasnumurs\ turpinājums} \\[2pt]%
+}
+\newcommand{\tabulasvirsraksts}[2]{%
+  \gdef\tabulasnumurs{#1}%
+  \Needspace{0.30\textheight}%
+  \begin{center}
+    \linespread{1}\selectfont
+    \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont #1}%
+    \par\vspace{2pt}
+    {\bfseries\fontsize{12}{14}\selectfont #2\par}
+  \end{center}%
+  \vspace{-4pt}%
+}
+
 \begin{document}
 
 % ==================== TITLE PAGE ====================
@@ -164,11 +187,10 @@ NOSLĒGUMA DARBS\par}
 {\bfseries\fontsize{18}{21}\selectfont
 Tēma: Automatizēta darba grafika sistēma uzņēmumiem\par}
 \vfill
-\begin{flushright}
-Aleksandrs Kļimanovs\par
-\end{flushright}
+\noindent Audzēknis: \hfill Aleksandrs Kļimanovs\par
 \vfill
-Rīga 2026./2027. m.g.\par
+Rīga\par
+2026./2027. m.g.\par
 \end{titlepage}
 \setcounter{page}{2}
 
@@ -213,34 +235,34 @@ Sistēmā tiks nodrošināta šāda ieejas informācija, ko ievada lietotājs.
 
 \begin{enumerate}
   \item Informācija par \textbf{lietotājiem} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Vārds un uzvārds – lietotāja vārds un uzvārds – burtu teksts ar izmēru līdz 100 rakstzīmēm (piem. Marta Vēberste).
     \item E-pasts – lietotāja e-pasta adrese – burtu teksts ar izmēru līdz 100 rakstzīmēm (piem. marta.veberste@gmail.com).
     \item Parole – parole, ar kuru lietotājs autorizējas sistēmā – burtu teksts ar izmēru līdz 30 rakstzīmēm (piem. Veberste123!).
     \item Loma – lietotāja loma sistēmā – burtu teksts ar izvēli: ‘Sistēmas administrators’, ‘Uzņēmuma administrators’, ‘Vecākais darbinieks’, ‘Darbinieks’. Lomu nosaka reģistrācijas saite, un lietotājs to neievada.
   \end{itemize}
   \item Informācija par \textbf{uzņēmumiem} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Nosaukums – uzņēmuma nosaukums – burtu teksts ar izmēru līdz 255 rakstzīmēm (piem. SIA Veikals).
   \end{itemize}
   \item Informācija par \textbf{filiālēm} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Adrese – filiāles adrese – burtu teksts ar izmēru līdz 255 rakstzīmēm (piem. Brīvības iela 10, Rīga).
   \end{itemize}
   \item Informācija par \textbf{reģistrācijas saitēm} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Loma – lomas, kurai tiek izveidota saite – burtu teksts ar izvēli: ‘Uzņēmuma administrators’, ‘Vecākais darbinieks’, ‘Darbinieks’.
     \item Uzņēmums – uzņēmums, kuram lietotājs tiks piesaistīts (obligāts uzņēmuma administratora saitei) – vesels skaitlis, kas identificē uzņēmumu (piem. 3).
     \item Filiāle – filiāle, kurai lietotājs tiks piesaistīts (obligāta vecākā darbinieka un darbinieka saitei) – vesels skaitlis, kas identificē filiāli (piem. 3).
-    \item Slodze – darbinieka darba laika daļa, norāda tikai darbinieka saitei – reāls skaitlis, kas lielāks par 0 un nav lielāks par 1 (piem. 0.5).
+    \item Slodze – darbinieka darba laika daļa, norāda tikai darbinieka saitei – izvēlne ar ‘Pilna slodze’, ‘Trīs ceturtdaļu slodze’, ‘Puse slodzes’, ‘Ceturtdaļslodze’.
   \end{itemize}
   \item Informācija par \textbf{filiāles darbiniekiem} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Filiāle – filiāle, kurai lietotājs ir piesaistīts – vesels skaitlis, kas identificē filiāli (piem. 3).
-    \item Slodze – darbinieka darba laika daļa, norāda tikai darbiniekiem, nevis vecākajiem darbiniekiem – reāls skaitlis, kas lielāks par 0 un nav lielāks par 1 (piem. 0.5 nozīmē pusslodzi).
+    \item Slodze – darbinieka darba laika daļa, norāda tikai darbiniekiem, nevis vecākajiem darbiniekiem – izvēlne ar ‘Pilna slodze’, ‘Trīs ceturtdaļu slodze’, ‘Puse slodzes’, ‘Ceturtdaļslodze’.
   \end{itemize}
   \item Informācija par \textbf{filiāles grafika iestatījumiem} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Nedēļas diena – diena, kurai attiecas iestatījums – vesels skaitlis no 1 līdz 7 (piem. 1 – pirmdiena).
     \item Filiāles darba sākums un beigas – laiks, kad filiāle sāk un beidz darbu – simbolu virkne formātā HH:MM (piem. 08:00, 22:00).
     \item Intervāla sākums un beigas – dienas laika intervāls, kuram norādīts nepieciešamais darbinieku skaits – simbolu virkne formātā HH:MM (piem. 08:00, 12:00).
@@ -249,33 +271,33 @@ Sistēmā tiks nodrošināta šāda ieejas informācija, ko ievada lietotājs.
     \item Minimālais atpūtas laiks starp maiņām – stundu skaits – reāls skaitlis (piem. 12).
   \end{itemize}
   \item Informācija par \textbf{darba grafika ierakstiem} (labojot grafiku manuāli) sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Darbinieks – darbinieks, kuram ieraksts attiecas – vesels skaitlis, kas identificē darbinieku (piem. 15).
     \item Datums – maiņas datums – datums formātā DD.MM.GGGG (piem. 12.11.2026).
     \item Maiņas sākuma un beigu laiks – simbolu virkne formātā HH:MM (piem. 09:00, 17:00).
   \end{itemize}
   \item Informācija par \textbf{vēlamajām brīvdienām} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Sākuma un beigu datums – vēlamo brīvdienu periods – datums formātā DD.MM.GGGG (piem. 20.11.2026, 22.11.2026).
-    \item Iemesls – brīvdienu iemesls – burtu teksts ar izmēru līdz 255 rakstzīmēm, nav obligāts (piem. Ģimenes pasākums).
-    \item Noraidīšanas iemesls – vecākā darbinieka norādītais iemesls, noraidot pieteikumu – burtu teksts ar izmēru līdz 255 rakstzīmēm, nav obligāts.
+    \item Iemesls – brīvdienu iemesls – burtu teksts ar izmēru līdz 500 rakstzīmēm, nav obligāts (piem. Ģimenes pasākums).
+    \item Noraidīšanas iemesls – vecākā darbinieka norādītais iemesls, noraidot pieteikumu – burtu teksts ar izmēru līdz 500 rakstzīmēm, nav obligāts.
   \end{itemize}
   \item Informācija par \textbf{slimības lapām} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Sākuma un beigu datums – slimošanas periods – datums formātā DD.MM.GGGG (piem. 14.11.2026, 18.11.2026).
   \end{itemize}
   \item Informācija par \textbf{e-pasta maiņu} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Jaunais e-pasts – lietotāja e-pasta adrese – burtu teksts ar izmēru līdz 100 rakstzīmēm (piem. marta.veberste@gmail.com).
     \item Parole apstiprināšanai - parole, ar kuru lietotājs autorizējas sistēmā – burtu teksts ar izmēru līdz 30 rakstzīmēm (piem. Veberste123!).
   \end{itemize}
   \item Informācija par \textbf{grafika izvēli} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Mēnesis – vesels skaitlis no 1 līdz 12, piem. 11.
     \item Gads - vesels skaitlis, piem. 2026.
   \end{itemize}
   \item Informācija par \textbf{vēstures filtru} sastāvēs no šādiem datiem.
-  \begin{itemize}
+  \begin{itemize}[labelindent=0.1cm,label=-]
     \item Sākuma un beigu datums – datums formātā DD.MM.GGGG (piem. 14.11.2026, 18.11.2026).
     \item Loma - lietotāja loma, kas veica darbības – burtu teksts ar izvēli no četrām lomām vai ‘Visas’.
   \end{itemize}
@@ -295,21 +317,22 @@ Sistēma lietotājam attēlos šādu izejas informāciju.
   \item \textbf{Aizvietotāju saraksts} (vecākais darbinieks). Pēc slimības lapas iesniegšanas vai brīvdienu apstiprināšanas, tiek attēloti darbinieki, kas attiecīgajā laikā nestrādā, sakārtoti pēc mēnesī ieplānoto stundu skaita augošā secībā.
   \item \textbf{Vēlamo brīvdienu pieteikumi} (vecākais darbinieks, darbinieks). Vecākais darbinieks redz filiāles pieteikumu sarakstu: darbinieks, periods, iemesls un statuss (‘Gaida’, ‘Apstiprināts’, ‘Noraidīts’). Darbinieks redz savus pieteikumus ar statusu un noraidīšanas iemeslu. Darbinieks neredz kolēģu pieteikumus un to iemeslus.
   \item \textbf{Darbību vēsture} (vecākais darbinieks, uzņēmuma administrators, sistēmas administrators). Sistēma glabā visu veikto darbību vienotu vēsturi. Katram ierakstam tiek attēlots lietotājs, viņa loma, darbības veids, objekts, vecā un jaunā vērtība (ja attiecas) un laiks. Vēsturi var filtrēt pēc lietotāja lomas un laika perioda. Piekļuve ir ierobežota: sistēmas administrators redz visus ierakstus, uzņēmuma administrators redz sava uzņēmuma ierakstus, bet vecākais darbinieks redz savas filiāles grafika rediģēšanas vēsturi (ierakstus par grafika labojumiem).
-  \item \textbf{Ziņojumi lietotājam.} Sistēma attēlo ziņojumus (skat. 1.1.2.1. tab.).
-  \item \textbf{E-pasta paziņojumi}. Sistēma nosūta lietotājiem e-pasta paziņojumus par notikumiem (skat. 1.1.2.2. tab.). Ja paziņojumu nevar nosūtīt, darbība tiek izpildīta, un kļūda tiek ierakstīta sistēmas žurnālā.
+  \item \textbf{Ziņojumi lietotājam.} Sistēma attēlo ziņojumus (skat. 1.1. tabulā).
+  \item \textbf{E-pasta paziņojumi}. Sistēma nosūta lietotājiem e-pasta paziņojumus par notikumiem (skat. 1.2. tabulā). Ja paziņojumu nevar nosūtīt, darbība tiek izpildīta, un kļūda tiek ierakstīta sistēmas žurnālā.
 \end{enumerate}
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 1.1.2.1. tab.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Ziņojumi lietotājam\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.1. tabula}{Ziņojumi lietotājam}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Situācija} & \textbf{Ziņojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
 \hline
 \textbf{Situācija} & \textbf{Ziņojums} \\
 \hline
@@ -340,15 +363,19 @@ Mēģinājums dzēst vienīgo uzņēmuma administratoru vai sistēmas administra
 \hline
 Lietotājs pieprasa e-pasta maiņu & \textquotedbl{}Apstiprinājuma saite nosūtīta uz jauno e-pastu\textquotedbl{} \\
 \hline
+Apstiprinājuma saite nav derīga vai tai beidzies derīguma termiņš & “Apstiprinājuma saite nav derīga vai tai beidzies derīguma termiņš” \\
+\hline
 Nav piekļuves tiesību & \textquotedbl{}Nav piekļuves tiesību\textquotedbl{} \\
 \hline
 Mēģinājums izveidot uzņēmumu ar jau esošu nosaukumu & “Uzņēmums ar šādu nosaukumu jau eksistē\textquotedbl{} \\
 \hline
-Ievadīta slodze nav skaitlis, kas lielāks par 0 un nav lielāks par 1 & “Slodzei jābūt skaitlim, kas lielāks par 0 un nav lielāks par 1” \\
+Ievadīta slodze nav viena no iepriekš definētajām slodzēm & “Slodzei jābūt vienai no iepriekš definētajām slodzēm” \\
 \hline
 Reģistrācijas saite izveidota & “Reģistrācijas saite izveidota” \\
 \hline
 Mēģinājums dzēst lietotāju & “Vai tiešām dzēst lietotāju?” \\
+\hline
+Mēģinājums dzēst grafiku & “Vai tiešām dzēst grafiku?” \\
 \hline
 Mēģinājums pārvietot lietotāju, kuram ir šodienas vai nākotnes maiņas & “Lietotājam ir šodienas vai nākotnes maiņas, vispirms tās jādzēš” \\
 \hline
@@ -427,17 +454,18 @@ Notikusi neparedzēta kļūda & “Notikusi neparedzēta kļūda. Mēģiniet vē
 \end{longtable}
 \endgroup
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 1.1.2.2. tab.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont E-pasta paziņojumi\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.2. tabula}{E-pasta paziņojumi}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{Notikums} & \textbf{Saņēmējs} & \textbf{Paziņojuma saturs} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{Notikums} & \textbf{Saņēmējs} & \textbf{Paziņojuma saturs} \\
 \hline
@@ -561,7 +589,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.5.3. Vecākajam darbiniekam savā filiālē un uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja izveidot darbinieka reģistrācijas saiti, norādot darbinieka slodzi. Vecākajam darbiniekam filiāle jāpiešķir automātiski, uzņēmuma administratoram tā jāizvēlas.
 
-1.2.5.4. Sistēmai jāpārbauda, ka slodze ir reāls skaitlis, kas lielāks par 0 un nav lielāks par 1. Ja slodze nav pareiza, jāizvada kļūdas paziņojums “Slodzei jābūt skaitlim, kas lielāks par 0 un nav lielāks par 1”.
+1.2.5.4. Sistēmai jāpārbauda, ka slodze ir viena no iepriekš definētajām slodzēm (‘Pilna slodze’, ‘Trīs ceturtdaļu slodze’, ‘Puse slodzes’, ‘Ceturtdaļslodze’). Ja slodze nav pareiza, jāizvada kļūdas paziņojums “Slodzei jābūt vienai no iepriekš definētajām slodzēm”.
 
 1.2.5.5. Sistēmai jāizveido unikāla, nejauši ģenerēta saite, kuru nav iespējams uzminēt, un jāattēlo tā lietotājam nokopēšanai. Saite jānodod personai ārpus sistēmas, un sistēmai tā pašai nav jānosūta.
 
@@ -654,7 +682,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.8.14. Ja grafiku vienlaikus ģenerē vai rediģē cits lietotājs, jāizvada kļūdas paziņojums “Grafiks šobrīd tiek mainīts” un darbība nav jāizpilda.
 
-1.2.8.15. Pēc veiksmīgas ģenerēšanas sistēmai jānosūta e-pasta paziņojums darbiniekiem, kuriem ir maiņas izvēlētajā mēnesī (skat. 1.1.2.2. tab.), un darbība jāieraksta darbību vēsturē, norādot filiāli un mēnesi.
+1.2.8.15. Pēc veiksmīgas ģenerēšanas sistēmai jānosūta e-pasta paziņojums darbiniekiem, kuriem ir maiņas izvēlētajā mēnesī (skat. 1.2. tabulā), un darbība jāieraksta darbību vēsturē, norādot filiāli un mēnesi.
 
 \subsubsection{Darba grafika apskate un rediģēšana}
 
@@ -691,7 +719,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.9.12. Katra grafika rediģēšana jāieraksta darbību vēsturē, norādot lietotāju, darbinieku, datumu un veco un jauno vērtību.
 
-1.2.9.13. Pēc maiņas pievienošanas, mainīšanas vai dzēšanas sistēmai jānosūta e-pasta paziņojums attiecīgajam darbiniekam (skat. 1.1.2.2. tab.).
+1.2.9.13. Pēc maiņas pievienošanas, mainīšanas vai dzēšanas sistēmai jānosūta e-pasta paziņojums attiecīgajam darbiniekam (skat. 1.2. tabulā).
 
 1.2.9.14. Ja grafiks kopš tā atvēršanas ir mainījies, mēģinot saglabāt izmaiņas, sistēmai jāizvada kļūdas paziņojums “Grafiks ir mainīts, atsvaidziniet skatu” un izmaiņas nav jāsaglabā.
 
@@ -704,17 +732,17 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 \begin{itemize}
   \item sākuma datums nav agrāks par šodienas datumu, pretējā gadījumā jāizvada “Brīvdienas nevar pieteikt pagājušam periodam”;
   \item sākuma datums nav vēlāks par beigu datumu, pretējā gadījumā jāizvada “Sākuma datumam jābūt agrākam vai vienādam ar beigu datumu”;
-  \item iemesls nepārsniedz 255 rakstzīmes;
+  \item iemesls nepārsniedz 500 rakstzīmes;
   \item periods nepārklājas ar citu gaidošu vai apstiprinātu pieteikumu vai ar slimības lapu, pretējā gadījumā jāizvada “Šajā periodā jau ir pieteikums vai slimības lapa”.
 \end{itemize}
 
-1.2.10.3. Jaunam pieteikumam jāpiešķir statuss ‘Gaida’, jānosūta e-pasta paziņojums filiāles vecākajiem darbiniekiem (skat. 2. tab.) un jāizvada paziņojums “Pieteikums iesniegts”.
+1.2.10.3. Jaunam pieteikumam jāpiešķir statuss ‘Gaida’, jānosūta e-pasta paziņojums filiāles vecākajiem darbiniekiem (skat. 1.2. tabulā) un jāizvada paziņojums “Pieteikums iesniegts”.
 
 1.2.10.4. Darbiniekam jānodrošina iespēja apskatīt savus pieteikumus, attēlojot periodu, iemeslu, statusu un noraidīšanas iemeslu. Pieteikumiem jābūt sakārtotiem pēc sākuma datuma dilstošā secībā.
 
 1.2.10.5. Vecākajam darbiniekam savā filiālē un uzņēmuma administratoram savā uzņēmumā jānodrošina iespēja apskatīt filiāles darbinieku pieteikumus, attēlojot darbinieku, periodu, iemeslu un statusu. Pieteikumiem ar statusu ‘Gaida’ jābūt attēlotiem pirmajiem. Uzņēmuma administratoram filiāle jāizvēlas.
 
-1.2.10.6. Šiem lietotājiem jānodrošina iespēja apstiprināt vai noraidīt pieteikumu ar statusu ‘Gaida’. Noraidot, jānodrošina iespēja norādīt iemeslu (līdz 255 rakstzīmēm, nav obligāts).
+1.2.10.6. Šiem lietotājiem jānodrošina iespēja apstiprināt vai noraidīt pieteikumu ar statusu ‘Gaida’. Noraidot, jānodrošina iespēja norādīt iemeslu (līdz 500 rakstzīmēm, nav obligāts).
 
 1.2.10.7. Ja pieteikums jau ir izskatīts, sistēmai jāizvada kļūdas paziņojums “Pieteikums jau ir izskatīts” un lēmums nav jāmaina. Pieņemto lēmumu nevar mainīt.
 
@@ -738,7 +766,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.11.3. Slimības lapa tiek pieņemta uzreiz kā fakts, netiek apstiprināta vai noraidīta, un sistēmā netiek glabāts slimības iemesls vai diagnoze.
 
-1.2.11.4. Pēc slimības lapas iesniegšanas sistēmai jāizdzēš darbinieka maiņas norādītajā periodā (sākot ar šodienas datumu); to laiks tiek uzskatīts par brīvu. Jānosūta e-pasta paziņojums filiāles vecākajiem darbiniekiem bez slimības iemesla (skat. 2. tab.), jāizvada paziņojums “Slimības lapa iesniegta” un darbība jāieraksta darbību vēsturē.
+1.2.11.4. Pēc slimības lapas iesniegšanas sistēmai jāizdzēš darbinieka maiņas norādītajā periodā (sākot ar šodienas datumu); to laiks tiek uzskatīts par brīvu. Jānosūta e-pasta paziņojums filiāles vecākajiem darbiniekiem bez slimības iemesla (skat. 1.2. tabulā), jāizvada paziņojums “Slimības lapa iesniegta” un darbība jāieraksta darbību vēsturē.
 
 1.2.11.5. Slimības pagarināšanai darbiniekam jāiesniedz jauna slimības lapa par periodu, kas robežojas ar iepriekšējo vai seko tam. Robežojošu periodu iesniegšana nav uzskatāma par pārklāšanos.
 
@@ -768,7 +796,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.12.7. Ja piemērotu kandidātu nav, jāizvada paziņojums “Nav pieejamu aizvietotāju”, un attiecīgais laiks paliek neaizpildīts.
 
-1.2.12.8. Izvēloties aizvietotāju, sistēmai jāizveido jauns maiņas ieraksts darbiniekam, atkārtoti jāveic 1.2.9.8. punktā minētās pārbaudes, jāpārrēķina stundu kopsavilkums un ziņojums par stundu trūkumu un jānosūt e-pasta paziņojums aizvietotājam (skat. 1.1.2.2. tab.).
+1.2.12.8. Izvēloties aizvietotāju, sistēmai jāizveido jauns maiņas ieraksts darbiniekam, atkārtoti jāveic 1.2.9.8. punktā minētās pārbaudes, jāpārrēķina stundu kopsavilkums un ziņojums par stundu trūkumu un jānosūt e-pasta paziņojums aizvietotājam (skat. 1.2. tabulā).
 
 1.2.12.9. Aizvietošana jāieraksta darbību vēsturē, norādot lietotāju, aizvietotāju, datumu un maiņas laiku.
 
@@ -776,7 +804,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.12.11. Grafika atkārtotā ģenerēšana aizstāj maiņu ierakstus no šodienas datuma (1.2.8.4. punkts); brīvās maiņas tiek pārrēķinātas.
 
-\subsubsection{Piekļuves tiesības un datu apjoms}
+\subsubsection{Darbību vēsture}
 
 1.2.13.1. Sistēmai automātiski jāieraksta vienotā darbību vēsturē šādas darbības:
 
@@ -812,7 +840,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 \subsubsection{E-pasta paziņojumi}
 
-1.2.14.1. Sistēmai jānosūt lietotājiem e-pasta paziņojumi par notikumiem, kas norādīti 2. tabulā, uz e-pasta adresi, kas norādīta lietotāja kontā.
+1.2.14.1. Sistēmai jānosūt lietotājiem e-pasta paziņojumi par notikumiem, kas norādīti 1.2. tabulā, uz e-pasta adresi, kas norādīta lietotāja kontā.
 
 1.2.14.2. Paziņojumi jānosūta tikai pēc tam, kad attiecīgā darbība ir veiksmīgi saglabāta datu bāzē. Ja darbība tiek atcelta, paziņojums nav jānosūta.
 
@@ -826,7 +854,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 \subsubsection{Piekļuves tiesības un datu apjoms}
 
-1.2.15.1. Katra funkcija sistēmā jāpadara pieejama tikai lietotājiem ar atbilstošu lomu, ievērojot 3. tabulā norādīto piekļuves apjomu.
+1.2.15.1. Katra funkcija sistēmā jāpadara pieejama tikai lietotājiem ar atbilstošu lomu, ievērojot 1.3. tabulā norādīto piekļuves apjomu.
 
 1.2.15.2. Lietotāja loma un piesaiste uzņēmumam vai filiālei jāpārbauda katrā pieprasījumā pirms darbības izpildes, nevis tikai jāslēpj izvēlnes elementi.
 
@@ -838,17 +866,18 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.15.6. Darbinieka brīvdienu pieteikuma iemesls un slimības fakts jārāda tikai attiecīgās filiāles vecākajam darbiniekam un uzņēmuma administratoram. Citiem darbiniekiem grafikā šīs dienas jāattēlo kā “Nestrādā”.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 3. tabula.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Lomu piekļuves apjoms\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.3. tabula}{Lomu piekļuves apjoms}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Loma} & \textbf{Piekļuves apjoms} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
 \hline
 \textbf{Loma} & \textbf{Piekļuves apjoms} \\
 \hline
@@ -1047,19 +1076,20 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 
 \subsubsection{Scenārijs “Reģistrācija pēc saites”}
 
-\emph{Lietotājs}: nereģistrēts lietotājs (nākamais darbinieks). \emph{Priekšnosacījums}: vecākais darbinieks ir izveidojis darbinieka reģistrācijas saiti un nodevis to lietotājam. \emph{Rezultāts}: lietotājs ir reģistrēts un pieslēdzies sistēmai.
+\emph{Lietotājs}: nereģistrēts lietotājs (nākamais darbinieks). \emph{Priekšnosacījums}: vecākais darbinieks ir izveidojis darbinieka reģistrācijas saiti un nodevis to lietotājam. \emph{Rezultāts}: lietotājs ir reģistrēts un pieslēdzies sistēmai. Scenārija gaita apkopota 1.4. tabulā.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 1.6.1. tab.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Scenārijs “Reģistrācija pēc saites”\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.4. tabula}{Scenārijs “Reģistrācija pēc saites”}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1078,29 +1108,30 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 \emph{Nestandarta situācijas:}
 
 \begin{itemize}
-  \item \emph{A1. (1. solis) Saite nav derīga vai jau izmantota. Sistēma izvada “Reģistrācijas saite nav derīga” un neattēlo formu.}
-  \item A2. (1. solis) Saites termiņš ir beidzies. Sistēma izvada “Reģistrācijas saites derīguma termiņš ir beidzies”. Lietotājs lūdz vecākajam darbiniekam jaunu saiti.
-  \item A3. (2. solis) Obligātais lauks nav aizpildīts vai e-pasta formāts nav pareizs. Sistēma izvada “Aizpildiet visus obligātos laukus” vai “Nepareizs e-pasta formāts”, un konts netiek izveidots.
-  \item A4. (2. solis) E-pasts jau ir reģistrēts. Sistēma izvada “Šāds e-pasts jau ir reģistrēts”.
-  \item A5. (2. solis) Parole neatbilst prasībām. Sistēma izvada “Parole neatbilst prasībām”.
-  \item A6. (4. solis) Nepareizs e-pasts vai parole. Sistēma izvada “Nepareizs e-pasts vai parole”, sesija netiek izveidota.
+  \item A1. (1. solis) saite nav derīga vai jau izmantota. Sistēma izvada “Reģistrācijas saite nav derīga” un neattēlo formu;
+  \item A2. (1. solis) saites termiņš ir beidzies. Sistēma izvada “Reģistrācijas saites derīguma termiņš ir beidzies”. Lietotājs lūdz vecākajam darbiniekam jaunu saiti;
+  \item A3. (2. solis) obligātais lauks nav aizpildīts vai e-pasta formāts nav pareizs. Sistēma izvada “Aizpildiet visus obligātos laukus” vai “Nepareizs e-pasta formāts”, un konts netiek izveidots;
+  \item A4. (2. solis) e-pasts jau ir reģistrēts. Sistēma izvada “Šāds e-pasts jau ir reģistrēts”;
+  \item A5. (2. solis) parole neatbilst prasībām. Sistēma izvada “Parole neatbilst prasībām”;
+  \item A6. (4. solis) nepareizs e-pasts vai parole. Sistēma izvada “Nepareizs e-pasts vai parole”, sesija netiek izveidota.
 \end{itemize}
 
 \subsubsection{Scenārijs “Darba grafika ģenerēšana”}
 
-\emph{Lietotājs:} vecākais darbinieks. \emph{Priekšnosacījums:} lietotājs ir pieslēdzies, filiālei ir saglabāti grafika iestatījumi un ir vismaz viens darbinieks. \emph{Rezultāts:} mēneša grafiks ir uzģenerēts un saglabāts.
+\emph{Lietotājs:} vecākais darbinieks. \emph{Priekšnosacījums:} lietotājs ir pieslēdzies, filiālei ir saglabāti grafika iestatījumi un ir vismaz viens darbinieks. \emph{Rezultāts:} mēneša grafiks ir uzģenerēts un saglabāts. Scenārija gaita apkopota 1.5. tabulā.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 1.6.2. tab.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Scenārijs “Darba grafika ģenerēšana”\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.5. tabula}{Scenārijs “Darba grafika ģenerēšana”}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1119,30 +1150,31 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 \emph{Nestandarta situācijas:}
 
 \begin{itemize}
-  \item A1. (2. solis) Nav iestatījumu. Sistēma izvada “Nav norādīti filiāles grafika iestatījumi”.
-  \item A2. (2. solis) Filiālē nav darbinieku. Sistēma izvada “Filiālē nav darbinieku”.
-  \item A3. (2. solis) Mēnesis ir pagājis. Sistēma izvada “Nevar ģenerēt grafiku pagājušam mēnesim”.
-  \item A4. (2. solis) Grafiks šim mēnesim jau eksistē. Sistēma attēlo “Grafiks šim mēnesim jau eksistē, un rokas labojumi tiks zaudēti. Vai pārrakstīt?”. Ja lietotājs apstiprina, ieraksti no šodienas tiek aizstāti. Ja noraida, grafiks nemainās.
-  \item A5. (2. solis) Grafiku vienlaikus maina cits lietotājs. Sistēma izvada “Grafiks šobrīd tiek mainīts” un ģenerēšanu neuzsāk.
-  \item A6. (3. solis) Nepieciešamo darbinieku skaitu kādā intervālā nevar nodrošināt. Grafiks tomēr tiek saglabāts, un sistēma attēlo ziņojumu par stundu trūkumu (datums, intervāls, nepieciešamais un ieplānotais skaits).
-  \item A7. (3. solis) Ģenerēšana beidzas ar kļūdu. Sistēma izvada “Grafiku neizdevās uzģenerēt” un neveic nekādas izmaiņas.
+  \item A1. (2. solis) nav iestatījumu. Sistēma izvada “Nav norādīti filiāles grafika iestatījumi”;
+  \item A2. (2. solis) filiālē nav darbinieku. Sistēma izvada “Filiālē nav darbinieku”;
+  \item A3. (2. solis) mēnesis ir pagājis. Sistēma izvada “Nevar ģenerēt grafiku pagājušam mēnesim”;
+  \item A4. (2. solis) grafiks šim mēnesim jau eksistē. Sistēma attēlo “Grafiks šim mēnesim jau eksistē, un rokas labojumi tiks zaudēti. Vai pārrakstīt?”. Ja lietotājs apstiprina, ieraksti no šodienas tiek aizstāti. Ja noraida, grafiks nemainās;
+  \item A5. (2. solis) grafiku vienlaikus maina cits lietotājs. Sistēma izvada “Grafiks šobrīd tiek mainīts” un ģenerēšanu neuzsāk;
+  \item A6. (3. solis) nepieciešamo darbinieku skaitu kādā intervālā nevar nodrošināt. Grafiks tomēr tiek saglabāts, un sistēma attēlo ziņojumu par stundu trūkumu (datums, intervāls, nepieciešamais un ieplānotais skaits);
+  \item A7. (3. solis) ģenerēšana beidzas ar kļūdu. Sistēma izvada “Grafiku neizdevās uzģenerēt” un neveic nekādas izmaiņas.
 \end{itemize}
 
 \subsubsection{Scenārijs “Brīvdienu pieteikšana un izskatīšana”}
 
-\emph{Lietotāji:} darbinieks un vecākais darbinieks. \emph{Priekšnosacījums:} abi lietotāji ir pieslēgušies vienas filiāles ietvaros. \emph{Rezultāts:} pieteikums ir izskatīts, un darbinieks ir saņēmis lēmumu.
+\emph{Lietotāji:} darbinieks un vecākais darbinieks. \emph{Priekšnosacījums:} abi lietotāji ir pieslēgušies vienas filiāles ietvaros. \emph{Rezultāts:} pieteikums ir izskatīts, un darbinieks ir saņēmis lēmumu. Scenārija gaita apkopota 1.6. tabulā.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 1.6.3. tab.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Scenārijs “Brīvdienu pieteikšana un izskatīšana”\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.6. tabula}{Scenārijs “Brīvdienu pieteikšana un izskatīšana”}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1163,31 +1195,32 @@ Zemāk aprakstīti četri tipiskie scenāriji, kas aptver sistēmas galvenās fu
 \emph{Nestandarta situācijas:}
 
 \begin{itemize}
-  \item A1. (1. solis) Sākuma datums ir pagātnē. Sistēma izvada “Brīvdienas nevar pieteikt pagājušam periodam”.
-  \item A2. (1. solis) Sākuma datums ir vēlāks par beigu datumu. Sistēma izvada “Sākuma datumam jābūt agrākam vai vienādam ar beigu datumu”.
-  \item A3. (1. solis) Periods pārklājas ar citu pieteikumu vai slimības lapu. Sistēma izvada “Šajā periodā jau ir pieteikums vai slimības lapa”.
-  \item A4. (3.–4. solis) Vecākais darbinieks pieteikumu noraida. Viņš var norādīt iemeslu. Sistēma maina statusu uz “Noraidīts”, nosūta darbiniekam e-pastu ar iemeslu un maiņas neietekmē.
-  \item A5. (3. solis) Brīdinājumu neapstiprina. Pieteikuma statuss paliek “Gaida”, maiņas nemainās.
-  \item A6. (3. solis) Pieteikumu jau izskatījis cits vecākais darbinieks. Sistēma izvada “Pieteikums jau ir izskatīts” un lēmumu nemaina.
+  \item A1. (1. solis) sākuma datums ir pagātnē. Sistēma izvada “Brīvdienas nevar pieteikt pagājušam periodam”;
+  \item A2. (1. solis) sākuma datums ir vēlāks par beigu datumu. Sistēma izvada “Sākuma datumam jābūt agrākam vai vienādam ar beigu datumu”;
+  \item A3. (1. solis) periods pārklājas ar citu pieteikumu vai slimības lapu. Sistēma izvada “Šajā periodā jau ir pieteikums vai slimības lapa”;
+  \item A4. (3.–4. solis) vecākais darbinieks pieteikumu noraida. Viņš var norādīt iemeslu. Sistēma maina statusu uz “Noraidīts”, nosūta darbiniekam e-pastu ar iemeslu un maiņas neietekmē;
+  \item A5. (3. solis) brīdinājumu neapstiprina. Pieteikuma statuss paliek “Gaida”, maiņas nemainās;
+  \item A6. (3. solis) Pieteikumu jau izskatījis cits vecākais darbinieks. Sistēma izvada “Pieteikums jau ir izskatīts” un lēmumu nemaina;
 \end{itemize}
 
 Brīvās maiņas pēc 4. soļa aizvieto 1.6.4. scenārijā aprakstītajā kārtībā (2.–4. solis).
 
 \subsubsection{Scenārijs “Slimības lapa un aizvietošana”}
 
-\emph{Lietotāji:} darbinieks un vecākais darbinieks. \emph{Priekšnosacījums:} grafiks šim periodam ir uzģenerēts. \emph{Rezultāts:} darbinieka maiņas ir aizvietotas vai paliek brīvas ar ziņojumu par trūkumu.
+\emph{Lietotāji:} darbinieks un vecākais darbinieks. \emph{Priekšnosacījums:} grafiks šim periodam ir uzģenerēts. \emph{Rezultāts:} darbinieka maiņas ir aizvietotas vai paliek brīvas ar ziņojumu par trūkumu. Scenārija gaita apkopota 1.7. tabulā.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 1.6.4. tab.}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Scenārijs “Slimības lapa un aizvietošana”\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{1.7. tabula}{Scenārijs “Slimības lapa un aizvietošana”}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{Solis} & \textbf{Lietotāja darbība} & \textbf{Sistēmas reakcija} \\
 \hline
@@ -1206,31 +1239,32 @@ Brīvās maiņas pēc 4. soļa aizvieto 1.6.4. scenārijā aprakstītajā kārt�
 \emph{Nestandarta situācijas:}
 
 \begin{itemize}
-  \item A1. (1. solis) Periods ir pagātnē. Sistēma izvada “Slimības lapu nevar iesniegt pagājušam periodam”.
-  \item A2. (1. solis) Periods pārklājas ar citu slimības lapu vai apstiprinātām brīvdienām. Sistēma izvada “Šajā periodā jau ir slimības lapa vai apstiprinātas brīvdienas”.
-  \item A3. (3. solis) Piemērotu kandidātu nav. Sistēma izvada “Nav pieejamu aizvietotāju”, attiecīgais laiks paliek neaizpildīts, un ziņojums par stundu trūkumu saglabājas.
-  \item A4. (4. solis) Kandidātam ir atzīme “Pārsniegs normu”. Sistēma attēlo brīdinājumu “Tiks pārsniegta mēneša norma” un ļauj saglabāt pēc apstiprinājuma.
-  \item A5. (4. solis) Grafiks kopš atvēršanas ir mainījies. Sistēma izvada “Grafiks ir mainīts, atsvaidziniet skatu” un izmaiņas nesaglabā.
-  \item A6. (3.–4. solis) Vecākais darbinieks aizvietotāju nepiešķir. Attiecīgais laiks paliek neaizpildīts, un ziņojums par trūkumu paliek redzams.
+  \item A1. (1. solis) periods ir pagātnē. Sistēma izvada “Slimības lapu nevar iesniegt pagājušam periodam”;
+  \item A2. (1. solis) periods pārklājas ar citu slimības lapu vai apstiprinātām brīvdienām. Sistēma izvada “Šajā periodā jau ir slimības lapa vai apstiprinātas brīvdienas”;
+  \item A3. (3. solis) piemērotu kandidātu nav. Sistēma izvada “Nav pieejamu aizvietotāju”, attiecīgais laiks paliek neaizpildīts, un ziņojums par stundu trūkumu saglabājas;
+  \item A4. (4. solis) kandidātam ir atzīme “Pārsniegs normu”. Sistēma attēlo brīdinājumu “Tiks pārsniegta mēneša norma” un ļauj saglabāt pēc apstiprinājuma;
+  \item A5. (4. solis) grafiks kopš atvēršanas ir mainījies. Sistēma izvada “Grafiks ir mainīts, atsvaidziniet skatu” un izmaiņas nesaglabā;
+  \item A6. (3.–4. solis) vecākais darbinieks aizvietotāju nepiešķir. Attiecīgais laiks paliek neaizpildīts, un ziņojums par trūkumu paliek redzams.
 \end{itemize}
 
 \nodala{SISTĒMAS KONCEPCIJAS IZVĒRTĒJUMS}
 
 \subsection{SVID analīze}
 
-SVID analīze veikta piedāvātajai sistēmai. Stiprās un vājās puses (iekšējie faktori) vērtētas pret definēto funkcionalitāti (1.2. nodaļa), bet iespējas un draudi (ārējie faktori) pret tirgus izpētes rezultātiem.
+SVID analīze veikta piedāvātajai sistēmai. Stiprās un vājās puses (iekšējie faktori) vērtētas pret definēto funkcionalitāti (1.2. nodaļa), bet iespējas un draudi (ārējie faktori) pret tirgus izpētes rezultātiem. Rezultāti apkopoti 2.1. tabulā.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 2.1.tabula}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont SVID analīzes kopsavilkums\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{2.1. tabula}{SVID analīzes kopsavilkums}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Stiprās puses (S)} & \textbf{Vājās puses (W)} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
 \hline
 \textbf{Stiprās puses (S)} & \textbf{Vājās puses (W)} \\
 \hline
@@ -1292,17 +1326,18 @@ SVID analīze rāda, ka koncepcija ir pamatota kā šaura fokusa risinājums vie
 
 Iespējamie pilnveidošanas virzieni, sakārtoti pēc prioritātes, apkopoti 2.2. tabulā.
 
-\begin{center}
-  \makebox[\linewidth][r]{\fontsize{10}{12}\selectfont 2.2.tabula}
-  \par\vspace{2pt}
-  {\bfseries\fontsize{12}{14}\selectfont Attīstības virzieni\par}
-\end{center}
-\vspace{-4pt}
+\tabulasvirsraksts{2.2. tabula}{Attīstības virzieni}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{Nr.} & \textbf{Virziens} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{Nr.} & \textbf{Virziens} & \textbf{Pamatojums} \\
 \hline
@@ -1404,7 +1439,7 @@ USE CASE diagrammā darbinieks, vecākais darbinieks un sistēmas administrators
   \item Maiņa 0..* – 1 Darbinieks. Darbiniekam var būt daudz maiņu, un katrai maiņai ir tieši viens darbinieks. Maiņa bez darbinieka netiek glabāta; brīvās maiņas tiek aprēķinātas no iestatījumiem un esošajām maiņām.
   \item Darbinieks 1 – 0..* BrīvdienuPieteikums un 1 – 0..* SlimībasLapa. Šīs attiecības nav kompozīcija, jo darbinieka konts tiek dzēsts loģiski un iepriekšējo periodu apstiprinātie pieteikumi un slimības lapas paliek vēsturē.
   \item BrīvdienuPieteikums 0..* – 0..1 ReģistrētsLietotājs. Pieteikumu var izskatīt jebkura loma ar tiesībām (vecākais darbinieks vai administrators), tāpēc saite ir ar bāzes klasi. Pirms izskatīšanas izskatītāja nav (0..1).
-  \item ReģistrācijasSaite 0..* – 0..1 Uzņēmums un 0..* – 0..1 Filiāle. Saite attiecas tieši uz vienu no šiem objektiem: uzņēmuma administratora saite uz uzņēmumu, bet vadītāja un darbinieka saite uz filiāli.
+  \item ReģistrācijasSaite 0..* – 1 Uzņēmums un 0..* – 0..1 Filiāle. Saite vienmēr attiecas uz uzņēmumu, bet vadītāja un darbinieka saite arī uz filiāli.
   \item VēsturesIeraksts 0..* – 1 ReģistrētsLietotājs. Katru darbību veic viens lietotājs. Ieraksts vienmēr paliek saistīts ar saglabāto lietotāja ierakstu.
   \item EpastaPaziņojums 0..* – 1 ReģistrētsLietotājs. Katram paziņojumam ir tieši viens adresāts, bet lietotājs var saņemt daudz paziņojumu.
 \end{itemize}
@@ -1421,7 +1456,7 @@ ER modelī iekļautas astoņas entītijas: Uzņēmums, Filiāle, Lietotājs, Dar
 
 \textbf{Filiāle.} Filiāle ir vājā entītija, jo tās adrese ir unikāla tikai konkrētā uzņēmuma ietvaros. Filiāli ar uzņēmumu saista identificējošā relācija \texttt{pieder}. Filiāle glabā \texttt{Maksimālo maiņas garumu} un \texttt{Minimālo atpūtas laiku}; šie atribūti ir vispārējie grafika ierobežojumi, kas attiecas uz visiem filiāles mēnešiem. Filiāle ir sistēmas centrālā struktūrvienība, jo tai pieder darba laiks ar nodrošinājuma intervāliem un tajā strādā lietotāji.
 
-\textbf{Lietotājs.} Lietotājs ir persona ar kontu sistēmā. Konceptuālajā modelī identificējošais atribūts ir \texttt{E-pasts}, kas ir unikāls visā sistēmā. Entītija glabā \texttt{Vārdu}, \texttt{Uzvārdu}, \texttt{Paroles jaucējkodu} un \texttt{Lomu}. Loma ir atribūts, nevis atsevišķa entītija, jo tā ir fiksēts klasifikators ar četrām vērtībām: Darbinieks, Vecākais darbinieks, Uzņēmuma administrators. Piesaiste uzņēmumam un filiālei, kā arī darbinieka slodze attēlota ar relāciju \texttt{pieder} un tās atribūtiem. Katram lietotājam ir viens uzņēmums un ne vairāk kā viena filiāle; uzņēmuma administratoram piederība attiecas tikai uz uzņēmumu.
+\textbf{Lietotājs.} Lietotājs ir persona ar kontu sistēmā. Konceptuālajā modelī identificējošais atribūts ir \texttt{E-pasts}, kas ir unikāls visā sistēmā. Entītija glabā \texttt{Vārdu}, \texttt{Uzvārdu}, \texttt{Paroles jaucējkodu} un \texttt{Lomu}. Loma ir atribūts, nevis atsevišķa entītija, jo tā ir fiksēts klasifikators ar trim vērtībām: Darbinieks, Vecākais darbinieks, Uzņēmuma administrators. Piesaiste uzņēmumam un filiālei, kā arī darbinieka slodze attēlota ar relāciju \texttt{pieder} un tās atribūtiem. Katram lietotājam ir viens uzņēmums un ne vairāk kā viena filiāle; uzņēmuma administratoram piederība attiecas tikai uz uzņēmumu.
 
 \textbf{Darba laiks.} Darba laiks ir vājā entītija, kas pieder filiālei. Daļējā atslēga ir \texttt{Nedēļas diena}, jo vienai filiālei katrā nedēļas dienā var būt ne vairāk kā viens darba laika ieraksts. Entītija glabā \texttt{Sākumu} un \texttt{Beigas}; diena, kurai ieraksta nav, tiek uzskatīta par filiāles slēgto dienu. Darba laiks nepieciešams, lai pārbaudītu, vai maiņa un nodrošinājuma intervāls atrodas filiāles darba laikā.
 
@@ -1461,13 +1496,21 @@ Reģistrācijas saite ir patstāvīga entītija, jo tā pastāv pirms lietotāja
 
 Loģiskais datu modelis izriet no 3.2. sadaļā aprakstītā ER modeļa. Tabulu saišu shēma attēlota 4. pielikumā, un tajā ir 14 tabulas: Uzņēmums, Filiāle, Lietotāji, Lomas, Darbinieki, Vecākie darbinieki, Uzņēmuma administratori, Reģistrācijas saite, Darba laiks, Nodrošinājuma intervāls, Slodzes, Maiņas, Brīvdienu pieteikums un Slimības lapa.
 
-\textbf{Atbilstība ER modelim un veiktās izmaiņas.} ER modelī bija astoņas entītijas, bet loģiskajā modelī tās realizētas ar 14 tabulām. Izmaiņas nav nejaušas: tās nepieciešamas, lai novērstu datu dublēšanos, saglabātu atsevišķus lomas un piesaistes atribūtus un realizētu ER modelī attēlotos relāciju atribūtus relāciju datu bāzē. Galvenās atbilstības ir šādas.
+\textbf{Atbilstība ER modelim un veiktās izmaiņas.} ER modelī bija astoņas entītijas, bet loģiskajā modelī tās realizētas ar 14 tabulām. Izmaiņas nav nejaušas: tās nepieciešamas, lai novērstu datu dublēšanos, saglabātu atsevišķus lomas un piesaistes atribūtus un realizētu ER modelī attēlotos relāciju atribūtus relāciju datu bāzē. Galvenās atbilstības apkopotas 3.1. tabulā.
+
+\tabulasvirsraksts{3.1. tabula}{ER modeļa un loģisko tabulu atbilstība}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|p{\dimexpr 0.3333\linewidth-8pt\relax}|}
+\hline
+\textbf{ER elements} & \textbf{Loģiskās tabulas} & \textbf{Izmaiņas un pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{3}
 \hline
 \textbf{ER elements} & \textbf{Loģiskās tabulas} & \textbf{Izmaiņas un pamatojums} \\
 \hline
@@ -1491,17 +1534,25 @@ Relācijas \texttt{pieder} atribūts \texttt{Slodze} & Slodzes, Darbinieki.Slodz
 
 \textbf{Attiecību kardinalitāte.} Shēmā nav tiešu M:N attiecību. Lomu tabulas ir 1 : 1 ar \texttt{Lietotāji}, pārējās saites ir 1 : N, un katru 1 : 1 saiti nodrošina primārā atslēga, kas vienlaikus ir ārējā atslēga. Atsevišķas starptabulas nav nepieciešamas, jo visi daudz-pret-daudzi gadījumi konceptuālajā modelī nav paredzēti.
 
-Tabulu shēmā attēlotas galvenās atslēgas un daļa ierobežojumu; tekstā papildus norādīti \texttt{UNIQUE} un \texttt{CHECK} ierobežojumi, kas izriet no 1.1. un 1.2.16.4. punkta prasībām. Datu bāzē simbolu virkņu laukiem norādīti maksimālie garumi, bet lietotāja ievadei 1.1. sadaļā noteikti stingrāki ierobežojumi: e-pastam un vārdam līdz 100 rakstzīmēm, uzņēmuma nosaukumam, adresei un iemesliem līdz 255 rakstzīmēm.
+Tabulu shēmā attēlotas galvenās atslēgas un daļa ierobežojumu; tekstā papildus norādīti \texttt{UNIQUE} un \texttt{CHECK} ierobežojumi, kas izriet no 1.1. un 1.2.16.4. punkta prasībām. Datu bāzē simbolu virkņu laukiem norādīti maksimālie garumi, bet lietotāja ievadei 1.1. sadaļā noteikti stingrāki ierobežojumi: e-pastam un vārdam līdz 100 rakstzīmēm, uzņēmuma nosaukumam un adresei līdz 255 rakstzīmēm, bet brīvdienu pieteikuma iemesliem līdz 500 rakstzīmēm.
 
 Pilns \texttt{CREATE TABLE} skripts ir 4.1. sadaļā. Tas veidots SQLite \texttt{STRICT} tabulām, tāpēc loģiskie tipi attēloti šādi: \texttt{CHAR}/\texttt{VARCHAR} - \texttt{TEXT} ar \texttt{CHECK(length(...))}; \texttt{DECIMAL} - \texttt{REAL} ar diapazona \texttt{CHECK}; \texttt{DATE} - \texttt{TEXT} ar formāta \texttt{CHECK}; \texttt{TIME} - \texttt{INTEGER} kā minūtes kopš pusnakts (0–1439); \texttt{DATETIME} - \texttt{INTEGER} kā UNIX sekundes; \texttt{BOOLEAN} - \texttt{INTEGER} ar \texttt{CHECK (col IN (0,1))}. Saskarnē laiki joprojām tiek ievadīti un attēloti \texttt{HH:MM}; pārveidošana uz minūtēm notiek lietotnes slānī. Tas nodrošina, ka SQL atbilst tabulu aprakstam un ir izpildāms SQLite. \texttt{DEFAULT} apzināti netiek lietots biznesa laukiem, jo noklusējuma vērtība varētu maskēt neaizpildītu obligāto datu kļūdu; vienīgais netiešais noklusējums ir \texttt{Apstiprināts IS NULL}, kas nozīmē “gaida”.
 
-\textbf{Uzņēmums.} Tabulā glabā sistēmas klientu – uzņēmumu, kuram pieder filiāles, administratori un reģistrācijas saites. Tā ir patstāvīga tabula, jo uzņēmums pastāv arī pirms tam, kad tam pievienota pirmā filiāle vai administrators.
+\textbf{Uzņēmums.} Tabulā glabā sistēmas klientu – uzņēmumu, kuram pieder filiāles, administratori un reģistrācijas saites. Tā ir patstāvīga tabula, jo uzņēmums pastāv arī pirms tam, kad tam pievienota pirmā filiāle vai administrators. Tabulas struktūra norādīta 3.2. tabulā.
+
+\tabulasvirsraksts{3.2. tabula}{Uzņēmuma tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1513,13 +1564,21 @@ Nosaukums & VARCHAR(255) & NOT NULL, UNIQUE & uzņēmuma nosaukums \\
 \end{longtable}
 \endgroup
 
-\textbf{Filiāle.} Tabulā glabā uzņēmuma struktūrvienību un filiāles līmeņa grafika ierobežojumus. Filiāle pieder tieši vienam uzņēmumam, tāpēc \texttt{Uzņēmuma id} ir obligāta ārējā atslēga. Adreses unikalitāte netiek prasīta, jo viena adrese var atkārtoties dažādās struktūrvienībās un adrese var mainīties.
+\textbf{Filiāle.} Tabulā glabā uzņēmuma struktūrvienību un filiāles līmeņa grafika ierobežojumus. Filiāle pieder tieši vienam uzņēmumam, tāpēc \texttt{Uzņēmuma id} ir obligāta ārējā atslēga. Adreses unikalitāte netiek prasīta, jo viena adrese var atkārtoties dažādās struktūrvienībās un adrese var mainīties. Tabulas struktūra norādīta 3.3. tabulā.
+
+\tabulasvirsraksts{3.3. tabula}{Filiāles tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1537,13 +1596,21 @@ Uzņēmuma id & CHAR(26) & NOT NULL, FK Uzņēmums(Id) & uzņēmums, kuram piede
 \end{longtable}
 \endgroup
 
-\textbf{Lietotāji.} Tabulā glabā visu lomu kopīgos konta datus. Lomu tabulā nav, jo tā tiek noteikta ar ierakstu \texttt{Darbinieki}, \texttt{Vecākie darbinieki} vai \texttt{Uzņēmuma administratori}; sistēmas administratoram nevienā no šīm tabulām ieraksta nav. Šāds risinājums novērš lomas dublēšanos un ļauj katrai lomai glabāt atšķirīgus piesaistes atribūtus.
+\textbf{Lietotāji.} Tabulā glabā visu lomu kopīgos konta datus. Lomu tabulā nav, jo tā tiek noteikta ar ierakstu \texttt{Darbinieki}, \texttt{Vecākie darbinieki} vai \texttt{Uzņēmuma administratori}; sistēmas administratoram nevienā no šīm tabulām ieraksta nav. Šāds risinājums novērš lomas dublēšanos un ļauj katrai lomai glabāt atšķirīgus piesaistes atribūtus. Tabulas struktūra norādīta 3.4. tabulā.
+
+\tabulasvirsraksts{3.4. tabula}{Lietotāju tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1561,13 +1628,21 @@ Paroles jaucējkods & VARCHAR(200) & NOT NULL & paroles jaucējkods (bcrypt) \\
 \end{longtable}
 \endgroup
 
-\textbf{Lomas.} Tabulā glabā lomu klasifikatoru, ko izmanto reģistrācijas saites. Tā neaizstāj lomu tabulas: tā nosaka, kāda loma tiks piešķirta jaunam lietotājam pēc saites izmantošanas.
+\textbf{Lomas.} Tabulā glabā lomu klasifikatoru, ko izmanto reģistrācijas saites. Tā neaizstāj lomu tabulas: tā nosaka, kāda loma tiks piešķirta jaunam lietotājam pēc saites izmantošanas. Tabulas struktūra norādīta 3.5. tabulā.
+
+\tabulasvirsraksts{3.5. tabula}{Lomu tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1579,13 +1654,21 @@ Nosaukums & VARCHAR(255) & NOT NULL, UNIQUE & lomas nosaukums \\
 \end{longtable}
 \endgroup
 
-\textbf{Darbinieki.} Tabulā glabā darbinieka piesaisti filiālei un viņa slodzei. Tā ir 1 : 1 tabula ar \texttt{Lietotāji}: primārā atslēga ir arī ārējā atslēga, tāpēc vienam lietotājam šajā tabulā var būt ne vairāk kā viens ieraksts.
+\textbf{Darbinieki.} Tabulā glabā darbinieka piesaisti filiālei un viņa slodzei. Tā ir 1 : 1 tabula ar \texttt{Lietotāji}: primārā atslēga ir arī ārējā atslēga, tāpēc vienam lietotājam šajā tabulā var būt ne vairāk kā viens ieraksts. Tabulas struktūra norādīta 3.6. tabulā.
+
+\tabulasvirsraksts{3.6. tabula}{Darbinieku tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1599,13 +1682,21 @@ Slodze & INTEGER & NOT NULL, FK Slodzes(Id) & darbinieka slodzes klasifikators \
 \end{longtable}
 \endgroup
 
-\textbf{Vecākie darbinieki.} Tabulā glabā vecākā darbinieka piesaisti filiālei. Tā ir 1 : 1 tabula ar \texttt{Lietotāji}; primārā atslēga ir arī ārējā atslēga.
+\textbf{Vecākie darbinieki.} Tabulā glabā vecākā darbinieka piesaisti filiālei. Tā ir 1 : 1 tabula ar \texttt{Lietotāji}; primārā atslēga ir arī ārējā atslēga. Tabulas struktūra norādīta 3.7. tabulā.
+
+\tabulasvirsraksts{3.7. tabula}{Vecāko darbinieku tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1617,13 +1708,21 @@ Filiāles id & CHAR(26) & NOT NULL, FK Filiāle(Id) & filiāle, kuru vecākais d
 \end{longtable}
 \endgroup
 
-\textbf{Uzņēmuma administratori.} Tabulā glabā uzņēmuma administratora piesaisti uzņēmumam. Tā ir 1 : 1 tabula ar \texttt{Lietotāji}; primārā atslēga ir arī ārējā atslēga.
+\textbf{Uzņēmuma administratori.} Tabulā glabā uzņēmuma administratora piesaisti uzņēmumam. Tā ir 1 : 1 tabula ar \texttt{Lietotāji}; primārā atslēga ir arī ārējā atslēga. Tabulas struktūra norādīta 3.8. tabulā.
+
+\tabulasvirsraksts{3.8. tabula}{Uzņēmuma administratoru tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1635,13 +1734,21 @@ Uzņēmuma id & CHAR(26) & NOT NULL, FK Uzņēmums(Id) & uzņēmums, kuru admini
 \end{longtable}
 \endgroup
 
-\textbf{Reģistrācijas saite.} Tabulā glabā vienreizēju saiti jauna lietotāja reģistrācijai. Saite nosaka lomu, uzņēmumu un, ja loma ir saistīta ar filiāli, arī filiāli un slodzi. \texttt{Izveidotāja id} norāda lietotāju, kurš saiti izveidoja, bet \texttt{Izmantoja} – lietotāju, kurš ar to reģistrējās; kamēr \texttt{Izmantoja} ir \texttt{NULL}, saite nav izmantota. Kods tiek glabāts tekstā, jo to izmanto vienreizējai reģistrācijai.
+\textbf{Reģistrācijas saite.} Tabulā glabā vienreizēju saiti jauna lietotāja reģistrācijai. Saite nosaka lomu, uzņēmumu un, ja loma ir saistīta ar filiāli, arī filiāli un slodzi. \texttt{Izveidotāja id} norāda lietotāju, kurš saiti izveidoja, bet \texttt{Izmantoja} – lietotāju, kurš ar to reģistrējās; kamēr \texttt{Izmantoja} ir \texttt{NULL}, saite nav izmantota. Kods tiek glabāts tekstā, jo to izmanto vienreizējai reģistrācijai. Tabulas struktūra norādīta 3.9. tabulā.
+
+\tabulasvirsraksts{3.9. tabula}{Reģistrācijas saites tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1665,13 +1772,21 @@ Loma & INTEGER & NOT NULL, FK Lomas(Id) & reģistrējamā lietotāja loma \\
 \end{longtable}
 \endgroup
 
-\textbf{Darba laiks.} Tabulā glabā filiāles darba laiku katrai nedēļas dienai. Vienai filiālei vienā nedēļas dienā var būt ne vairāk kā viens ieraksts; to nodrošina kompozītais \texttt{UNIQUE(Filiāles id, Nedēļas diena)}. Atsevišķi \texttt{Filiāles id} un \texttt{Nedēļas diena} nav unikāli, jo vienai filiālei ir vairākas darba dienas un viena nedēļas diena atkārtojas dažādās filiālēs.
+\textbf{Darba laiks.} Tabulā glabā filiāles darba laiku katrai nedēļas dienai. Vienai filiālei vienā nedēļas dienā var būt ne vairāk kā viens ieraksts; to nodrošina kompozītais \texttt{UNIQUE(Filiāles id, Nedēļas diena)}. Atsevišķi \texttt{Filiāles id} un \texttt{Nedēļas diena} nav unikāli, jo vienai filiālei ir vairākas darba dienas un viena nedēļas diena atkārtojas dažādās filiālēs. Tabulas struktūra norādīta 3.10. tabulā.
+
+\tabulasvirsraksts{3.10. tabula}{Darba laika tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1689,13 +1804,21 @@ Beigas & INTEGER & NOT NULL, CHECK (0–1439, > Sākums) & filiāles darba beiga
 \end{longtable}
 \endgroup
 
-\textbf{Nodrošinājuma intervāls.} Tabulā glabā prasīto darbinieku skaitu konkrētā darba laika intervālā. Intervāls pieder darba laika ierakstam, tāpēc primārā atslēga ir kompozīta: \texttt{(Darba laika id, Intervāla sākums)}. Intervāla sākums ir unikāls tikai konkrētā darba laika ietvaros, nevis visā tabulā.
+\textbf{Nodrošinājuma intervāls.} Tabulā glabā prasīto darbinieku skaitu konkrētā darba laika intervālā. Intervāls pieder darba laika ierakstam, tāpēc primārā atslēga ir kompozīta: \texttt{(Darba laika id, Intervāla sākums)}. Intervāla sākums ir unikāls tikai konkrētā darba laika ietvaros, nevis visā tabulā. Tabulas struktūra norādīta 3.11. tabulā.
+
+\tabulasvirsraksts{3.11. tabula}{Nodrošinājuma intervāla tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1711,13 +1834,21 @@ Darbinieku skaits & INTEGER & NOT NULL, CHECK (>= 0) & nepieciešamais darbiniek
 \end{longtable}
 \endgroup
 
-\textbf{Slodzes.} Tabulā glabā slodzes klasifikatoru: nosaukumu un atbilstošo stundu skaitu. Tā izdalīta atsevišķi, lai darbinieka un reģistrācijas saites tabulās neglabātu atkārtotu slodzes nosaukumu un stundu skaitu. No \texttt{Stundu skaits} atvasināma 1.1. sadaļā lietotā slodzes daļa: \texttt{Stundu skaits / 160}.
+\textbf{Slodzes.} Tabulā glabā slodzes klasifikatoru: nosaukumu un atbilstošo stundu skaitu. Tā izdalīta atsevišķi, lai darbinieka un reģistrācijas saites tabulās neglabātu atkārtotu slodzes nosaukumu un stundu skaitu. No \texttt{Stundu skaits} atvasināma 1.1. sadaļā lietotā slodzes daļa: \texttt{Stundu skaits / 160}. Tabulas struktūra norādīta 3.12. tabulā.
+
+\tabulasvirsraksts{3.12. tabula}{Slodzes tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1726,18 +1857,26 @@ Id & INTEGER & PK & slodzes kods \\
 \hline
 Nosaukums & VARCHAR(255) & NOT NULL, UNIQUE & slodzes nosaukums \\
 \hline
-Stundu skaits & INTEGER & NOT NULL, CHECK (> 0 AND <= 160) & slodzes stundu skaits nedēļā \\
+Stundu skaits & INTEGER & NOT NULL, CHECK (> 0 AND <= 160) & slodzes stundu skaits mēnesī \\
 \hline
 \end{longtable}
 \endgroup
 
-\textbf{Maiņas.} Tabulā glabā darbinieka maiņu konkrētā datumā. Maiņas identitāti nosaka datums un lietotājs, tāpēc primārā atslēga ir \texttt{(Datums, Lietotāja id)}. Papildus tiek glabāts \texttt{Filiāles id} kā ārējā atslēga. Tā ir apzināta denormalizācija: filiāle ir atvasināma no lietotāja piederības, bet tās glabāšana ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar \texttt{Darbinieki} un \texttt{Filiāle} un saglabā maiņas vēsturisko filiāli, ja darbinieks tiek pārvietots. Tāpēc \texttt{Maiņas} formāli neatbilst 2NF un 3NF; tas pamatots 3.4. sadaļā.
+\textbf{Maiņas.} Tabulā glabā darbinieka maiņu konkrētā datumā. Maiņas identitāti nosaka datums un lietotājs, tāpēc primārā atslēga ir \texttt{(Datums, Lietotāja id)}. Papildus tiek glabāts \texttt{Filiāles id} kā ārējā atslēga. Tā ir apzināta denormalizācija: filiāle ir atvasināma no lietotāja piederības, bet tās glabāšana ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar \texttt{Darbinieki} un \texttt{Filiāle} un saglabā maiņas vēsturisko filiāli, ja darbinieks tiek pārvietots. Tāpēc \texttt{Maiņas} formāli neatbilst 2NF un 3NF; tas pamatots 3.4. sadaļā. Tabulas struktūra norādīta 3.13. tabulā.
+
+\tabulasvirsraksts{3.13. tabula}{Maiņu tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1755,13 +1894,21 @@ Beigas & INTEGER & NOT NULL, CHECK (0–1439, > Sākums) & maiņas beigas minūt
 \end{longtable}
 \endgroup
 
-\textbf{Brīvdienu pieteikums.} Tabulā glabā darbinieka vēlamo brīvdienu pieteikumu. Pieteikuma apstiprinājuma stāvoklis tiek glabāts ar \texttt{Apstiprināts BOOLEAN}: \texttt{NULL} nozīmē, ka pieteikums vēl gaida izskatīšanu, \texttt{TRUE} – apstiprināts, \texttt{FALSE} – noraidīts. \texttt{Noraidīšanas iemesls} ir jēgpilns tikai tad, ja pieteikums ir noraidīts.
+\textbf{Brīvdienu pieteikums.} Tabulā glabā darbinieka vēlamo brīvdienu pieteikumu. Pieteikuma apstiprinājuma stāvoklis tiek glabāts ar \texttt{Apstiprināts BOOLEAN}: \texttt{NULL} nozīmē, ka pieteikums vēl gaida izskatīšanu, \texttt{TRUE} – apstiprināts, \texttt{FALSE} – noraidīts. \texttt{Noraidīšanas iemesls} ir jēgpilns tikai tad, ja pieteikums ir noraidīts. Tabulas struktūra norādīta 3.14. tabulā.
+
+\tabulasvirsraksts{3.14. tabula}{Brīvdienu pieteikuma tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1783,13 +1930,21 @@ Lietotāja id & CHAR(26) & NOT NULL, FK Lietotāji(Id) & pieteikumu iesniegušai
 \end{longtable}
 \endgroup
 
-\textbf{Slimības lapa.} Tabulā glabā darbinieka slimības periodu. Slimības iemesls vai diagnoze netiek glabāta. Ieraksts pieder lietotājam, tāpēc \texttt{Lietotāja id} ir obligāta ārējā atslēga.
+\textbf{Slimības lapa.} Tabulā glabā darbinieka slimības periodu. Slimības iemesls vai diagnoze netiek glabāta. Ieraksts pieder lietotājam, tāpēc \texttt{Lietotāja id} ir obligāta ārējā atslēga. Tabulas struktūra norādīta 3.15. tabulā.
+
+\tabulasvirsraksts{3.15. tabula}{Slimības lapas tabulas struktūra}
 
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|p{\dimexpr 0.2500\linewidth-8pt\relax}|}
+\hline
+\textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{4}
 \hline
 \textbf{Lauks} & \textbf{Tips} & \textbf{Ierobežojumi} & \textbf{Nozīme} \\
 \hline
@@ -1814,25 +1969,25 @@ Trešā normālforma (3NF) prasa, lai tabula būtu pirmajā un otrajā normālfo
 \textbf{Otrā normālforma.} 2NF prasa, lai katrs neprimārais atribūts būtu pilnībā atkarīgs no visas primārās atslēgas, nevis no tās daļas. Lielākajā daļā tabulu primārā atslēga ir vienkārša (\texttt{Id} vai \texttt{Lietotāja id}), tāpēc daļēja atkarība nevar rasties. Divām tabulām ir kompozīta primārā atslēga:
 
 \begin{itemize}
-  \item \texttt{Nodrošinājuma intervāls}: \texttt{(Darba laika id, Intervāla sākums) - Intervāla beigas, Darbinieku skaits}. \texttt{Intervāla beigas} un \texttt{Darbinieku skaits} nav atkarīgi tikai no \texttt{Darba laika id} vai tikai no \texttt{Intervāla sākums}; tie raksturo konkrēto intervālu kopumā. Tāpēc daļējas atkarības nav.
+  \item \texttt{Nodrošinājuma intervāls}: \texttt{(Darba laika id, Intervāla sākums) - Intervāla beigas, Darbinieku skaits}. \texttt{Intervāla beigas} un \texttt{Darbinieku skaits} nav atkarīgi tikai no \texttt{Darba laika id} vai tikai no \texttt{Intervāla sākums}; tie raksturo konkrēto intervālu kopumā. Tāpēc daļējas atkarības nav;
   \item \texttt{Maiņas}: \texttt{(Datums, Lietotāja id) - Sākums, Beigas}. \texttt{Sākums} un \texttt{Beigas} nav atkarīgi tikai no datuma (dažādiem darbiniekiem tajā pašā datumā var būt dažādi maiņas laiki) un nav atkarīgi tikai no lietotāja (vienam lietotājam dažādos datumos var būt dažādi maiņas laiki). Tomēr \texttt{Filiāles id} ir atkarīgs no \texttt{Lietotāja id}, jo darbinieks pieder filiālei; tā kā \texttt{Lietotāja id} ir daļa no kompozītās atslēgas, tā ir daļēja atkarība. Tāpēc \texttt{Maiņas} formāli neatbilst 2NF un līdz ar to arī 3NF; tas ir apzināts izņēmums, kas pamatots tālāk.
 \end{itemize}
 
 \textbf{Trešā normālforma.} 3NF pārkāpums būtu tad, ja neprimārs atribūts būtu atkarīgs no cita neprimāra atribūta, nevis tieši no primārās atslēgas. Tabulu līmenī situācija ir šāda.
 
 \begin{itemize}
-  \item \texttt{Uzņēmums}: \texttt{Id - Nosaukums}; \texttt{Nosaukums - Id}, jo nosaukums ir unikāls. Abu atribūtu savstarpējā atkarība ir atļauta, jo \texttt{Nosaukums} ir alternatīvā atslēga, nevis neprimārs atribūts. Tabulā nav citu atribūtu, tāpēc 3NF ir izpildīta.
-  \item \texttt{Filiāle}: \texttt{Id - Adrese, Minimālais atpūtas laiks, Maksimālais maiņas garums, Uzņēmuma id}. \texttt{Adrese} nav unikāla, tāpēc tā nav alternatīvā atslēga; tomēr tā arī nenosaka citus neprimāros atribūtus. \texttt{Uzņēmuma id} ir ārējā atslēga, un uzņēmuma nosaukums tabulā netiek dublēts, tāpēc tranzitīvas atkarības nav. Ja nākotnē prasītu adreses unikalitāti uzņēmuma ietvaros, \texttt{UNIQUE(Uzņēmuma id, Adrese)} padarītu adresi par daļu no alternatīvās atslēgas; arī tad 3NF saglabātos.
-  \item \texttt{Lietotāji}: \texttt{Id - E-pasts, Vārds, Uzvārds, Paroles jaucējkods}; \texttt{E-pasts - Id}, jo e-pasts ir unikāls. Lomas atribūta tabulā nav, tāpēc nav arī atkarības \texttt{Id - Loma}, kas dublētos ar lomu tabulām. 3NF ir izpildīta.
-  \item \texttt{Lomas}: \texttt{Id - Nosaukums}; \texttt{Nosaukums - Id}, jo nosaukums ir unikāls. 3NF ir izpildīta.
-  \item \texttt{Darbinieki}: \texttt{Lietotāja id - Filiāles id, Slodze}. \texttt{Filiāles id - Uzņēmuma id} pastāv starp filiāles un uzņēmuma tabulām, bet \texttt{Darbinieki} tabulā uzņēmuma atribūts netiek glabāts, tāpēc tranzitīvas atkarības nav. Tāpat \texttt{Slodze - Slodzes.Nosaukums, Slodzes.Stundu skaits}, bet \texttt{Darbinieki} glabā tikai \texttt{Slodze} FK, nevis slodzes nosaukumu vai stundas. 3NF ir izpildīta.
-  \item \texttt{Vecākie darbinieki}: \texttt{Lietotāja id - Filiāles id}. Uzņēmums un tā nosaukums netiek dublēti; 3NF ir izpildīta.
-  \item \texttt{Uzņēmuma administratori}: \texttt{Lietotāja id - Uzņēmuma id}. Uzņēmuma nosaukums netiek dublēts; 3NF ir izpildīta.
-  \item \texttt{Darba laiks}: \texttt{Id - Filiāles id, Nedēļas diena, Sākums, Beigas}. Ir arī alternatīvā atslēga \texttt{(Filiāles id, Nedēļas diena)}, jo šis pāris ir unikāls. \texttt{Sākums} un \texttt{Beigas} ir atkarīgi no filiāles un nedēļas dienas kopumā, nevis no viena no tiem atsevišķi. 3NF ir izpildīta.
-  \item \texttt{Nodrošinājuma intervāls}: kompozītā atslēga jau tika pārbaudīta 2NF ietvaros; neprimārie atribūti \texttt{Intervāla beigas} un \texttt{Darbinieku skaits} ir atkarīgi no visas atslēgas. Tranzitīvu atkarību nav, jo intervāla beigas un darbinieku skaits neveido atsevišķu klasifikatoru, kas būtu jāizdala. 3NF ir izpildīta.
-  \item \texttt{Slodzes}: \texttt{Id - Nosaukums, Stundu skaits}. Ja \texttt{Nosaukums} ir unikāls, tas ir alternatīvā atslēga, tāpēc atkarība \texttt{Nosaukums - Stundu skaits} nav tranzitīva atkarība no neprimāra atribūta. Ja nosaukums nebūtu unikāls, \texttt{Id - Nosaukums - Stundu skaits} būtu 3NF pārkāpums; tāpēc \texttt{UNIQUE(Nosaukums)} ir nepieciešams. Tabulā netiek glabāta arī slodzes daļa 0..1 formā, tāpēc nav dubulta daudzuma atribūta; to iegūst kā \texttt{Stundu skaits / 40}.
-  \item \texttt{Maiņas}: \texttt{(Datums, Lietotāja id) - Sākums, Beigas, Filiāles id}. \texttt{Filiāles id} ir atkarīgs no \texttt{Lietotāja id}, tāpēc tas ir daļēji atkarīgs no kompozītās atslēgas (skat. 2NF). Tāpēc \texttt{Maiņas} nav 3NF; tā ir apzināta denormalizācija, lai vienā vaicājumā iegūtu visas filiāles maiņas bez papildu savienojuma.
-  \item \texttt{Brīvdienu pieteikums}: \texttt{Id - Sākuma datums, Beigu datums, Apstiprināts, Pieteikuma iemesls, Noraidīšanas iemesls, Lietotāja id}. \texttt{Apstiprināts} ir trīsvērtīgs domēns (\texttt{NULL}, \texttt{TRUE}, \texttt{FALSE}), nevis atsevišķa statusa tabula; tas neveido tranzitīvu atkarību. \texttt{Noraidīšanas iemesls} ir pieteikuma atribūts un ir jēgpilns tikai noraidīšanas gadījumā; to ierobežo \texttt{CHECK} un lietotnes loģika. 3NF ir izpildīta.
+  \item \texttt{Uzņēmums}: \texttt{Id - Nosaukums}; \texttt{Nosaukums - Id}, jo nosaukums ir unikāls. Abu atribūtu savstarpējā atkarība ir atļauta, jo \texttt{Nosaukums} ir alternatīvā atslēga, nevis neprimārs atribūts. Tabulā nav citu atribūtu, tāpēc 3NF ir izpildīta;
+  \item \texttt{Filiāle}: \texttt{Id - Adrese, Minimālais atpūtas laiks, Maksimālais maiņas garums, Uzņēmuma id}. \texttt{Adrese} nav unikāla, tāpēc tā nav alternatīvā atslēga; tomēr tā arī nenosaka citus neprimāros atribūtus. \texttt{Uzņēmuma id} ir ārējā atslēga, un uzņēmuma nosaukums tabulā netiek dublēts, tāpēc tranzitīvas atkarības nav. Ja nākotnē prasītu adreses unikalitāti uzņēmuma ietvaros, \texttt{UNIQUE(Uzņēmuma id, Adrese)} padarītu adresi par daļu no alternatīvās atslēgas; arī tad 3NF saglabātos;
+  \item \texttt{Lietotāji}: \texttt{Id - E-pasts, Vārds, Uzvārds, Paroles jaucējkods}; \texttt{E-pasts - Id}, jo e-pasts ir unikāls. Lomas atribūta tabulā nav, tāpēc nav arī atkarības \texttt{Id - Loma}, kas dublētos ar lomu tabulām. 3NF ir izpildīta;
+  \item \texttt{Lomas}: \texttt{Id - Nosaukums}; \texttt{Nosaukums - Id}, jo nosaukums ir unikāls. 3NF ir izpildīta;
+  \item \texttt{Darbinieki}: \texttt{Lietotāja id - Filiāles id, Slodze}. \texttt{Filiāles id - Uzņēmuma id} pastāv starp filiāles un uzņēmuma tabulām, bet \texttt{Darbinieki} tabulā uzņēmuma atribūts netiek glabāts, tāpēc tranzitīvas atkarības nav. Tāpat \texttt{Slodze - Slodzes.Nosaukums, Slodzes.Stundu skaits}, bet \texttt{Darbinieki} glabā tikai \texttt{Slodze} FK, nevis slodzes nosaukumu vai stundas. 3NF ir izpildīta;
+  \item \texttt{Vecākie darbinieki}: \texttt{Lietotāja id - Filiāles id}. Uzņēmums un tā nosaukums netiek dublēti; 3NF ir izpildīta;
+  \item \texttt{Uzņēmuma administratori}: \texttt{Lietotāja id - Uzņēmuma id}. Uzņēmuma nosaukums netiek dublēts; 3NF ir izpildīta;
+  \item \texttt{Darba laiks}: \texttt{Id - Filiāles id, Nedēļas diena, Sākums, Beigas}. Ir arī alternatīvā atslēga \texttt{(Filiāles id, Nedēļas diena)}, jo šis pāris ir unikāls. \texttt{Sākums} un \texttt{Beigas} ir atkarīgi no filiāles un nedēļas dienas kopumā, nevis no viena no tiem atsevišķi. 3NF ir izpildīta;
+  \item \texttt{Nodrošinājuma intervāls}: kompozītā atslēga jau tika pārbaudīta 2NF ietvaros; neprimārie atribūti \texttt{Intervāla beigas} un \texttt{Darbinieku skaits} ir atkarīgi no visas atslēgas. Tranzitīvu atkarību nav, jo intervāla beigas un darbinieku skaits neveido atsevišķu klasifikatoru, kas būtu jāizdala. 3NF ir izpildīta;
+  \item \texttt{Slodzes}: \texttt{Id - Nosaukums, Stundu skaits}. Ja \texttt{Nosaukums} ir unikāls, tas ir alternatīvā atslēga, tāpēc atkarība \texttt{Nosaukums - Stundu skaits} nav tranzitīva atkarība no neprimāra atribūta. Ja nosaukums nebūtu unikāls, \texttt{Id - Nosaukums - Stundu skaits} būtu 3NF pārkāpums; tāpēc \texttt{UNIQUE(Nosaukums)} ir nepieciešams. Tabulā netiek glabāta arī slodzes daļa 0..1 formā, tāpēc nav dubulta daudzuma atribūta; to iegūst kā \texttt{Stundu skaits / 160};
+  \item \texttt{Maiņas}: \texttt{(Datums, Lietotāja id) - Sākums, Beigas, Filiāles id}. \texttt{Filiāles id} ir atkarīgs no \texttt{Lietotāja id}, tāpēc tas ir daļēji atkarīgs no kompozītās atslēgas (skat. 2NF). Tāpēc \texttt{Maiņas} nav 3NF; tā ir apzināta denormalizācija, lai vienā vaicājumā iegūtu visas filiāles maiņas bez papildu savienojuma;
+  \item \texttt{Brīvdienu pieteikums}: \texttt{Id - Sākuma datums, Beigu datums, Apstiprināts, Pieteikuma iemesls, Noraidīšanas iemesls, Lietotāja id}. \texttt{Apstiprināts} ir trīsvērtīgs domēns (\texttt{NULL}, \texttt{TRUE}, \texttt{FALSE}), nevis atsevišķa statusa tabula; tas neveido tranzitīvu atkarību. \texttt{Noraidīšanas iemesls} ir pieteikuma atribūts un ir jēgpilns tikai noraidīšanas gadījumā; to ierobežo \texttt{CHECK} un lietotnes loģika. 3NF ir izpildīta;
   \item \texttt{Slimības lapa}: \texttt{Id - Sākuma datums, Beigu datums, Lietotāja id}. Nav citu neprimāro atribūtu, no kuriem rastos tranzitīva atkarība. 3NF ir izpildīta.
 \end{itemize}
 
@@ -1904,7 +2059,7 @@ CREATE TABLE roles(
 CREATE TABLE workloads(
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255),
-    hour_count INTEGER NOT NULL CHECK (hour_count > 0 AND hour_count <= 40)
+    hour_count INTEGER NOT NULL CHECK (hour_count > 0 AND hour_count <= 160)
 ) STRICT;
 
 CREATE TABLE employees(
@@ -2007,22 +2162,29 @@ INSERT INTO roles(id, name) VALUES
     (3, 'Uzņēmuma administrators');
 
 INSERT INTO workloads(id, name, hour_count) VALUES
-    (1, 'Pilna slodze', 40),
-    (2, 'Trīs ceturtdaļu slodze', 30),
-    (3, 'Puse slodzes', 20),
-    (4, 'Ceturtdaļslodze', 10);
+    (1, 'Pilna slodze', 160),
+    (2, 'Trīs ceturtdaļu slodze', 120),
+    (3, 'Puse slodzes', 80),
+    (4, 'Ceturtdaļslodze', 40);
 
 COMMIT;
 
 \end{Verbatim}
 
-\textbf{Izmantoto ierobežojumu pamatojums}
+\textbf{Izmantoto ierobežojumu pamatojums.} Izmantoto SQL ierobežojumu un to lietojuma pamatojums apkopots 3.16. tabulā.
 
+\tabulasvirsraksts{3.16. tabula}{Izmantoto ierobežojumu pamatojums}
 \begingroup
+\linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|p{\dimexpr 0.5000\linewidth-8pt\relax}|p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
 \hline
 \textbf{Ierobežojums} & \textbf{Pamatojums} \\
 \hline
