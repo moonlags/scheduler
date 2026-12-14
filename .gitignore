@@ -13,3 +13,9 @@ tmp/
 .env
 
 *.db
+
+# LaTeX files
+*.out
+*.aux
+*.log
+*.toc
