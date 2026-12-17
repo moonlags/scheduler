@@ -2034,8 +2034,6 @@ Tabulas izveidei izmantota šāda SQL komanda:
 
 PRAGMA foreign_keys = ON;
 
-BEGIN TRANSACTION;
-
 CREATE TABLE company (
     id TEXT PRIMARY KEY CHECK (length(id) = 26),
     name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255)
