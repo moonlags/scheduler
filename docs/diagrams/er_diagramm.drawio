@@ -181,6 +181,15 @@
         <mxCell id="8JJ6fjhpXg1LytS2NgYl-73" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Paroles jaucējkods" vertex="1">
           <mxGeometry height="40" width="100" x="727" y="554" as="geometry" />
         </mxCell>
+        <mxCell id="er_is_admin" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="is_admin" vertex="1">
+          <mxGeometry height="40" width="100" x="727" y="599" as="geometry" />
+        </mxCell>
+        <mxCell id="er_is_admin_edge" edge="1" parent="1" source="8JJ6fjhpXg1LytS2NgYl-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="er_is_admin" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="645" y="504" as="sourcePoint" />
+            <mxPoint x="727" y="619" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="8JJ6fjhpXg1LytS2NgYl-76" edge="1" parent="1" source="8JJ6fjhpXg1LytS2NgYl-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="8JJ6fjhpXg1LytS2NgYl-73" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="690" y="440" as="sourcePoint" />

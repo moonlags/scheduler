@@ -239,7 +239,7 @@ Sistēmā tiks nodrošināta šāda ieejas informācija, ko ievada lietotājs.
     \item Vārds un uzvārds – lietotāja vārds un uzvārds – burtu teksts ar izmēru līdz 100 rakstzīmēm (piem. Marta Vēberste).
     \item E-pasts – lietotāja e-pasta adrese – burtu teksts ar izmēru līdz 100 rakstzīmēm (piem. marta.veberste@gmail.com).
     \item Parole – parole, ar kuru lietotājs autorizējas sistēmā – burtu teksts ar izmēru līdz 30 rakstzīmēm (piem. Veberste123!).
-    \item Loma – lietotāja loma sistēmā – burtu teksts ar izvēli: ‘Sistēmas administrators’, ‘Uzņēmuma administrators’, ‘Vecākais darbinieks’, ‘Darbinieks’. Lomu nosaka reģistrācijas saite, un lietotājs to neievada.
+    \item Loma – lietotāja loma sistēmā – burtu teksts ar izvēli: ‘Sistēmas administrators’, ‘Uzņēmuma administrators’, ‘Vecākais darbinieks’, ‘Darbinieks’. Lomu nosaka reģistrācijas saite, un lietotājs to neievada; sistēmas administratoru papildus atzīmē ar pazīmi \texttt{is\_admin}.
   \end{itemize}
   \item Informācija par \textbf{uzņēmumiem} sastāvēs no šādiem datiem.
   \begin{itemize}[labelindent=0.1cm,label=-]
@@ -513,7 +513,7 @@ Maiņa piešķirta aizvietotājam & Aizvietotājs & Maiņas datums un laiks \\
 
 1.2.1.12. Pēc veiksmīgas autorizācijas sistēmai jāizveido lietotāja sesija ar derīguma termiņu 30 dienas un jāatver sākuma skats, kas atbilst lietotāja lomai.
 
-1.2.1.13. Sistēmas administratora konts jāizveido sistēmas uzstādīšanas laikā, ievadot datus datu bāzē. Atkārtota sistēmas palaišana nedrīkst atiestatīt jau mainītu administratora paroli.
+1.2.1.13. Sistēmas administratora konts jāizveido sistēmas uzstādīšanas laikā, ievadot datus datu bāzē un atzīmējot lietotāju ar \texttt{is\_admin = 1}. Atkārtota sistēmas palaišana nedrīkst atiestatīt jau mainītu administratora paroli.
 
 \subsubsection{Lietotāja profila pārvaldība}
 
@@ -909,7 +909,7 @@ Lomu hierarhija izriet no USE CASE diagrammā attēlotās vispārināšanas: dar
   \item e-pasta unikalitāte pēc normalizētas vērtības;
   \item uzņēmuma nosaukuma unikalitāte, salīdzinot Unicode reģistrnejutīgi;
   \item slodzes stundu skaits ir lielāks par 0 un nav lielāks par 160;
-  \item sistēmas administratoram nav piesaistes uzņēmumam vai filiālei, uzņēmuma administratoram ir tikai uzņēmums, bet darbiniekam un vecākajam darbiniekam — uzņēmums un filiāle; filiālei jāpieder tam pašam uzņēmumam;
+  \item sistēmas administratoram nav piesaistes uzņēmumam vai filiālei un tam ir \texttt{is\_admin = 1} bez ieraksta lomu apakštabulās; pārējiem lietotājiem \texttt{is\_admin = 0}, uzņēmuma administratoram ir tikai uzņēmums, bet darbiniekam un vecākajam darbiniekam — uzņēmums un filiāle; filiālei jāpieder tam pašam uzņēmumam;
   \item lietotāja loma, piesaistes apjoms un slodzes esamība atbilst lomai (slodze tikai darbiniekam);
   \item vienam darbiniekam vienā dienā ne vairāk kā viena maiņa;
   \item datu, datumu, laiku un garumu derīgums (piemēram, sākums pirms beigām, datumu secība un vērtību diapazoni);
@@ -1060,7 +1060,7 @@ Datu bāzē ir vērts glabāt tikai to informāciju, kas nepieciešama sistēmas
 
 Uzņēmumi un filiāles ir nepieciešami, lai nodalītu dažādu klientu datus un noteiktu, kurai struktūrvienībai attiecas darbinieki, grafika ierobežojumi un pieteikumi. Filiāles darba laiks un prasītais darbinieku skaits dažādos dienas intervālos ir grafika sastādīšanas ievaddati: bez tiem nevar pārbaudīt, vai maiņa atrodas atvērtajā laikā un vai katrā intervālā ir pietiekami daudz darbinieku. Filiāles līmenī tiek glabāti arī grafika ierobežojumi – maksimālais maiņas garums un minimālais atpūtas laiks, jo tie attiecas uz visām filiāles maiņām.
 
-Lietotāju konti ir nepieciešami autentifikācijai un piekļuves tiesību noteikšanai. Katram lietotājam ir loma un piesaistes apjoms: darbinieks vai vecākais darbinieks ir piesaistīts filiālei, uzņēmuma administrators – uzņēmumam, bet sistēmas administrators nav piesaistīts nevienam uzņēmumam. Darbiniekam papildus glabā viņa slodzi, jo no tās aprēķina mēneša stundu normu un salīdzina ar ieplānotajām stundām. Slodzes vērtības un lomu nosaukumi tiek uzturēti vienoti, lai viena un tā pati slodze vai loma visā sistēmā nozīmētu vienu un to pašu.
+Lietotāju konti ir nepieciešami autentifikācijai un piekļuves tiesību noteikšanai. Katram lietotājam ir loma un piesaistes apjoms: darbinieks vai vecākais darbinieks ir piesaistīts filiālei, uzņēmuma administrators – uzņēmumam, bet sistēmas administrators nav piesaistīts nevienam uzņēmumam un tiek atzīmēts ar pazīmi \texttt{is\_admin}. Darbiniekam papildus glabā viņa slodzi, jo no tās aprēķina mēneša stundu normu un salīdzina ar ieplānotajām stundām. Slodzes vērtības un lomu nosaukumi tiek uzturēti vienoti, lai viena un tā pati slodze vai loma visā sistēmā nozīmētu vienu un to pašu.
 
 Reģistrācijas saites ir nepieciešamas, jo sistēmā nav publiskas reģistrācijas: jauns lietotājs var pievienoties tikai pēc uzaicinājuma. Saitē tiek fiksēta loma, uzņēmums un, ja nepieciešams, filiāle un slodze, kā arī derīguma termiņš, izveidotājs un izmantotais lietotājs. Tas ļauj vienā vietā noteikt jaunā lietotāja tiesības, novērst to, ka lietotājs pats izvēlas lomu vai piesaistes apjomu, un nodrošināt, ka saiti var izmantot tikai vienu reizi.
 
@@ -1373,7 +1373,7 @@ Modelis sastāv no divām daļām: klašu funkciju un nozīmes apraksta (3.1.1. 
 
 \emph{Lietotāju klases}
 
-\textbf{ReģistrētsLietotājs} ir abstrakta klase, kas apvieno visu četru lomu kopīgos datus un funkcijas. Tā glabā lietotāja identifikatoru, vārdu, uzvārdu, e-pastu, paroles jaucējkodu, izveides laiku un dzēšanas karogu. Metodes pieslēgties un atteikties nodrošina autorizāciju, pārbaudot e-pasta un paroles atbilstību. Metodes apskatītProfilu, mainītVārdu, mainītEpastu, mainītParoli un dzēstKontu realizē profila pārvaldību: e-pasta maiņa tiek apstiprināta ar nosūtītu saiti, paroles maiņa pārbauda pašreizējo paroli un izbeidz pārējās sesijas, bet konta dzēšana prasa paroles ievadi un saglabā iepriekšējo periodu vēsturi. Klase ir abstrakta, jo sistēmā nav “vienkārša” lietotāja, bet tikai četras konkrētas lomas. Tā novērš profila funkciju dublēšanu katrā lomā.
+\textbf{ReģistrētsLietotājs} ir abstrakta klase, kas apvieno visu četru lomu kopīgos datus un funkcijas. Tā glabā lietotāja identifikatoru, vārdu, uzvārdu, e-pastu, paroles jaucējkodu, izveides laiku, dzēšanas karogu un sistēmas administratora pazīmi \texttt{is\_admin}. Metodes pieslēgties un atteikties nodrošina autorizāciju, pārbaudot e-pasta un paroles atbilstību. Metodes apskatītProfilu, mainītVārdu, mainītEpastu, mainītParoli un dzēstKontu realizē profila pārvaldību: e-pasta maiņa tiek apstiprināta ar nosūtītu saiti, paroles maiņa pārbauda pašreizējo paroli un izbeidz pārējās sesijas, bet konta dzēšana prasa paroles ievadi un saglabā iepriekšējo periodu vēsturi. Klase ir abstrakta, jo sistēmā nav “vienkārša” lietotāja, bet tikai četras konkrētas lomas. Tā novērš profila funkciju dublēšanu katrā lomā.
 
 \textbf{Darbinieks} attēlo rindas darbinieku, kura datos papildus ir darba slodze (daļa no pilna darba laika). Metode apskatītGrafiku ļauj redzēt visas filiāles grafiku izvēlētajam mēnesim, pieteiktBrīvdienas izveido brīvdienu pieteikumu, iesniegtSlimībasLapu reģistrē slimības periodu, bet apskatītSavusPieteikumus parāda pieteikumu statusus. Klase nepieciešama, jo darbinieka slodze ir grafika ģenerēšanas ievaddati un viņam ir savs darbību kopums.
 
@@ -1381,7 +1381,7 @@ Modelis sastāv no divām daļām: klašu funkciju un nozīmes apraksta (3.1.1. 
 
 \textbf{UzņēmumaAdministrators} pārvalda visu uzņēmumu. Metodes izveidotFiliāli, labotFiliāli un dzēstFiliāli pārvalda uzņēmuma filiāles (dzēšana prasa paroli), izveidotVecākāDarbiniekaSaiti nodrošina jaunu vadītāju reģistrāciju, labotUzņēmumu un dzēstUzņēmumu maina vai dzēš uzņēmuma datus (dzēšana prasa paroli), mainītDarbiniekaFiliāli pārvieto darbinieku vai vecāko darbinieku uz citu tā paša uzņēmuma filiāli, bet apskatītVēsturi ļauj apskatīt sava uzņēmuma darbību vēsturi ar filtru pēc lomas un laika. Papildus uzņēmuma administrators savā uzņēmumā var veikt visas VecākaisDarbinieks darbības jebkurā filiālē.
 
-\textbf{SistēmasAdministrators} nav piesaistīts nevienam uzņēmumam. Metodes izveidotUzņēmumu un izveidotAdministratoraSaiti ļauj ieviest jaunu uzņēmumu sistēmā, apskatītUzņēmumuSarakstu parāda visus uzņēmumus, dzēstUzņēmumu dzēš uzņēmumu, bet apskatītVēsturi sniedz piekļuvi visai darbību vēsturei. Sistēmas administrators neveic filiāļu, darbinieku vai grafiku pārvaldības darbības, tāpēc tā tiesības aprobežojas ar uzņēmumu līmeni.
+\textbf{SistēmasAdministrators} nav piesaistīts nevienam uzņēmumam; šāds lietotājs tiek atzīmēts ar \texttt{is\_admin = 1} un tam nav ieraksta lomu apakštabulās. Metodes izveidotUzņēmumu un izveidotAdministratoraSaiti ļauj ieviest jaunu uzņēmumu sistēmā, apskatītUzņēmumuSarakstu parāda visus uzņēmumus, dzēstUzņēmumu dzēš uzņēmumu, bet apskatītVēsturi sniedz piekļuvi visai darbību vēsturei. Sistēmas administrators neveic filiāļu, darbinieku vai grafiku pārvaldības darbības, tāpēc tā tiesības aprobežojas ar uzņēmumu līmeni.
 
 USE CASE diagrammā darbinieks, vecākais darbinieks un sistēmas administrators vispārina reģistrēto lietotāju, bet uzņēmuma administrators vispārina vecāko darbinieku. Tāpēc uzņēmuma administratoram ir visas vecākā darbinieka tiesības jebkurā sava uzņēmuma filiālē, savukārt sistēmas administrators nav uzņēmuma administratora apakšloma un tam nav filiāļu, grafiku vai darbinieku pārvaldības tiesību. Klašu diagrammā šīs atšķirības netiek atkārtotas ar klašu mantošanu: vecākajam darbiniekam obligāti ir piesaiste filiālei, bet uzņēmuma administratoram tās nav, tāpēc visas lomas manto tikai ReģistrētsLietotājs. Tiesības tiek pārbaudītas pēc lietotāja lomas un piekļuves apjoma, un tas atbilst USE CASE diagrammā attēlotajai lomu hierarhijai.
 
@@ -1456,7 +1456,7 @@ ER modelī iekļautas astoņas entītijas: Uzņēmums, Filiāle, Lietotājs, Dar
 
 \textbf{Filiāle.} Filiāle ir vājā entītija, jo tās adrese ir unikāla tikai konkrētā uzņēmuma ietvaros. Filiāli ar uzņēmumu saista identificējošā relācija \texttt{pieder}. Filiāle glabā \texttt{Maksimālo maiņas garumu} un \texttt{Minimālo atpūtas laiku}; šie atribūti ir vispārējie grafika ierobežojumi, kas attiecas uz visiem filiāles mēnešiem. Filiāle ir sistēmas centrālā struktūrvienība, jo tai pieder darba laiks ar nodrošinājuma intervāliem un tajā strādā lietotāji.
 
-\textbf{Lietotājs.} Lietotājs ir persona ar kontu sistēmā. Konceptuālajā modelī identificējošais atribūts ir \texttt{E-pasts}, kas ir unikāls visā sistēmā. Entītija glabā \texttt{Vārdu}, \texttt{Uzvārdu}, \texttt{Paroles jaucējkodu} un \texttt{Lomu}. Loma ir atribūts, nevis atsevišķa entītija, jo tā ir fiksēts klasifikators ar trim vērtībām: Darbinieks, Vecākais darbinieks, Uzņēmuma administrators. Piesaiste uzņēmumam un filiālei, kā arī darbinieka slodze attēlota ar relāciju \texttt{pieder} un tās atribūtiem. Katram lietotājam ir viens uzņēmums un ne vairāk kā viena filiāle; uzņēmuma administratoram piederība attiecas tikai uz uzņēmumu.
+\textbf{Lietotājs.} Lietotājs ir persona ar kontu sistēmā. Konceptuālajā modelī identificējošais atribūts ir \texttt{E-pasts}, kas ir unikāls visā sistēmā. Entītija glabā \texttt{Vārdu}, \texttt{Uzvārdu}, \texttt{Paroles jaucējkodu}, \texttt{Lomu} un sistēmas administratora pazīmi \texttt{is\_admin}. Loma ir atribūts, nevis atsevišķa entītija, jo tā ir fiksēts klasifikators ar trim vērtībām: Darbinieks, Vecākais darbinieks, Uzņēmuma administrators; sistēmas administratora lomu atzīmē ar \texttt{is\_admin}. Piesaiste uzņēmumam un filiālei, kā arī darbinieka slodze attēlota ar relāciju \texttt{pieder} un tās atribūtiem. Katram lietotājam ir viens uzņēmums un ne vairāk kā viena filiāle; uzņēmuma administratoram piederība attiecas tikai uz uzņēmumu.
 
 \textbf{Darba laiks.} Darba laiks ir vājā entītija, kas pieder filiālei. Daļējā atslēga ir \texttt{Nedēļas diena}, jo vienai filiālei katrā nedēļas dienā var būt ne vairāk kā viens darba laika ieraksts. Entītija glabā \texttt{Sākumu} un \texttt{Beigas}; diena, kurai ieraksta nav, tiek uzskatīta par filiāles slēgto dienu. Darba laiks nepieciešams, lai pārbaudītu, vai maiņa un nodrošinājuma intervāls atrodas filiāles darba laikā.
 
@@ -1488,7 +1488,7 @@ ER modelī iekļautas astoņas entītijas: Uzņēmums, Filiāle, Lietotājs, Dar
 
 Lietotājs pieder vienam uzņēmumam un ne vairāk kā vienai filiālei, bet uzņēmumam un filiālei var būt daudz lietotāju. Tāpēc \texttt{pieder} no lietotāja puses ir daudz-pret-vienu relācija. Ja nākotnē lietotājs varētu strādāt vairākās filiālēs, \texttt{pieder} kļūtu par daudz-pret-daudziem relāciju un \texttt{Slodze} paliktu uz starpentītijas; pašlaik šāda nepieciešamība sistēmas koncepcijā nav paredzēta.
 
-Loma nav modelēta kā atsevišķa entītija, jo tā ir fiksēts klasifikators ar četrām vērtībām un tai nav savas neatkarīgas datu struktūras; tā attēlota kā \texttt{Lietotāja} atribūts. Filiāles dalībnieks nav atsevišķa entītija, jo tā ir saite starp lietotāju un filiāli ar atribūtiem \texttt{Datums}, \texttt{Sākums}, \texttt{Beigas} un \texttt{Slodze}; tā attēlota kā relācija \texttt{pieder}.
+Loma nav modelēta kā atsevišķa entītija, jo tā ir fiksēts klasifikators un tai nav savas neatkarīgas datu struktūras; tā attēlota kā \texttt{Lietotāja} atribūts, bet sistēmas administratora lomu papildus norāda atribūts \texttt{is\_admin}, jo loģiskajā shēmā šim lietotājam nav ieraksta lomu apakštabulās. Filiāles dalībnieks nav atsevišķa entītija, jo tā ir saite starp lietotāju un filiāli ar atribūtiem \texttt{Datums}, \texttt{Sākums}, \texttt{Beigas} un \texttt{Slodze}; tā attēlota kā relācija \texttt{pieder}.
 
 Reģistrācijas saite ir patstāvīga entītija, jo tā pastāv pirms lietotāja izveides un var palikt neizmantota. Tā vienmēr attiecas uz uzņēmumu, bet filiāli norāda tikai darbinieka un vecākā darbinieka saitei.
 
@@ -1596,7 +1596,7 @@ Uzņēmuma id & CHAR(26) & NOT NULL, FK Uzņēmums(Id) & uzņēmums, kuram piede
 \end{longtable}
 \endgroup
 
-\textbf{Lietotāji.} Tabulā glabā visu lomu kopīgos konta datus. Lomu tabulā nav, jo tā tiek noteikta ar ierakstu \texttt{Darbinieki}, \texttt{Vecākie darbinieki} vai \texttt{Uzņēmuma administratori}; sistēmas administratoram nevienā no šīm tabulām ieraksta nav. Šāds risinājums novērš lomas dublēšanos un ļauj katrai lomai glabāt atšķirīgus piesaistes atribūtus. Tabulas struktūra norādīta 3.4. tabulā.
+\textbf{Lietotāji.} Tabulā glabā visu lomu kopīgos konta datus. Lomu tabulā nav, jo tā tiek noteikta ar ierakstu \texttt{Darbinieki}, \texttt{Vecākie darbinieki} vai \texttt{Uzņēmuma administratori}; sistēmas administratoram nevienā no šīm tabulām ieraksta nav, un to atzīmē ar lauku \texttt{is\_admin} (1 – sistēmas administrators, 0 – pārējie lietotāji). Šāds risinājums novērš lomas dublēšanos un ļauj katrai lomai glabāt atšķirīgus piesaistes atribūtus. Tabulas struktūra norādīta 3.4. tabulā.
 
 \tabulasvirsraksts{3.4. tabula}{Lietotāju tabulas struktūra}
 
@@ -1624,6 +1624,8 @@ Vārds & VARCHAR(200) & NOT NULL & lietotāja vārds \\
 Uzvārds & VARCHAR(200) & NOT NULL & lietotāja uzvārds \\
 \hline
 Paroles jaucējkods & VARCHAR(200) & NOT NULL & paroles jaucējkods (bcrypt) \\
+\hline
+is\_admin & BOOLEAN & NOT NULL, CHECK (0 vai 1) & sistēmas administratora pazīme (1 – sistēmas administrators, 0 – pārējie lietotāji) \\
 \hline
 \end{longtable}
 \endgroup
@@ -1978,7 +1980,7 @@ Trešā normālforma (3NF) prasa, lai tabula būtu pirmajā un otrajā normālfo
 \begin{itemize}
   \item \texttt{Uzņēmums}: \texttt{Id - Nosaukums}; \texttt{Nosaukums - Id}, jo nosaukums ir unikāls. Abu atribūtu savstarpējā atkarība ir atļauta, jo \texttt{Nosaukums} ir alternatīvā atslēga, nevis neprimārs atribūts. Tabulā nav citu atribūtu, tāpēc 3NF ir izpildīta;
   \item \texttt{Filiāle}: \texttt{Id - Adrese, Minimālais atpūtas laiks, Maksimālais maiņas garums, Uzņēmuma id}. \texttt{Adrese} nav unikāla, tāpēc tā nav alternatīvā atslēga; tomēr tā arī nenosaka citus neprimāros atribūtus. \texttt{Uzņēmuma id} ir ārējā atslēga, un uzņēmuma nosaukums tabulā netiek dublēts, tāpēc tranzitīvas atkarības nav. Ja nākotnē prasītu adreses unikalitāti uzņēmuma ietvaros, \texttt{UNIQUE(Uzņēmuma id, Adrese)} padarītu adresi par daļu no alternatīvās atslēgas; arī tad 3NF saglabātos;
-  \item \texttt{Lietotāji}: \texttt{Id - E-pasts, Vārds, Uzvārds, Paroles jaucējkods}; \texttt{E-pasts - Id}, jo e-pasts ir unikāls. Lomas atribūta tabulā nav, tāpēc nav arī atkarības \texttt{Id - Loma}, kas dublētos ar lomu tabulām. 3NF ir izpildīta;
+  \item \texttt{Lietotāji}: \texttt{Id - E-pasts, Vārds, Uzvārds, Paroles jaucējkods, is\_admin}; \texttt{E-pasts - Id}, jo e-pasts ir unikāls. Lomas atribūta tabulā nav, tāpēc nav arī atkarības \texttt{Id - Loma}, kas dublētos ar lomu tabulām. Arī \texttt{is\_admin} ir lietotāja atribūts un nerada tranzitīvu atkarību. 3NF ir izpildīta;
   \item \texttt{Lomas}: \texttt{Id - Nosaukums}; \texttt{Nosaukums - Id}, jo nosaukums ir unikāls. 3NF ir izpildīta;
   \item \texttt{Darbinieki}: \texttt{Lietotāja id - Filiāles id, Slodze}. \texttt{Filiāles id - Uzņēmuma id} pastāv starp filiāles un uzņēmuma tabulām, bet \texttt{Darbinieki} tabulā uzņēmuma atribūts netiek glabāts, tāpēc tranzitīvas atkarības nav. Tāpat \texttt{Slodze - Slodzes.Nosaukums, Slodzes.Stundu skaits}, bet \texttt{Darbinieki} glabā tikai \texttt{Slodze} FK, nevis slodzes nosaukumu vai stundas. 3NF ir izpildīta;
   \item \texttt{Vecākie darbinieki}: \texttt{Lietotāja id - Filiāles id}. Uzņēmums un tā nosaukums netiek dublēti; 3NF ir izpildīta;
@@ -2012,7 +2014,7 @@ Lai risku samazinātu, jānodrošina, ka \texttt{Filiāles id} pieder \texttt{Uz
 
 \textbf{Apzinātā novirze: \texttt{Maiņas}.} Tabulā papildus \texttt{Lietotāja id} tiek glabāts \texttt{Filiāles id}. Darbinieks pieder vienai filiālei, tāpēc \texttt{Lietotāja id - Filiāles id}; tā kā primārā atslēga ir \texttt{(Datums, Lietotāja id)}, \texttt{Filiāles id} ir daļēji atkarīgs no atslēgas. Formāli tas pārkāpj 2NF un līdz ar to arī 3NF. Denormalizācija ir apzināta: tā ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar \texttt{Darbinieki} un \texttt{Filiāle}, kas ir galvenais grafika skata vaicājums. Vienlaikus \texttt{Filiāles id} tiek saglabāts kā maiņas momentuzņēmums, tāpēc darbinieka pārvietošana nemaina vēsturiskās maiņas. Ietekme: filiāle tiek dublēta katrā maiņas ierakstā; pastāv risks ievadīt filiāli, kas neatbilst darbiniekam maiņas izveides brīdī. Lai to ierobežotu, pirms maiņas saglabāšanas jāpārbauda, ka \texttt{Filiāles id} atbilst darbinieka piesaistei; vēsturiskajām maiņām šo atbilstību nedrīkst automātiski pārrakstīt. Ja prioritāte būtu stingra 3NF, \texttt{Filiāles id} būtu jāizņem un filiāle jāiegūst ar savienojumu; šajā darbā izvēlēta lasīšanas vienkāršība.
 
-\textbf{Lomu tabulu integritāte.} \texttt{Darbinieki}, \texttt{Vecākie darbinieki} un \texttt{Uzņēmuma administratori} ir 1 : 1 apakštabulas ar \texttt{Lietotāji}: to primārā atslēga ir arī ārējā atslēga, tāpēc katrā atsevišķajā tabulā lietotājam var būt ne vairāk kā viens ieraksts. Tomēr datu bāze ar primārajām atslēgām vien nevar aizliegt vienam lietotājam būt vienlaikus divās lomu tabulās. Tas nav 3NF pārkāpums, bet gan integritātes ierobežojums: loma tiek noteikta pēc tā, kurā tabulā ieraksts ir, tāpēc divi ieraksti radītu pretrunīgu lomu. Šo nosacījumu jānodrošina ar trigeri vai lietotnes loģiku. Alternatīva būtu viena \texttt{Lietotāja loma} tabula ar lomas FK, taču tā dublētu informāciju, kas jau izriet no lomu tabulām. Pašreizējais risinājums ir 3NF, bet prasa papildu integritātes kontroli.
+\textbf{Lomu tabulu integritāte.} \texttt{Darbinieki}, \texttt{Vecākie darbinieki} un \texttt{Uzņēmuma administratori} ir 1 : 1 apakštabulas ar \texttt{Lietotāji}: to primārā atslēga ir arī ārējā atslēga, tāpēc katrā atsevišķajā tabulā lietotājam var būt ne vairāk kā viens ieraksts. Tomēr datu bāze ar primārajām atslēgām vien nevar aizliegt vienam lietotājam būt vienlaikus divās lomu tabulās vai būt sistēmas administratoram (\texttt{is\_admin = 1}) arī kādā lomu tabulā. Tas nav 3NF pārkāpums, bet gan integritātes ierobežojums: loma tiek noteikta pēc tā, kurā tabulā ieraksts ir, tāpēc divi ieraksti radītu pretrunīgu lomu. Šo nosacījumu jānodrošina ar trigeri vai lietotnes loģiku. Alternatīva būtu viena \texttt{Lietotāja loma} tabula ar lomas FK, taču tā dublētu informāciju, kas jau izriet no lomu tabulām. Pašreizējais risinājums ir 3NF, bet prasa papildu integritātes kontroli.
 
 \textbf{Secinājumi.} No 14 tabulām 12 atbilst 3NF. \texttt{Reģistrācijas saite} apzināti satur vienu tranzitīvu atkarību (\texttt{Kods - Filiāles id - Uzņēmuma id}), kas saistīta ar divu saites veidu apvienošanu vienā tabulā; tās ietekme ir dokumentēta un ierobežojama ar kompozīto ārējo atslēgu vai trigeri. \texttt{Maiņas} satur \texttt{Filiāles id}, kas ir daļēji atkarīgs no \texttt{Lietotāja id}, tāpēc tabula formāli neatbilst 2NF/3NF; tas ir apzināts kompromiss lasīšanas vienkāršībai un vēsturiskās filiāles saglabāšanai. \texttt{Slodzes} tabulā 3NF tiek saglabāta ar \texttt{UNIQUE(Nosaukums)}, kas neļauj nosaukumam kļūt par neprimāru atribūtu, no kura būtu atkarīgs \texttt{Stundu skaits}. Datu dublēšanās ir novērsta, izdalot \texttt{Lomas}, \texttt{Slodzes}, \texttt{Darbinieki}, \texttt{Vecākie darbinieki} un \texttt{Uzņēmuma administratori}; \texttt{Reģistrācijas saite} un \texttt{Maiņas} ir apzinātas izņēmuma tabulas.
 
@@ -2021,6 +2023,12 @@ Lai risku samazinātu, jānodrošina, ka \texttt{Filiāles id} pieder \texttt{Uz
 \subsection{Datu bāzes realizācija}
 
 Datu bāzes realizācija tika veikta, izmantojot SQL \texttt{CREATE TABLE} komandas. Katra tabula izveidota atbilstoši 3.3. sadaļā aprakstītajai tabulu struktūrai un 4. pielikuma shēmai, nodrošinot primārās un ārējās atslēgas, \texttt{NOT NULL}, \texttt{UNIQUE}, \texttt{CHECK} un \texttt{DEFAULT} lietojuma pamatojumu. Skripts paredzēts SQLite 3.37 vai jaunākai versijai un izmanto \texttt{STRICT} tabulas. Identifikatori ir tulkoti angļu valodā un uzrakstīti izmantojot snake\_case. Skripta beigās ievietoti lomu un slodžu atsauces dati, jo bez tiem nevar izveidot derīgu reģistrācijas saiti vai darbinieku.
+
+\textbf{Tabulas \texttt{company} realizācija}
+
+Tabulā glabā sistēmas klientu – uzņēmumu, kuram pieder filiāles, administratori un reģistrācijas saites (3.2. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
 
 \begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
 
@@ -2033,6 +2041,45 @@ CREATE TABLE company (
     name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255)
 ) STRICT;
 
+\end{Verbatim}
+
+\tabulasvirsraksts{4.1. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katram uzņēmumam tiek piešķirts unikāls 26 rakstzīmju ULID identifikators. \\
+\hline
+\texttt{NOT NULL (name)} & Uzņēmumu nav iespējams izveidot bez nosaukuma. \\
+\hline
+\texttt{UNIQUE (name)} & Neļauj izveidot divus uzņēmumus ar vienādu nosaukumu. \\
+\hline
+\texttt{CHECK} & Ierobežo identifikatora garumu (26) un nosaukuma garumu (1–255), aizstājot SQLite neieviesto \texttt{VARCHAR} garuma kontroli. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Tabulai nav ārējo atslēgu, tāpēc \texttt{ON UPDATE} un \texttt{ON DELETE} nosacījumi tajā netiek izmantoti. Uz šo tabulu ar \texttt{ON DELETE RESTRICT} atsaucas filiāles, uzņēmuma administratori un reģistrācijas saites, tāpēc fiziska uzņēmuma dzēšana netiek atļauta, kamēr tam ir saistīti ieraksti.
+
+\textbf{Tabulas \texttt{branch} realizācija}
+
+Tabulā glabā uzņēmuma struktūrvienību un filiāles līmeņa grafika ierobežojumus (3.3. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
 CREATE TABLE branch (
     id TEXT PRIMARY KEY CHECK (length(id) = 26),
     address TEXT NOT NULL CHECK (length(address) BETWEEN 1 AND 255),
@@ -2043,24 +2090,187 @@ CREATE TABLE branch (
     FOREIGN KEY (company_id) REFERENCES company(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) STRICT;
 
+\end{Verbatim}
+
+\tabulasvirsraksts{4.2. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katrai filiālei tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (address, min\_rest, max\_shift\_len, company\_id)} & Filiāli nav iespējams izveidot bez adreses, grafika ierobežojumiem un piesaistes uzņēmumam. \\
+\hline
+\texttt{CHECK} & Ierobežo adreses garumu (1–255), minimālo atpūtas laiku ($\geq 0$), maksimālo maiņas garumu (no 0 līdz 24 stundām) un identifikatoru garumu. \\
+\hline
+\texttt{UNIQUE (company\_id, id)} & Nodrošina kompozītās ārējās atslēgas mērķi no \texttt{reg\_link} tabulas un nemaina tabulas loģisko nozīmi. \\
+\hline
+\texttt{FOREIGN KEY (company\_id)} & Nodrošina, ka filiāle pieder eksistējošam uzņēmumam. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Ja tiek mainīta uzņēmuma identifikatora vērtība, saistītās filiāles atsauce tiek atjaunināta automātiski. \\
+\hline
+\texttt{ON DELETE RESTRICT} & Neļauj dzēst uzņēmumu, kuram vēl ir filiāles. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} \texttt{ON DELETE CASCADE} šeit netiek izmantots, jo filiālei ir savi darbinieki, darba laiks un grafika ieraksti, kurus nedrīkst zaudēt, dzēšot uzņēmumu. \texttt{ON UPDATE CASCADE} novērš nekonsekventas atsauces, ja uzņēmuma identifikators mainās.
+
+\textbf{Tabulas \texttt{users} realizācija}
+
+Tabulā glabā visu lomu kopīgos konta datus (3.4. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
 CREATE TABLE users(
     id TEXT PRIMARY KEY CHECK (length(id) = 26),
     email TEXT NOT NULL UNIQUE CHECK (length(email) BETWEEN 3 AND 200),
     name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 200),
     surname TEXT NOT NULL CHECK (length(surname) BETWEEN 1 AND 200),
-    password_hash TEXT NOT NULL CHECK (length(password_hash) BETWEEN 1 AND 200)
+    password_hash TEXT NOT NULL CHECK (length(password_hash) BETWEEN 1 AND 200),
+    is_admin INTEGER NOT NULL CHECK (is_admin IN (0, 1))
 ) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.3. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katram lietotājam tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (email, name, surname, password\_hash, is\_admin)} & Lietotāju nav iespējams izveidot bez e-pasta, vārda, uzvārda, paroles jaucējkoda un sistēmas administratora pazīmes. \\
+\hline
+\texttt{UNIQUE (email)} & Neļauj reģistrēt vienu e-pasta adresi vairāk nekā vienam lietotājam. \\
+\hline
+\texttt{CHECK} & Ierobežo e-pasta (3–200), vārda un uzvārda (1–200) un jaucējkoda (1–200) garumu, kā arī prasa, lai \texttt{is\_admin} būtu 0 vai 1. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Tabulā apzināti netiek glabāta loma, uzņēmums vai filiāle, jo tās nosaka ieraksts attiecīgajā lomu apakštabulā. Sistēmas administratoru atzīmē ar \texttt{is\_admin = 1} un tam nav ieraksta lomu apakštabulās, bet pārējiem lietotājiem \texttt{is\_admin = 0}. Parole tiek glabāta tikai jaucējkoda veidā (1.2.1.8. punkts), tāpēc skaidras paroles lauka nav.
+
+\textbf{Tabulas \texttt{roles} realizācija}
+
+Tabulā glabā lomu klasifikatoru, ko izmanto reģistrācijas saites (3.5. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
 
 CREATE TABLE roles(
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255)
 ) STRICT;
 
+\end{Verbatim}
+
+\tabulasvirsraksts{4.4. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katrai lomai tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (name)} & Lomai jānorāda nosaukums. \\
+\hline
+\texttt{UNIQUE (name)} & Vienāda nosaukuma loma nedrīkst būt definēta divreiz. \\
+\hline
+\texttt{CHECK} & Ierobežo lomas nosaukuma garumu (1–255). \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Klasifikators tiek izmantots reģistrācijas saites lomai; lietotāja faktisko lomu joprojām nosaka ieraksts attiecīgajā lomu apakštabulā, nevis šī tabula.
+
+\textbf{Tabulas \texttt{workloads} realizācija}
+
+Tabulā glabā slodzes klasifikatoru: nosaukumu un atbilstošo stundu skaitu (3.12. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
 CREATE TABLE workloads(
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 255),
     hour_count INTEGER NOT NULL CHECK (hour_count > 0 AND hour_count <= 160)
 ) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.5. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katrai slodzei tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (name, hour\_count)} & Slodzei jānorāda nosaukums un stundu skaits. \\
+\hline
+\texttt{UNIQUE (name)} & Vienāda nosaukuma slodze nedrīkst būt definēta divreiz. \\
+\hline
+\texttt{CHECK} & Ierobežo nosaukuma garumu (1–255) un stundu skaitu (lielāks par 0 un ne vairāk kā 160). \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} No \texttt{hour\_count} atvasina slodzes daļu (\texttt{hour\_count / 160}), tāpēc atsevišķs daļas lauks netiek glabāts un datu dublēšanās tiek novērsta.
+
+\textbf{Tabulas \texttt{employees} realizācija}
+
+Tabulā glabā darbinieka piesaisti filiālei un viņa slodzei (3.6. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
 
 CREATE TABLE employees(
     user_id TEXT PRIMARY KEY CHECK (length(user_id) = 26),
@@ -2071,6 +2281,53 @@ CREATE TABLE employees(
     FOREIGN KEY (workload) REFERENCES workloads(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) STRICT;
 
+\end{Verbatim}
+
+\tabulasvirsraksts{4.6. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (user\_id)} & Katram darbiniekam var būt tikai viens ieraksts šajā tabulā. \\
+\hline
+\texttt{NOT NULL (branch\_id, workload)} & Darbiniekam obligāti jāpieder filiālei un jānorāda slodze. \\
+\hline
+\texttt{FOREIGN KEY (user\_id)} & Nodrošina, ka darbinieks ir eksistējošs lietotājs. \\
+\hline
+\texttt{FOREIGN KEY (branch\_id)} & Nodrošina, ka darbinieks ir piesaistīts eksistējošai filiālei. \\
+\hline
+\texttt{FOREIGN KEY (workload)} & Nodrošina, ka slodze ir viena no definētajām slodzēm. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistītās atsauces, ja mainās lietotāja, filiāles vai slodzes identifikators. \\
+\hline
+\texttt{ON DELETE CASCADE (user\_id)} & Dzēšot lietotāju, tiek dzēsts arī viņa lomas ieraksts, jo bez lietotāja tam nav nozīmes. \\
+\hline
+\texttt{ON DELETE RESTRICT (branch\_id, workload)} & Neļauj dzēst filiāli vai slodzi, kamēr uz to atsaucas darbinieki. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Tā ir 1 : 1 apakštabula ar \texttt{users}: primārā atslēga vienlaikus ir ārējā atslēga, tāpēc vienam lietotājam šeit var būt ne vairāk kā viens ieraksts.
+
+\textbf{Tabulas \texttt{senior\_employees} realizācija}
+
+Tabulā glabā vecākā darbinieka piesaisti filiālei (3.7. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
 CREATE TABLE senior_employees(
     user_id TEXT PRIMARY KEY CHECK (length(user_id) = 26),
     branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
@@ -2078,12 +2335,102 @@ CREATE TABLE senior_employees(
     FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) STRICT;
 
+\end{Verbatim}
+
+\tabulasvirsraksts{4.7. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (user\_id)} & Katram vecākajam darbiniekam var būt tikai viens ieraksts šajā tabulā. \\
+\hline
+\texttt{NOT NULL (branch\_id)} & Vecākajam darbiniekam obligāti jāpieder filiālei. \\
+\hline
+\texttt{FOREIGN KEY (user\_id)} & Nodrošina, ka vecākais darbinieks ir eksistējošs lietotājs. \\
+\hline
+\texttt{FOREIGN KEY (branch\_id)} & Nodrošina, ka filiāle eksistē. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistītās atsauces, ja mainās lietotāja vai filiāles identifikators. \\
+\hline
+\texttt{ON DELETE CASCADE (user\_id)} & Dzēšot lietotāju, tiek dzēsts arī viņa lomas ieraksts. \\
+\hline
+\texttt{ON DELETE RESTRICT (branch\_id)} & Neļauj dzēst filiāli, kamēr tajā ir vecākie darbinieki. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Tā ir 1 : 1 apakštabula ar \texttt{users}; kopīgie konta dati glabājas vienā tabulā, bet lomas piesaiste un tās apjoms - attiecīgajā apakštabulā.
+
+\textbf{Tabulas \texttt{company\_admins} realizācija}
+
+Tabulā glabā uzņēmuma administratora piesaisti uzņēmumam (3.8. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
 CREATE TABLE company_admins(
     user_id TEXT PRIMARY KEY CHECK (length(user_id) = 26),
     company_id TEXT NOT NULL CHECK (length(company_id) = 26),
     FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (company_id) REFERENCES company(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.8. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (user\_id)} & Katram uzņēmuma administratoram var būt tikai viens ieraksts šajā tabulā. \\
+\hline
+\texttt{NOT NULL (company\_id)} & Administratoram obligāti jāpieder uzņēmumam. \\
+\hline
+\texttt{FOREIGN KEY (user\_id)} & Nodrošina, ka administrators ir eksistējošs lietotājs. \\
+\hline
+\texttt{FOREIGN KEY (company\_id)} & Nodrošina, ka uzņēmums eksistē. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistītās atsauces, ja mainās lietotāja vai uzņēmuma identifikators. \\
+\hline
+\texttt{ON DELETE CASCADE (user\_id)} & Dzēšot lietotāju, tiek dzēsts arī viņa lomas ieraksts. \\
+\hline
+\texttt{ON DELETE RESTRICT (company\_id)} & Neļauj dzēst uzņēmumu, kamēr tam ir administratori. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Tā ir 1 : 1 apakštabula ar \texttt{users}; uzņēmuma administrators tiek piesaistīts tieši uzņēmumam, nevis filiālei.
+
+\textbf{Tabulas \texttt{reg\_link} realizācija}
+
+Tabulā glabā vienreizēju saiti jauna lietotāja reģistrācijai (3.9. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
 
 CREATE TABLE reg_link(
     code TEXT PRIMARY KEY CHECK (length(code) BETWEEN 1 AND 50),
@@ -2102,78 +2449,9 @@ CREATE TABLE reg_link(
     FOREIGN KEY (role) REFERENCES roles(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) STRICT;
 
-CREATE TABLE work_time(
-    id TEXT PRIMARY KEY CHECK (length(id) = 26),
-    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
-    weekday INTEGER NOT NULL CHECK (weekday BETWEEN 1 AND 7),
-    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
-    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
-    CHECK (start < end),
-    UNIQUE (branch_id, weekday),
-    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
-) STRICT;
-
-CREATE TABLE coverage(
-    work_time_id TEXT NOT NULL CHECK (length(work_time_id) = 26),
-    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
-    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
-    employee_count INTEGER NOT NULL CHECK (employee_count >= 0),
-    PRIMARY KEY (work_time_id, start),
-    CHECK (start < end),
-    FOREIGN KEY (work_time_id) REFERENCES work_time(id) ON UPDATE CASCADE ON DELETE CASCADE
-) STRICT;
-
-CREATE TABLE shifts(
-    day TEXT NOT NULL CHECK (day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(day) = day),
-    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
-    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
-    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
-    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
-    PRIMARY KEY (day, user_id),
-    CHECK (start < end),
-    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
-) STRICT;
-
-CREATE TABLE vacation_request(
-    id TEXT PRIMARY KEY CHECK (length(id) = 26),
-    start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(start_date) = start_date),
-    end_date TEXT NOT NULL CHECK (end_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(end_date) = end_date),
-    confirmed INTEGER CHECK (confirmed IS NULL OR confirmed IN (0, 1)),
-    rejection_reason TEXT CHECK (rejection_reason IS NULL OR length(rejection_reason) <= 500),
-    application_reason TEXT CHECK (application_reason IS NULL OR length(application_reason) <= 500),
-    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
-    CHECK (end_date >= start_date),
-    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
-) STRICT;
-
-CREATE TABLE medical_record (
-    id TEXT PRIMARY KEY CHECK (length(id) = 26),
-    start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(start_date) = start_date),
-    end_date TEXT NOT NULL CHECK (end_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(end_date) = end_date),
-    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
-    CHECK (end_date >= start_date),
-    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
-) STRICT;
-
-INSERT INTO roles(id, name) VALUES
-    (1, 'Darbinieks'),
-    (2, 'Vecākais darbinieks'),
-    (3, 'Uzņēmuma administrators');
-
-INSERT INTO workloads(id, name, hour_count) VALUES
-    (1, 'Pilna slodze', 160),
-    (2, 'Trīs ceturtdaļu slodze', 120),
-    (3, 'Puse slodzes', 80),
-    (4, 'Ceturtdaļslodze', 40);
-
-COMMIT;
-
 \end{Verbatim}
 
-\textbf{Izmantoto ierobežojumu pamatojums.} Izmantoto SQL ierobežojumu un to lietojuma pamatojums apkopots 3.16. tabulā.
-
-\tabulasvirsraksts{3.16. tabula}{Izmantoto ierobežojumu pamatojums}
+\tabulasvirsraksts{4.9. tabula}{Izmantoto ierobežojumu pamatojums}
 \begingroup
 \linespread{1}\selectfont
 \fontsize{10}{12}\selectfont
@@ -2189,34 +2467,320 @@ COMMIT;
 \textbf{Ierobežojums} & \textbf{Pamatojums} \\
 \hline
 \endhead
-\texttt{PRIMARY KEY} & Katrai tabulai ir primārā atslēga. \texttt{shifts} un \texttt{coverage} lieto kompozītu atslēgu, jo ieraksta identitāti nosaka tikai abi lauki kopā. \\
+\texttt{PRIMARY KEY (code)} & Katrai saitei ir unikāls nejauši ģenerēts kods. \\
 \hline
-\texttt{NOT NULL} & Obligātie lauki nepieļauj nepilnīgu ierakstu. Piemēram, maiņu nevar izveidot bez datuma, darbinieka un laika; pieteikumu nevar izveidot bez lietotāja un perioda. \\
+\texttt{NOT NULL (company\_id, creator\_id, role, validity)} & Saitei obligāti jānorāda uzņēmums, izveidotājs, loma un derīguma termiņš. \\
 \hline
-\texttt{UNIQUE} & Novērš dublikātus: lietotāja e-pasts, uzņēmuma nosaukums, lomas un slodzes nosaukums, \texttt{work\_time} pāris \texttt{(branch\_id, weekday)} un \texttt{reg\_link.used\_id}. \\
+\texttt{UNIQUE (used\_id)} & Saite var būt izmantota tikai vienu reizi. \\
 \hline
-\texttt{CHECK} & Ierobežo garumus, skaitļu diapazonus, nedēļas dienu, \texttt{BOOLEAN} vērtības, datumu secību, laika minūtes (0–1439) un UNIX laika pozitīvumu. Tas aizstāj SQLite neieviesto \texttt{VARCHAR} garuma kontroli. \\
+\texttt{CHECK} & Ierobežo koda garumu (1–50), \texttt{branch\_id} garumu, ja tas norādīts, un prasa pozitīvu derīguma termiņu. \\
 \hline
-\texttt{FOREIGN KEY} & Nodrošina, ka filiāle, lietotājs, loma, slodze un citi saistītie ieraksti pastāv pirms atsauces izveides. \\
+\texttt{FOREIGN KEY (company\_id, branch\_id)} & Nodrošina, ka norādītā filiāle pieder norādītajam uzņēmumam; ja filiāle nav norādīta, nosacījums netiek piemērots. \\
 \hline
-\texttt{ON UPDATE CASCADE} & Ja tiek mainīta atslēgas vērtība, saistītās atsauces tiek atjauninātas automātiski. ULID atslēgas praksē nemainās, bet ierobežojums novērš nekonsekventas saites. \\
+\texttt{FOREIGN KEY (creator\_id; used\_id)} & Nodrošina, ka saites izveidotājs un izmantotājs ir eksistējoši lietotāji. \\
 \hline
-\texttt{ON DELETE CASCADE} & Izmantots tikai lomu apakštabulām un \texttt{coverage}, kas bez vecāka ieraksta nevar pastāvēt. Dzēšot lietotāju, tiek dzēsti arī viņa lomas ieraksti; dzēšot darba laiku, tiek dzēsti tā intervāli. \\
+\texttt{FOREIGN KEY (role; workload)} & Nodrošina, ka loma un slodze ir definētās atsauces vērtības. \\
 \hline
-\texttt{ON DELETE RESTRICT} & Izmantots pārējām ārējām atslēgām, lai neļautu dzēst uzņēmumu, filiāli, lietotāju vai atsauces datus, kam vēl ir saistīti maiņu, pieteikumu, slimības lapu vai saišu ieraksti. \\
+\texttt{ON UPDATE CASCADE} & Atjaunina saistītās atsauces, ja mainās izmantoto atsauču identifikatori. \\
 \hline
-Kompozītā ārējā atslēga \texttt{(company\_id, branch\_id)} & Nodrošina, ka \texttt{reg\_link} norādītā filiāle pieder norādītajam uzņēmumam. Ja filiāle nav norādīta, nosacījums netiek piemērots, bet uzņēmuma atsauce joprojām tiek pārbaudīta. \\
-\hline
-\texttt{DEFAULT} & Biznesa laukiem apzināti netiek lietots, lai noklusējuma vērtība nemaskētu neaizpildītu obligāto datu kļūdu. \texttt{confirmed IS NULL} ir netiešs sākotnējais stāvoklis “gaida”. \\
-\hline
-Indeksi, skati un trigeri & Papildu indeksi un skati nav definēti; primārās atslēgas un \texttt{UNIQUE} jau nodrošina indeksus. Trigeri nav iekļauti; 3.4. sadaļā tie norādīti kā ieteikums lomu un reģistrācijas saišu nosacījumu stingrākai pārbaudei. \\
+\texttt{ON DELETE RESTRICT} & Neļauj dzēst uzņēmumu, filiāli, lietotāju, lomu vai slodzi, kamēr uz tiem atsaucas saite. \\
 \hline
 \end{longtable}
 \endgroup
 
-\textbf{Papildu paskaidrojums}
+\textbf{Papildu paskaidrojums.} Saite var būt uzņēmuma administratora, vecākā darbinieka vai darbinieka loma: uzņēmuma administratora saitei filiāle nav norādīta, bet darbinieka saitei papildus norāda slodzi. Kods tiek glabāts tekstā, jo to izmanto vienreizējai reģistrācijai. Nosacījumi, kas atkarīgi no lomas (slodze tikai darbiniekam, filiāle vecākajam darbiniekam un darbiniekam), jāpārbauda lietotnes loģikā vai ar trigeriem.
 
-Ārējo atslēgu darbības izvēlētas atbilstoši sistēmas loģikai. \texttt{ON DELETE CASCADE} attiecas tikai uz ierakstiem, kas bez vecāka zaudē nozīmi: lomu apakštabulām un nodrošinājuma intervāliem. Pārējos gadījumos izmantots \texttt{ON DELETE RESTRICT}, jo maiņas, brīvdienu pieteikumi, slimības lapas un reģistrācijas saites ir saglabājamas vēstures un uzskaites vajadzībām. \texttt{reg\_link} kompozītā ārējā atslēga novērš iespēju norādīt filiāli no cita uzņēmuma; \texttt{branch} papildu \texttt{UNIQUE (company\_id, id)} ir tehniski nepieciešams šai pārbaudei un nemaina tabulas loģisko nozīmi. \texttt{shifts.branch\_id} ir apzināta denormalizācija: tā ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar \texttt{employees} un \texttt{branch}, bet pirms ieraksta saglabāšanas jāpārbauda, ka filiāle atbilst darbiniekam; vēsturiskajām maiņām filiāli nedrīkst automātiski mainīt. Nosacījumi, kurus nevar izteikt ar vienkāršu \texttt{CHECK} (lomas un piesaistes atbilstība, lietotāja vienlaicīga piederība vairākām lomu tabulām), jāpārbauda lietotnes loģikā vai ar trigeriem.
+\textbf{Tabulas \texttt{work\_time} realizācija}
+
+Tabulā glabā filiāles darba laiku katrai nedēļas dienai (3.10. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
+CREATE TABLE work_time(
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
+    weekday INTEGER NOT NULL CHECK (weekday BETWEEN 1 AND 7),
+    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
+    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
+    CHECK (start < end),
+    UNIQUE (branch_id, weekday),
+    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.10. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katram darba laika ierakstam tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (branch\_id, weekday, start, end)} & Darba laiku nav iespējams norādīt bez filiāles, nedēļas dienas un laika intervāla. \\
+\hline
+\texttt{UNIQUE (branch\_id, weekday)} & Vienai filiālei vienā nedēļas dienā var būt ne vairāk kā viens darba laika ieraksts. \\
+\hline
+\texttt{CHECK} & Ierobežo nedēļas dienu (1–7), laika minūtes (0–1439) un prasa, lai sākums būtu agrāks par beigām. \\
+\hline
+\texttt{FOREIGN KEY (branch\_id)} & Nodrošina, ka darba laiks pieder eksistējošai filiālei. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistīto atsauci, ja mainās filiāles identifikators. \\
+\hline
+\texttt{ON DELETE RESTRICT} & Neļauj dzēst filiāli, kamēr tai ir norādīts darba laiks. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Laiki tiek glabāti kā minūtes kopš pusnakts (0–1439), pārveidošana no formāta \texttt{HH:MM} notiek lietotnes slānī. Diena bez ieraksta tiek uzskatīta par filiāles slēgto dienu.
+
+\textbf{Tabulas \texttt{coverage} realizācija}
+
+Tabulā glabā prasīto darbinieku skaitu konkrētā darba laika intervālā (3.11. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
+CREATE TABLE coverage(
+    work_time_id TEXT NOT NULL CHECK (length(work_time_id) = 26),
+    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
+    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
+    employee_count INTEGER NOT NULL CHECK (employee_count >= 0),
+    PRIMARY KEY (work_time_id, start),
+    CHECK (start < end),
+    FOREIGN KEY (work_time_id) REFERENCES work_time(id) ON UPDATE CASCADE ON DELETE CASCADE
+) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.11. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (work\_time\_id, start)} & Intervāls ir unikāls tikai konkrētā darba laika ietvaros, tāpēc atslēga ir kompozīta. \\
+\hline
+\texttt{NOT NULL (work\_time\_id, start, end, employee\_count)} & Intervālu nav iespējams izveidot bez darba laika, robežām un darbinieku skaita. \\
+\hline
+\texttt{CHECK} & Ierobežo laika minūtes (0–1439), prasa sākumu pirms beigām un darbinieku skaitu, kas nav mazāks par 0. \\
+\hline
+\texttt{FOREIGN KEY (work\_time\_id)} & Nodrošina, ka intervāls pieder eksistējošam darba laika ierakstam. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistīto atsauci, ja mainās darba laika identifikators. \\
+\hline
+\texttt{ON DELETE CASCADE} & Dzēšot darba laiku, tiek dzēsti arī tā intervāli, jo bez darba laika tie nevar pastāvēt. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Intervālu nepārklāšanās vienas dienas ietvaros nav izsakāma ar vienkāršu \texttt{CHECK}, tāpēc to pārbauda lietotnes loģikā (1.2.16.5. punkts).
+
+\textbf{Tabulas \texttt{shifts} realizācija}
+
+Tabulā glabā darbinieka maiņu konkrētā datumā (3.13. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
+CREATE TABLE shifts(
+    day TEXT NOT NULL CHECK (day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(day) = day),
+    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
+    branch_id TEXT NOT NULL CHECK (length(branch_id) = 26),
+    start INTEGER NOT NULL CHECK (start BETWEEN 0 AND 1439),
+    end INTEGER NOT NULL CHECK (end BETWEEN 0 AND 1439),
+    PRIMARY KEY (day, user_id),
+    CHECK (start < end),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (branch_id) REFERENCES branch(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.12. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (day, user\_id)} & Maiņas identitāti nosaka datums un lietotājs; tas nodrošina ne vairāk kā vienu maiņu darbiniekam dienā. \\
+\hline
+\texttt{NOT NULL (day, user\_id, branch\_id, start, end)} & Maiņu nav iespējams izveidot bez datuma, darbinieka, filiāles un laika. \\
+\hline
+\texttt{CHECK} & Pārbauda datuma formātu \texttt{GGGG-MM-DD}, laika minūtes (0–1439) un to, ka sākums ir agrāks par beigām. \\
+\hline
+\texttt{FOREIGN KEY (user\_id)} & Nodrošina, ka maiņa pieder eksistējošam lietotājam. \\
+\hline
+\texttt{FOREIGN KEY (branch\_id)} & Nodrošina, ka filiāle eksistē. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistītās atsauces, ja mainās lietotāja vai filiāles identifikators. \\
+\hline
+\texttt{ON DELETE RESTRICT} & Neļauj dzēst lietotāju vai filiāli, kamēr ir saglabātas maiņas; vēsturiskie ieraksti netiek zaudēti. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} \texttt{branch\_id} ir apzināta denormalizācija: tā ļauj vienā vaicājumā atlasīt visas filiāles maiņas bez savienojuma ar \texttt{employees} un \texttt{branch}, bet pirms ieraksta saglabāšanas jāpārbauda, ka filiāle atbilst darbiniekam; vēsturiskajām maiņām filiāli nedrīkst automātiski mainīt. Maiņas atrašanos filiāles darba laikā, maksimālo garumu un minimālo atpūtas laiku pārbauda lietotnes loģikā.
+
+\textbf{Tabulas \texttt{vacation\_request} realizācija}
+
+Tabulā glabā darbinieka vēlamo brīvdienu pieteikumu (3.14. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
+CREATE TABLE vacation_request(
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(start_date) = start_date),
+    end_date TEXT NOT NULL CHECK (end_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(end_date) = end_date),
+    confirmed INTEGER CHECK (confirmed IS NULL OR confirmed IN (0, 1)),
+    rejection_reason TEXT CHECK (rejection_reason IS NULL OR length(rejection_reason) <= 500),
+    application_reason TEXT CHECK (application_reason IS NULL OR length(application_reason) <= 500),
+    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
+    CHECK (end_date >= start_date),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.13. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katram pieteikumam tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (start\_date, end\_date, user\_id)} & Pieteikumu nav iespējams izveidot bez perioda robežām un lietotāja. \\
+\hline
+\texttt{CHECK} & Pārbauda datumu formātu, perioda secību (\texttt{end\_date >= start\_date}), apstiprinājuma stāvokli (\texttt{NULL}, 0 vai 1) un iemeslu garumu (līdz 500). \\
+\hline
+\texttt{FOREIGN KEY (user\_id)} & Nodrošina, ka pieteikums pieder eksistējošam lietotājam. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistīto atsauci, ja mainās lietotāja identifikators. \\
+\hline
+\texttt{ON DELETE RESTRICT} & Neļauj dzēst lietotāju, kamēr ir saglabāti pieteikumi. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} \texttt{confirmed = NULL} nozīmē, ka pieteikums vēl gaida izskatīšanu, \texttt{1} - apstiprināts, \texttt{0} - noraidīts. Noraidīšanas iemesls ir jēgpilns tikai noraidīšanas gadījumā, un periodu pārklāšanos pārbauda lietotnes loģikā.
+
+\textbf{Tabulas \texttt{medical\_record} realizācija}
+
+Tabulā glabā darbinieka slimības periodu (3.15. tabula).
+
+Tabulas izveidei izmantota šāda SQL komanda:
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
+CREATE TABLE medical_record (
+    id TEXT PRIMARY KEY CHECK (length(id) = 26),
+    start_date TEXT NOT NULL CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(start_date) = start_date),
+    end_date TEXT NOT NULL CHECK (end_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(end_date) = end_date),
+    user_id TEXT NOT NULL CHECK (length(user_id) = 26),
+    CHECK (end_date >= start_date),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) STRICT;
+
+\end{Verbatim}
+
+\tabulasvirsraksts{4.14. tabula}{Izmantoto ierobežojumu pamatojums}
+\begingroup
+\linespread{1}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-8pt\relax}|}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endfirsthead
+\tabulaskontinuacija{2}
+\hline
+\textbf{Ierobežojums} & \textbf{Pamatojums} \\
+\hline
+\endhead
+\texttt{PRIMARY KEY (id)} & Katram slimības periodam tiek piešķirts unikāls identifikators. \\
+\hline
+\texttt{NOT NULL (start\_date, end\_date, user\_id)} & Slimības lapu nav iespējams izveidot bez perioda robežām un lietotāja. \\
+\hline
+\texttt{CHECK} & Pārbauda datumu formātu un perioda secību (\texttt{end\_date >= start\_date}). \\
+\hline
+\texttt{FOREIGN KEY (user\_id)} & Nodrošina, ka slimības lapa pieder eksistējošam lietotājam. \\
+\hline
+\texttt{ON UPDATE CASCADE} & Atjaunina saistīto atsauci, ja mainās lietotāja identifikators. \\
+\hline
+\texttt{ON DELETE RESTRICT} & Neļauj dzēst lietotāju, kamēr ir saglabātas slimības lapas. \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Papildu paskaidrojums.} Slimības iemesls vai diagnoze netiek glabāta (1.3.6. punkts). Periodu pārklāšanos ar citiem pieteikumiem un slimības lapām pārbauda lietotnes loģikā.
+
+\textbf{Atsauces dati.} Pēc tabulu izveides tiek ievietoti lomu un slodžu atsauces dati, jo bez tiem nevar izveidot derīgu reģistrācijas saiti vai darbinieku.
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,breakindent=1.5em,breaksymbolleft={},breaksymbolright={},fontsize=\footnotesize,frame=single]
+
+INSERT INTO roles(id, name) VALUES
+    (1, 'Darbinieks'),
+    (2, 'Vecākais darbinieks'),
+    (3, 'Uzņēmuma administrators');
+
+INSERT INTO workloads(id, name, hour_count) VALUES
+    (1, 'Pilna slodze', 160),
+    (2, 'Trīs ceturtdaļu slodze', 120),
+    (3, 'Puse slodzes', 80),
+    (4, 'Ceturtdaļslodze', 40);
+
+\end{Verbatim}
+
+\textbf{Papildu paskaidrojums.} Biznesa laukiem apzināti netiek lietots \texttt{DEFAULT}, lai noklusējuma vērtība nemaskētu neaizpildītu obligāto datu kļūdu; \texttt{confirmed IS NULL} ir netiešs sākuma stāvoklis “gaida”. Papildu indeksi un skati nav definēti, jo primārās atslēgas un \texttt{UNIQUE} jau nodrošina indeksus. Trigeri nav iekļauti; nosacījumi, kurus nevar izteikt ar vienkāršu \texttt{CHECK} (lomu un piesaistes atbilstība, lietotāja vienlaicīga piederība vairākām lomu tabulām, intervālu nepārklāšanās, maiņas atrašanās filiāles darba laikā, minimālais atpūtas laiks, mēneša stundu norma un vienīgā administratora aizsardzība), jāpārbauda lietotnes loģikā vai ar trigeriem.
 
 \unnumheading{PIELIKUMI}
 
